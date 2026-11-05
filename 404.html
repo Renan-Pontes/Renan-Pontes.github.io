@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Renan Pontes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0718">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  body{min-height:100svh;display:grid;place-items:center;padding:24px}
+  .nf{position:relative;z-index:2;width:min(640px,100%);text-align:center;display:grid;gap:22px;justify-items:center}
+  .nf__code{font-family:var(--display);font-size:clamp(5rem,22vw,9rem);font-weight:700;line-height:.9;letter-spacing:-.05em;
+    background:linear-gradient(110deg,#fff,var(--v300) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 34px rgba(168,85,247,.6))}
+  .nf .term{width:100%;text-align:left}
+  .nf .term__body{height:auto;min-height:150px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="bg__blob b1"></span><span class="bg__blob b3"></span><span class="bg__dots"></span></div>
+<main class="nf">
+  <p class="nf__code">404</p>
+  <div class="term">
+    <div class="term__bar"><i></i><i></i><i></i><b>renan@request: ~</b></div>
+    <div class="term__body">
+      <div class="term__log" id="log"></div>
+    </div>
+  </div>
+  <a class="btn btn--primary" href="/" id="home">Voltar ao portfólio</a>
+</main>
+<script>
+(function () {
+  var pt = /^pt/i.test(navigator.language || 'pt');
+  var path = location.pathname.replace(/[<>&"']/g, '');
+  var lines = pt
+    ? ['<span class="u">renan@request</span>:<span class="p">~</span>$ cd ' + path,
+       '<span class="t-err">cd: ' + path + ': rota não encontrada</span>',
+       '<span class="t-dim">// ou a página mudou de lugar, ou alguém está fazendo fuzzing por aqui 👀</span>',
+       '<span class="u">renan@request</span>:<span class="p">~</span>$ cd ~ <span class="t-dim"># tente o botão abaixo</span>']
+    : ['<span class="u">renan@request</span>:<span class="p">~</span>$ cd ' + path,
+       '<span class="t-err">cd: ' + path + ': no such route</span>',
+       '<span class="t-dim">// either the page moved, or someone is fuzzing around here 👀</span>',
+       '<span class="u">renan@request</span>:<span class="p">~</span>$ cd ~ <span class="t-dim"># try the button below</span>'];
+  document.getElementById('log').innerHTML = lines.map(function (l) { return '<div>' + l + '</div>'; }).join('');
+  if (!pt) { document.documentElement.lang = 'en'; document.getElementById('home').textContent = 'Back to the portfolio'; }
+})();
+</script>
+</body>
+</html>

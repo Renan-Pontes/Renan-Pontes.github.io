@@ -1,117 +1,142 @@
-# Renan Pontes — Portfolio
+# Renan Pontes — Portfólio
 
-Personal portfolio site. Static HTML/CSS/JS — no framework, no build step, no tracking.
-Deployed with GitHub Pages straight from the repository root.
+**https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
 
-## Structure
+Site pessoal bilíngue (PT/EN) com o mesmo visual roxo e animado do
+[perfil do GitHub](https://github.com/Renan-Pontes): faixas onduladas em cada seção,
+hero e rodapé com ondas em movimento, aurora no fundo e um terminal interativo.
+
+HTML/CSS/JS puro: sem framework, sem build, sem rastreamento. Publicado pelo GitHub Pages
+direto da raiz do repositório.
+
+## Seções
+
+| # | Seção | Fonte do conteúdo |
+|---|---|---|
+| — | Hero: foto, cargo, papéis digitando, CV, redes, números | LinkedIn |
+| 01 | Sobre + terminal interativo + especialidades | LinkedIn ("Sobre") |
+| 02 | Request.Coffee: pilares, eventos, redes | request.coffee |
+| 03 | Trajetória (linha do tempo com duração calculada) | LinkedIn ("Experiência") |
+| 04 | Projetos (filtros + modal de detalhes) | repositórios + trabalho de clientes anonimizado |
+| 05 | Stack & competências | LinkedIn ("Competências") + repositórios |
+| 06 | Formação & idiomas | LinkedIn ("Formação acadêmica") |
+| 07 | Artigos do LinkedIn | publicações do LinkedIn |
+| 08 | GitHub ao vivo (API pública) + snake roxa | api.github.com |
+| 09 | Fora do terminal | Instagram / perfil do GitHub |
+| 10 | Contato (formulário que abre o e-mail) | — |
+
+Também: `cv.html` (currículo imprimível, PT/EN), PDFs em `assets/cv/`, `404.html` temática,
+Open Graph/Twitter card, JSON-LD (`Person`), `sitemap.xml`, `robots.txt` e manifest.
+
+## Estrutura
 
 ```
-index.html              markup + section scaffolding
-assets/css/style.css    theme, layout, all animations
-assets/js/data.js       content layer  ← edit this to change projects/text
-assets/js/app.js        rendering, i18n, canvas background, scroll motion
-assets/img/             optional project screenshots
+index.html              marcação das seções + SEO
+cv.html                 currículo imprimível (lê o mesmo data.js)
+404.html                página de erro do GitHub Pages
+assets/js/data.js       TODO o conteúdo, em PT e EN  ← edite aqui
+assets/js/app.js        renderização, i18n, ondas, terminal, animações
+assets/css/style.css    tema roxo, layout, animações, responsivo
+assets/cv/              PDFs do currículo (pt / en)
+assets/fonts/           Space Grotesk + JetBrains Mono (woff2, auto-hospedadas)
+assets/icons/           ícones da stack (SVG)
+assets/img/             foto, screenshots, og-image, ícones do app
 ```
 
-## Editing content
+## Editando o conteúdo
 
-Everything you'd normally want to change lives in **`assets/js/data.js`**:
+Quase tudo está em **`assets/js/data.js`**:
 
-- **`PROJECTS`** — one object per card. Each has an English (`en`) and Portuguese (`pt`) block.
-- **`STACK`** — the technology groups in the Stack section.
-- **`I18N`** — every static string on the page, in both languages.
+- `EXPERIENCE`: trajetória. Use `end: null` para o cargo atual; a duração ("1 ano 4 meses")
+  é calculada sozinha, no mesmo formato do LinkedIn.
+- `PROJECTS`: um objeto por card, com blocos `pt` e `en`.
+- `EDUCATION`, `LANGUAGES`, `SPECIALTIES`, `STACK`, `TOOLS`, `SOFT`: formação e competências.
+- `VENTURE`: Request.Coffee (pilares, eventos, redes).
+- `POSTS`: artigos do LinkedIn. `HOBBIES`: "Fora do terminal".
+- `SOCIAL` / `SITE`: links, e-mail e caminhos dos PDFs.
+- `I18N`: todos os textos fixos da interface, nos dois idiomas.
 
-### Adding a project
+### Adicionando um projeto
 
 ```js
 {
-  id: 'my-project',
-  cat: 'security',        // security | enterprise | ai | web
-  art: 'radar',           // radar | wave | graph | grid | flow | stack | shield | terminal
-  hue: 188,               // 0-360, tints the cover art and accents
-  private: true,          // true → "Confidential" badge, no link
-  repo: 'RepoName',       // public projects only → links to github.com/Renan-Pontes/RepoName
-  featured: true,         // adds the animated top rail
+  id: 'meu-projeto',
+  cat: 'security',          // security | enterprise | ai | web
+  art: 'radar',             // radar | wave | graph | grid | flow | stack | shield | terminal
+  hue: 276,                 // 0–360; mantenha entre ~240 e ~330 para ficar no roxo
+  private: true,            // true → selo "Confidencial", sem links
+  repo: 'NomeDoRepo',       // só projetos públicos → github.com/Renan-Pontes/NomeDoRepo
+  live: 'https://…',        // opcional → selo verde "No ar"
+  image: 'assets/img/x.jpg',// opcional → substitui a arte animada (1000×563, JPEG, < ~60 KB)
+  featured: true,           // vai para o topo da grade, com a borda animada
   tags: ['TypeScript', 'Node.js'],
-  en: { title: '', kicker: '', desc: '', points: ['', '', ''] },
-  pt: { title: '', kicker: '', desc: '', points: ['', '', ''] }
+  pt: { title: '', kicker: '', desc: '', points: ['', '', ''] },
+  en: { title: '', kicker: '', desc: '', points: ['', '', ''] }
 }
 ```
 
-### Profile photo
+Cada projeto tem link direto: `https://renan-pontes.github.io/#p/<id>` abre o modal dele.
 
-Save a **square** photo as `assets/img/renan.jpg` (600×600 or larger). It appears in the hero
-automatically. While the file is missing the portrait stays hidden — nothing breaks.
+### Currículo (PDF)
 
-The current file is a face-crop of the public GitHub avatar (github.com/Renan-Pontes), used
-only as a placeholder: the face is half covered by a mask and the setting is casual. Replace it
-with a proper headshot — overwrite the file, nothing else changes. LinkedIn cannot be used as a
-source: it answers HTTP 999 behind a signup wall for both the profile and its activity feed,
-with or without a real browser.
+`cv.html` monta o currículo a partir do `data.js`. Depois de editar o conteúdo, gere os PDFs
+de novo: abra `cv.html?lang=pt` (e `?lang=en`), `Ctrl+P` → **Salvar como PDF**, com
+"Gráficos de fundo" ligado, e salve por cima de `assets/cv/renan-pontes-cv-pt.pdf` /
+`-en.pdf`.
 
-### Using a real screenshot instead of generated art
+### Terminal
 
-Drop the image in `assets/img/` and add an `image` field to the project:
+O terminal da seção "Sobre" aceita comandos de verdade (`help`, `whoami`, `projects`,
+`goto contato`, `lang en`, `cv`…). `/` ou `Ctrl+K` levam até ele de qualquer ponto da página.
+E, como bom portfólio de quem faz CTF, tem uma flag escondida.
 
-```js
-image: 'assets/img/my-project.png'
-```
+## Imagens: de onde vieram
 
-It replaces the animated cover art. Recommended size: 1000×563 (16:9), JPEG, under ~60 KB.
+- **renan.jpg**: foto de perfil do LinkedIn, recortada em círculo.
+- **sabado-games.jpg**: capturada com Chrome headless em sabadogames.app e recortada em 16:9,
+  sem retoque.
+- **mtg-deckbuilder.jpg, rpg-dd5e.jpg, spritesheet.jpg**: capturadas com Playwright a partir
+  dos projetos rodando. No spritesheet o backend de IA não estava rodando, então os avisos de
+  "servidor indisponível" foram ocultados antes da captura. No RPG, o banner de "backend
+  offline" foi ocultado. A interface em si é real.
+- **og-image.png** e ícones (`icon-*.png`, `apple-touch-icon.png`): gerados a partir do próprio
+  tema do site.
 
-Add `live: 'https://...'` to a public project and it also gets a green **Live** badge
-linking to the running deployment.
+### Screenshots de clientes: regra de anonimização
 
-### Where the current screenshots came from
+Sistemas de clientes aparecem, mas cada ocorrência do nome do cliente é trocada por um bloco
+(`███`) no DOM antes da captura. Só telas de entrada/login são capturadas, então nenhum dado
+operacional aparece. `ops-hub.jpg`, `fraud-portal.jpg`, `field-dashboard.jpg` e
+`hiring-portal.jpg` foram feitas assim e revisadas quadro a quadro.
 
-`mtg-deckbuilder.jpg`, `rpg-dd5e.jpg` and `spritesheet.jpg` were captured with Playwright at
-1440×810 @2x, then resized and compressed. Two notes on honesty:
+Ao adicionar uma nova: anonimize primeiro e confira o resultado. Nunca capture uma tela atrás
+de autenticação.
 
-- **spritesheet.jpg** — the AI backend was not running (it needs PyTorch and model weights),
-  so "server unavailable" toasts were hidden before the capture. The interface itself is real
-  and untouched.
-- **rpg-dd5e.jpg** — captured on the live Vercel deploy after clicking through to the character
-  creation wizard, because the landing state is an empty list. The "backend offline" banner was
-  hidden.
+## Confidencialidade
 
-### Client project screenshots — redaction rule
+Trabalho de clientes e privado é anonimizado de propósito: sem nome de cliente, sem nome de
+repositório, sem link, sem dado real. Os cards descrevem o problema, a stack e o resultado.
+Mantenha assim.
 
-Client systems **are** shown, but every occurrence of the client's name is replaced with a
-redaction block (`███`) in the DOM before the screenshot is taken. Only landing and login
-screens are captured, so no operational data is ever in frame.
-
-`ops-hub.jpg`, `fraud-portal.jpg`, `field-dashboard.jpg` and `hiring-portal.jpg` were produced
-this way — each was reviewed frame by frame before being committed.
-
-If you add a new client screenshot, redact first and check the result. Never capture a screen
-behind authentication.
-
-## Mobile
-
-Below 640px the layout deliberately drops detail rather than shrinking it:
-
-- project bullet lists hidden, descriptions clamped to 4 lines, tags capped at 3
-- service blurbs in the Company block hidden (titles carry it)
-- closing About paragraph hidden
-- filter chips scroll horizontally instead of wrapping to four rows
-- stats become a 2×2 grid, CTAs stack full-width
-- background canvas drops to 26 nodes (the link pass is O(n²)) and the scan sweep is disabled
-
-## Confidentiality
-
-Client and private work is deliberately anonymised — no client name, no repository name,
-no link, no screenshots of real data. Cards describe the problem, the stack and the outcome only.
-Keep it that way when adding new entries.
-
-## Local preview
+## Visualizar localmente
 
 ```bash
 python -m http.server 8000
 # → http://localhost:8000
 ```
 
-## Accessibility & performance
+## Acessibilidade e desempenho
 
-- Respects `prefers-reduced-motion` — the canvas background, boot sequence, typing and
-  scroll animations all switch off.
-- No external requests: system fonts, inline SVG, no CDN, no analytics.
+- Respeita `prefers-reduced-motion`: fundo animado, boot, digitação, ondas e revelações desligam.
+- Link "pular para o conteúdo", foco visível, `aria-*` nos controles, modal com `<dialog>`.
+- Fontes auto-hospedadas (sem Google Fonts em produção), ícones locais, imagens com `lazy`.
+- Únicas requisições externas: a API pública do GitHub (seção 08, com cache na sessão e
+  conteúdo de reserva se falhar) e a imagem da snake gerada pelo
+  [repositório do perfil](https://github.com/Renan-Pontes/Renan-Pontes).
+- Sem analytics, sem cookies.
+
+## Créditos
+
+Fontes [Space Grotesk](https://github.com/floriankarsten/space-grotesk) e
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL OFL 1.1). Ícones da stack de
+[skillicons.dev](https://github.com/tandpfun/skill-icons) (MIT).

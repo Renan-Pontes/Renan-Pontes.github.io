@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://renan-pontes.github.io/sitemap.xml
