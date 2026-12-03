@@ -1,5 +1,5 @@
 /* ============================================================================
-   app.js — rendering, i18n, the N ↔ Zoroark illusion, and the terminal.
+   app.js — rendering, i18n, N's sky (wind, parallax, petals) and the terminal.
    Reads everything from data.js. No dependencies.
    ========================================================================== */
 (function () {
@@ -62,114 +62,6 @@
     cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.5v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3v-4.2M21.5 9.5v5"/>'
   };
   const glyph = (k, hue, cls) => `<span class="glyph ${cls || ''}" style="--hue:${hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPHS[k] || GLYPHS.shield}</svg></span>`;
-
-  /* ══════════════════════════ the two forms ══════════════════════════
-     body[data-theme] is the current form; [data-flip] sections always show
-     the other one, so scrolling alternates between N and Zoroark. */
-
-  const OTHER = { n: 'zoroark', zoroark: 'n' };
-  const FORM_NAME = { n: 'N', zoroark: 'Zoroark' };
-  let form = 'zoroark';
-
-  function paintForm() {
-    document.body.dataset.theme = form;
-    $$('[data-flip]').forEach(s => { s.dataset.theme = OTHER[form]; });
-    const ghost = $('#hero-ghost');
-    if (ghost) ghost.dataset.theme = OTHER[form];
-    $$('[data-form]').forEach(el => { el.textContent = FORM_NAME[el.closest('#hero-ghost') ? OTHER[form] : form]; });
-    const btn = $('#illusion');
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(form === 'zoroark'));
-      btn.setAttribute('aria-label', t('illusion.aria').replace('{to}', FORM_NAME[OTHER[form]]));
-      $('#illusion-label').textContent = t('illusion.label');
-    }
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = form === 'n' ? '#f2f5ef' : '#0f0c11';
-  }
-
-  /* Swap with a circular reveal from (x, y) when the browser supports View Transitions. */
-  function swapForm(next, x, y, quiet) {
-    if (next === form) return;
-    const apply = () => { form = next; paintForm(); };
-    store('form', next);
-    const root = document.documentElement;
-    if (document.startViewTransition && !REDUCED) {
-      root.style.setProperty('--vx', (x == null ? window.innerWidth / 2 : x) + 'px');
-      root.style.setProperty('--vy', (y == null ? window.innerHeight / 3 : y) + 'px');
-      root.classList.add('is-swapping');
-      const vt = document.startViewTransition(apply);
-      vt.finished.finally(() => root.classList.remove('is-swapping'));
-    } else apply();
-    if (!REDUCED) {
-      document.body.classList.remove('glitch'); void document.body.offsetWidth; document.body.classList.add('glitch');
-      setTimeout(() => document.body.classList.remove('glitch'), 600);
-      $$('#hero-stage .hero__line').forEach(l => scramble(l, l.dataset.scramble, 650));
-    }
-    if (!quiet) toast(t(next === 'n' ? 'illusion.toN' : 'illusion.toZ'));
-  }
-
-  function initForms() {
-    const saved = store('form');
-    const firstVisit = !saved && !sstore('seen');
-    sstore('seen', '1');
-    form = saved === 'n' || saved === 'zoroark' ? saved : 'zoroark';
-    // first visit: start as N, then the illusion breaks into Zoroark
-    if (firstVisit && !REDUCED && !location.hash) {
-      form = 'n'; paintForm();
-      setTimeout(() => {
-        const r = $('.portrait').getBoundingClientRect();
-        swapForm('zoroark', r.left + r.width / 2, r.top + r.height / 2, true);
-        toast(t('illusion.break'));
-        store('form', 'zoroark');
-      }, 1700);
-    } else paintForm();
-    // touch screens have no lens: tapping the portrait flips the form instead
-    if (!FINE_POINTER) $('#hero-stage .portrait').addEventListener('click', (e) => swapForm(OTHER[form], e.clientX, e.clientY));
-    $('#illusion').addEventListener('click', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      swapForm(OTHER[form], r.left + r.width / 2, r.top + r.height / 2);
-    });
-  }
-
-  /* ── hero lens: a clone of the hero in the other form, shown inside a circle ── */
-  function initLens() {
-    const hero = $('#top'), stage = $('#hero-stage'), ghost = $('#hero-ghost');
-    if (!FINE_POINTER || REDUCED || !ghost) return;
-    const clone = stage.cloneNode(true);
-    clone.removeAttribute('id');
-    $$('.hero__line', clone).forEach(l => { l.textContent = l.dataset.scramble; });
-    $$('[id]', clone).forEach(el => el.removeAttribute('id'));
-    $$('a,button,input', clone).forEach(el => el.setAttribute('tabindex', '-1'));
-    ghost.innerHTML = '<div class="bg-local"></div>';
-    ghost.appendChild(clone);
-    const ring = document.createElement('div');
-    ring.className = 'lens-ring';
-    hero.appendChild(ring);
-    paintForm();
-
-    const live = { typed: $('[data-typed]', stage), clock: $('[data-clock]', stage) };
-    const ghostTyped = $('[data-typed]', clone), ghostClock = $('[data-clock]', clone);
-    let x = 0, y = 0, cx = 0, cy = 0, r = 0, tr = 0, raf = null;
-    function loop() {
-      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; r += (tr - r) * 0.15;
-      [ghost, ring].forEach(el => { el.style.setProperty('--lx', cx + 'px'); el.style.setProperty('--ly', cy + 'px'); el.style.setProperty('--lr', r.toFixed(1) + 'px'); });
-      ring.style.setProperty('--lo', r > 4 ? 1 : 0);
-      ghostTyped.textContent = live.typed.textContent;
-      ghostClock.textContent = live.clock.textContent;
-      raf = (Math.abs(tr - r) > 0.5 || Math.abs(x - cx) > 0.5 || Math.abs(y - cy) > 0.5) ? requestAnimationFrame(loop) : null;
-    }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    hero.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const b = hero.getBoundingClientRect();
-      x = e.clientX - b.left; y = e.clientY - b.top;
-      if (tr === 0) { cx = x; cy = y; }
-      // bigger lens over the portrait, where the illusion is the point
-      tr = e.target.closest('.portrait') ? 190 : 120;
-      kick();
-    });
-    hero.addEventListener('pointerleave', () => { tr = 0; kick(); });
-  }
 
   /* ══════════════════════════ generated cover art ══════════════════════════ */
 
@@ -323,6 +215,7 @@
   function initPeek() {
     const peek = $('#peek'), inner = $('#peek-in'), grid = $('#grid');
     if (!FINE_POINTER || !peek) return;
+    document.body.appendChild(peek); // keep it out of the zoomed .wrap so it tracks the cursor at any scale
     let cur = null, x = 0, y = 0, px = 0, py = 0, raf = null;
     function loop() {
       const dx = x - px;
@@ -475,31 +368,20 @@
   function applyLang() {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = t('meta.title');
-    $$('[data-i18n]').forEach(el => { if (el.closest('#hero-ghost')) return; const v = t(el.dataset.i18n); if (typeof v === 'string') el.innerHTML = v; });
+    $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.innerHTML = v; });
     $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     $$('[data-cv]').forEach(a => { a.href = SITE.cv[lang]; });
     $$('.lang__btn').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
-    const av = $('.portrait__img'); if (av) av.alt = lang === 'pt' ? 'Foto de Renan Pontes' : 'Photo of Renan Pontes';
-    if (!FINE_POINTER) { const cap = $('#hero-stage .portrait__cap'); if (cap) cap.textContent = t('hero.lensHintTouch'); }
+    $$('.photo__img').forEach(av => { av.alt = lang === 'pt' ? 'Foto de Renan Pontes' : 'Photo of Renan Pontes'; });
     renderSpecialties(); renderVenture(); renderTimeline(); renderGrid(); renderStack();
     renderEducation(); renderPosts(); renderHobbies(); renderContact();
     if (ghData !== undefined) renderRepos();
-    syncGhostText();
-    paintForm();
     startTyping();
     termOnLang();
     observeReveals();
     store('lang', lang);
   }
-  // the hero clone is static: copy translated text into it after a language change
-  function syncGhostText() {
-    const ghost = $('#hero-ghost'), stage = $('#hero-stage');
-    if (!ghost || !ghost.firstElementChild) return;
-    const a = $$('[data-i18n]', stage), b = $$('[data-i18n]', ghost);
-    a.forEach((el, i) => { if (b[i]) b[i].innerHTML = el.innerHTML; });
-  }
-
   /* ══════════════════════════ text motion ══════════════════════════ */
 
   const CHARS = '!<>-_\\/[]{}—=+*^?#01';
@@ -518,7 +400,7 @@
 
   let typeTimer = null;
   function startTyping() {
-    const el = $('#hero-stage [data-typed]');
+    const el = $('[data-typed]');
     if (!el) return;
     clearTimeout(typeTimer);
     const roles = t('hero.roles');
@@ -541,7 +423,7 @@
   function observeReveals() {
     if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(el => el.classList.add('is-in')); return; }
     if (!io) io = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    $$('.reveal:not(.is-in)').forEach(el => { if (!el.closest('#hero-ghost')) io.observe(el); });
+    $$('.reveal:not(.is-in)').forEach(el => io.observe(el));
   }
 
   function initScroll() {
@@ -577,113 +459,71 @@
     tick(); setInterval(tick, 15000);
   }
 
-  /* Zoroark's mane: tapered strands fanning out from behind the portrait (original drawing). */
-  function buildMane() {
-    const g = $('.mane');
-    if (!g) return;
-    const P = (r, deg) => { const a = deg * Math.PI / 180; return [(100 + r * Math.cos(a)).toFixed(1), (100 + r * Math.sin(a)).toFixed(1)]; };
-    const strand = (deg, len, bend, w, cls, d) => {
-      const r0 = 60, r1 = r0 + len;
-      const b1 = P(r0, deg - w), b2 = P(r0, deg + w), tip = P(r1, deg + bend);
-      const c1 = P(r0 + len * 0.55, deg - w * 0.4 + bend * 0.35), c2 = P(r0 + len * 0.5, deg + w * 0.9 + bend * 0.6);
-      return `<path class="${cls}" style="--d:${d}s;--sw:${bend > 0 ? 2 : -2}deg" d="M${b1} Q${c1} ${tip} Q${c2} ${b2} Z"/>`;
-    };
-    let h = '';
-    // back layer (darker, longer), then front layer
-    [[-150, 36, -16], [-122, 44, -14], [-96, 40, -6], [-70, 46, 12], [-44, 38, 16], [-20, 30, 18]].forEach(([a, l, b], i) => { h += strand(a, l + 8, b, 11, 'deep', -i * .4); });
-    [[-160, 26, -18], [-135, 34, -14], [-110, 30, -8], [-84, 36, 6], [-58, 32, 12], [-32, 26, 16]].forEach(([a, l, b], i) => { h += strand(a, l, b, 9, '', -i * .5 - .2); });
-    // the long tail sweeping down the right side
-    h += strand(18, 52, 26, 10, 'deep', -1.1) + strand(30, 40, 30, 8, '', -1.6);
-    g.innerHTML = h;
-  }
+  /* ══════════════════════════ N's sky ══════════════════════════ */
 
-  /* N's hair in the wind: tapered lime strands streaming right from behind the portrait */
-  function buildHair() {
-    const g = $('.hair');
+  /* lime wind ribbons drawn across the hero, each gust re-drawn with a dash animation */
+  function buildRibbons() {
+    const g = $('.ribbons');
     if (!g) return;
     let h = '';
-    [[70, 40, 0], [92, 34, -1.2], [118, 46, -2.1], [140, 30, -.6], [162, 38, -3]].forEach(([y, w, d], i) => {
-      const x0 = 60, x1 = 290, dy = (i % 2 ? 1 : -1) * 18;
-      h += `<path style="--d:${d}s" d="M${x0} ${y} C ${x0 + 70} ${y - w * .6 + dy}, ${x0 + 140} ${y + w * .5}, ${x1} ${y + dy - 10}
-        C ${x0 + 150} ${y + w * .9}, ${x0 + 80} ${y + w * .2 + dy}, ${x0} ${y + w * .35} Z"/>`;
+    const R = [[120, 210, 9, 0], [260, 360, 6, -2.5], [80, 520, 4, -5], [420, 160, 5, -1.2], [600, 300, 3, -3.7]];
+    R.forEach(([y0, y1, w, d], i) => {
+      const len = 2600;
+      h += `<path style="--len:${len};--t:${9 + i * 1.6}s;--d:${d}s" stroke-width="${w}" d="M-200 ${y0} C 300 ${y0 - 160}, 600 ${y1 + 120}, 900 ${y1} S 1500 ${y0 - 60}, 1900 ${y1 - 90}"/>`;
     });
     g.innerHTML = h;
   }
 
-  /* hero ground: a night meadow with blue flowers (Zorua) or a cloud bank (N) */
-  function buildGround() {
-    const night = $('.ground--night'), sky = $('.ground--sky');
-    if (!night) return;
-    let blades = 'M0 200 L0 150', flowers = '';
-    for (let x = 0; x <= 1440; x += 12) {
-      const top = 120 + Math.sin(x / 90) * 14 + Math.random() * 22;
-      blades += ` L${x} ${(150 + Math.sin(x / 60) * 8).toFixed(0)} L${x + 5} ${top.toFixed(0)} L${x + 9} ${(152 + Math.cos(x / 70) * 6).toFixed(0)}`;
+  /* parallax: layers marked data-depth follow the pointer and drift with scroll */
+  function initParallax() {
+    const hero = $('#top'), layers = $$('[data-depth]', hero);
+    if (REDUCED || !layers.length) return;
+    let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, raf = null;
+    function frame() {
+      raf = null;
+      mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
+      layers.forEach(el => {
+        const d = +el.dataset.depth;
+        el.style.transform = `translate3d(${(mx * d * 14).toFixed(2)}px,${(my * d * 10 + sy * d * 0.12).toFixed(2)}px,0)`;
+      });
+      if (Math.abs(tx - mx) > 0.001 || Math.abs(ty - my) > 0.001) raf = requestAnimationFrame(frame);
     }
-    blades += ' L1440 200 Z';
-    for (let i = 0; i < 70; i++) {
-      const x = Math.random() * 1440, y = 135 + Math.random() * 60, r = 1.6 + Math.random() * 3.4;
-      flowers += `<circle class="fl${Math.random() < .3 ? ' w' : ''}" style="--d:${(Math.random() * 4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}"/>`;
-    }
-    night.innerHTML = `<path class="grass" d="${blades}"/>${flowers}`;
-    let clouds = '';
-    for (let i = 0; i < 16; i++) {
-      const x = i * 100 - 40 + Math.random() * 40, r = 60 + Math.random() * 70;
-      clouds += `<circle class="cl" cx="${x.toFixed(0)}" cy="${(200 + r * .25).toFixed(0)}" r="${r.toFixed(0)}"/>`;
-    }
-    sky.innerHTML = clouds;
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    if (FINE_POINTER) window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2; kick();
+    }, { passive: true });
+    window.addEventListener('scroll', () => { const y = window.scrollY; if (y < window.innerHeight * 1.2) { sy = y; kick(); } }, { passive: true });
   }
 
-  /* atmosphere: red petals + wind streaks under N's sky, fireflies in Zorua's night */
+  let gust = 1;
+  function burstPetals() { gust = 6; setTimeout(() => { gust = 1; }, 1800); }
+
+  /* petals: a few red/orange petals drifting on the wind across the whole page */
   function initAtmos() {
     const cv = $('#atmos');
     if (!cv) return;
     const ctx = cv.getContext('2d');
-    let W = 0, H = 0, dpr = 1, raf = null, last = 0;
-    const petals = [], flies = [], streaks = [];
+    let W = 0, H = 0, raf = null, last = 0;
+    const petals = [];
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = W < 700 ? 14 : 26;
-      petals.length = 0; flies.length = 0;
-      for (let i = 0; i < n; i++) petals.push({ x: Math.random() * W, y: Math.random() * H, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .04, vx: .4 + Math.random() * .9, vy: .25 + Math.random() * .5, ph: Math.random() * 6, c: Math.random() < .25 ? '#f39a3a' : (Math.random() < .5 ? '#e8512f' : '#d8324a') });
-      for (let i = 0; i < n + 8; i++) flies.push({ x: Math.random() * W, y: H * .3 + Math.random() * H * .7, a: Math.random() * 6, sp: .2 + Math.random() * .5, ph: Math.random() * 6, r: 1.2 + Math.random() * 2 });
+      const n = W < 700 ? 8 : 16;
+      petals.length = 0;
+      for (let i = 0; i < n; i++) petals.push({ x: Math.random() * W, y: Math.random() * H, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .04, vx: .35 + Math.random() * .8, vy: .2 + Math.random() * .45, ph: Math.random() * 6, c: ['#e8512f', '#d8324a', '#f39a3a', '#c4ef86'][i % 4] });
     }
     function draw(now) {
       raf = null;
       const dt = Math.min(3, (now - last) / 16.7 || 1); last = now;
       ctx.clearRect(0, 0, W, H);
-      const n = document.body.dataset.theme === 'n';
-      if (n) {
-        if (Math.random() < .02 * dt && streaks.length < 5) streaks.push({ x: -300, y: Math.random() * H * .8, w: 160 + Math.random() * 260, v: 9 + Math.random() * 7, a: .5 + Math.random() * .4 });
-        ctx.lineCap = 'round';
-        for (let i = streaks.length - 1; i >= 0; i--) {
-          const s = streaks[i]; s.x += s.v * dt;
-          const g = ctx.createLinearGradient(s.x - s.w, 0, s.x, 0);
-          g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${s.a})`);
-          ctx.strokeStyle = g; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(s.x - s.w, s.y + 10); ctx.quadraticCurveTo(s.x - s.w / 2, s.y - 14, s.x, s.y); ctx.stroke();
-          if (s.x - s.w > W) streaks.splice(i, 1);
-        }
-        for (const p of petals) {
-          p.ph += .02 * dt; p.x += (p.vx + Math.sin(p.ph) * .6) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-          if (p.x > W + 20) p.x = -20; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, .55 + Math.sin(p.ph * 2) * .3);
-          ctx.fillStyle = p.c; ctx.globalAlpha = .75;
-          ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-        }
-      } else {
-        for (const f of flies) {
-          f.a += (Math.random() - .5) * .3 * dt; f.ph += .04 * dt;
-          f.x += Math.cos(f.a) * f.sp * dt; f.y += Math.sin(f.a) * f.sp * dt - .05 * dt;
-          if (f.x < -10) f.x = W + 10; if (f.x > W + 10) f.x = -10; if (f.y < H * .15) f.y = H + 10; if (f.y > H + 10) f.y = H * .4;
-          const glow = .35 + (Math.sin(f.ph) + 1) * .3;
-          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7);
-          g.addColorStop(0, `rgba(236,246,170,${glow})`); g.addColorStop(.25, `rgba(190,230,120,${glow * .5})`); g.addColorStop(1, 'rgba(190,230,120,0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 7, 0, Math.PI * 2); ctx.fill();
-        }
+      for (const p of petals) {
+        p.ph += .02 * dt; p.x += (p.vx * gust + Math.sin(p.ph) * .6) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        if (p.x > W + 20) p.x = -20; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, .55 + Math.sin(p.ph * 2) * .3);
+        ctx.globalAlpha = .7; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
-      ctx.globalAlpha = 1;
       if (!REDUCED && !document.hidden) raf = requestAnimationFrame(draw);
     }
     size();
@@ -692,17 +532,6 @@
     if (REDUCED) draw(16.7); else raf = requestAnimationFrame(draw);
   }
 
-  function buildWheel() {
-    const spokes = $('.w-spokes'), cars = $('.w-cars');
-    if (!spokes) return;
-    let s = '', c = '';
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2, x = Math.cos(a), y = Math.sin(a);
-      s += `<line x1="${(x * 9).toFixed(1)}" y1="${(y * 9).toFixed(1)}" x2="${(x * 52).toFixed(1)}" y2="${(y * 52).toFixed(1)}"/>`;
-      c += `<rect x="${(x * 52 - 3.5).toFixed(1)}" y="${(y * 52 - 2.5).toFixed(1)}" width="7" height="5" rx="1.4"/>`;
-    }
-    spokes.innerHTML = s; cars.innerHTML = c;
-  }
 
   /* ══════════════════════════ interactive terminal ══════════════════════════ */
 
@@ -782,7 +611,6 @@
       ['cv', pt ? 'baixar meu currículo' : 'download my résumé'],
       ['goto <seção>', pt ? 'rolar até uma seção (ex.: goto projetos)' : 'scroll to a section (e.g. goto projects)'],
       ['lang pt|en', pt ? 'trocar idioma' : 'switch language'],
-      ['zorua', pt ? 'troca a forma: N ↔ Zoroark' : 'switch form: N ↔ Zoroark'],
       ['ls · cat · echo · date · history · clear', pt ? 'o básico de sempre' : 'the usual basics']
     ];
     rows.forEach(([c, d]) => tline(`<span class="t-hot">${c.padEnd(12, ' ')}</span> <span class="t-out">${d}</span>`));
@@ -890,19 +718,9 @@
         tline(pt ? 'boa tentativa. 😏 aqui é ambiente de produção.' : 'nice try. 😏 this is production.', 't-err'); break;
       case 'exit': case 'logout': case 'quit':
         tline(pt ? 'não dá pra sair agora — o café acabou de passar ☕' : "can't leave now — the coffee just finished brewing ☕", 't-out'); break;
-      case 'zorua':
-        tline(pt ? 'zorua usou ilusão. ...ou será que foi você?' : 'zorua used illusion. ...or was it you?', 't-hot');
-        setTimeout(() => swapForm(OTHER[form]), 350); break;
-      case 'zoroark':
-        if (form === 'zoroark') tline(pt ? 'já tá na forma do Zoroark. olha a juba.' : 'already in Zoroark form. check the mane.', 't-hot');
-        else { tline(pt ? 'a ilusão caiu.' : 'the illusion breaks.', 't-hot'); setTimeout(() => swapForm('zoroark'), 300); }
-        break;
       case 'n': case 'harmonia':
-        if (form === 'n') tline(pt ? 'já tá do lado do N. verde, branco e uma roda-gigante.' : "already on N's side. green, white and a ferris wheel.", 't-n');
-        else { tline(pt ? 'verdade ou ideais? por enquanto, verdade.' : 'truth or ideals? truth, for now.', 't-n'); setTimeout(() => swapForm('n'), 300); }
-        break;
-      case 'ilusao': case 'ilusão': case 'illusion':
-        tline(pt ? `forma atual: ${FORM_NAME[form]}. use zorua pra trocar.` : `current form: ${FORM_NAME[form]}. use zorua to switch.`, 't-out'); break;
+        tline(pt ? 'verdade ou ideais? ...a roda-gigante sempre volta pro começo.' : 'truth or ideals? ...the ferris wheel always comes back around.', 't-n');
+        burstPetals(); break;
       case 'hack': case 'nmap':
         tline(pt ? 'escaneando… 1 host ativo: renan-pontes.github.io (porta 443: portfolio)' : 'scanning… 1 host up: renan-pontes.github.io (port 443: portfolio)', 't-ok'); break;
       default:
@@ -914,7 +732,7 @@
   function initTerminal() {
     term.log = $('#term-log'); term.body = $('#term-body'); term.form = $('#term-form'); term.input = $('#term-input');
     if (!term.log) return;
-    const ALL = ['zorua', 'zoroark', 'help', 'whoami', 'about', 'experience', 'projects', 'skills', 'education', 'request', 'contact', 'cv', 'goto', 'lang', 'ls', 'cat', 'echo', 'date', 'history', 'clear', 'submit', 'sudo'];
+    const ALL = ['help', 'whoami', 'about', 'experience', 'projects', 'skills', 'education', 'request', 'contact', 'cv', 'goto', 'lang', 'ls', 'cat', 'echo', 'date', 'history', 'clear', 'submit', 'sudo'];
 
     term.form.addEventListener('submit', (e) => { e.preventDefault(); const v = term.input.value; term.input.value = ''; runCommand(v); });
     term.input.addEventListener('keydown', (e) => {
@@ -1010,7 +828,7 @@
     const grid = $('#grid');
     grid.addEventListener('click', (e) => { if (e.target.closest('a')) return; const it = e.target.closest('[data-id]'); if (it) openProject(it.dataset.id); });
     grid.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.id) { e.preventDefault(); openProject(e.target.dataset.id); } });
-    const name = $('#hero-stage .hero__name');
+    const name = $('.hero__name');
     name.addEventListener('pointerenter', () => $$('.hero__line', name).forEach(l => scramble(l, l.dataset.scramble, 650)));
     $('#year').textContent = new Date().getFullYear();
     const m = location.hash.match(/^#p\/([\w-]+)/);
@@ -1019,30 +837,26 @@
 
   function consoleHello() {
     try {
-      console.log('%c renan@request:~$ %c whoami ', 'background:#e0344c;color:#fff;padding:4px 6px;font-weight:700', 'background:#15241b;color:#8fdaa6;padding:4px 6px');
-      console.log('%cnada aqui é o que parece. tenta `zorua` no terminal da seção Sobre.\nnothing here is what it seems. try `zorua` in the About terminal.', 'color:#36c7c0');
+      console.log('%c renan@request:~$ %c whoami ', 'background:#16232b;color:#c4ef86;padding:4px 6px;font-weight:700', 'background:#c9a14a;color:#16232b;padding:4px 6px');
+      console.log('%co terminal da seção Sobre é de verdade. tenta `ls -a`, ou `n`.\nthe About terminal is real. try `ls -a`, or `n`.', 'color:#3f9a3a');
     } catch (e) { /* ignore */ }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    buildWheel();
-    buildMane();
-    buildHair();
-    buildGround();
+    buildRibbons();
     initAtmos();
+    initParallax();
     renderSocial();
     renderChipCounts();
     initChrome();
     initContact();
     initTerminal();
     applyLang();
-    initForms();
     initScroll();
     initClock();
     initPeek();
     loadGitHub();
     consoleHello();
-    $$('#hero-stage .hero__line').forEach((l, i) => setTimeout(() => scramble(l, l.dataset.scramble, 1100), i * 160));
-    setTimeout(initLens, 1500);
+    $$('.hero__line').forEach((l, i) => setTimeout(() => scramble(l, l.dataset.scramble, 1100), i * 160));
   });
 })();
