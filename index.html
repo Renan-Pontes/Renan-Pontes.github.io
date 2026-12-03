@@ -7,8 +7,8 @@
 <meta name="description" content="Renan Pontes, CEO e co-fundador da Request.Coffee. Pentest, perícia digital e resposta a incidente, OSINT, software seguro e treinamento em segurança. São Paulo.">
 <meta name="author" content="Renan Pontes">
 <meta name="keywords" content="Renan Pontes, Request.Coffee, cibersegurança, ethical hacking, pentest, DFIR, forense digital, OSINT, threat intelligence, desenvolvimento seguro, CTF, São Paulo">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0a12">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f0c11">
 <link rel="canonical" href="https://renan-pontes.github.io/">
 
 <meta property="og:type" content="profile">
@@ -34,7 +34,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=b33f4fe">
+<link rel="stylesheet" href="assets/css/style.css?v=nz3">
 
 <script type="application/ld+json">
 {
@@ -62,22 +62,30 @@
 }
 </script>
 </head>
-<body>
+<body data-theme="zoroark">
 <!--
-   curioso? o terminal da seção "Sobre" aceita comandos.
-   curious? the terminal in the "About" section is real.
-   tip: ls -a
+   nada aqui é o que parece.
+   o terminal da seção "Sobre" aceita comandos. tenta: zorua
 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fox" viewBox="0 0 64 64">
+    <path d="M7 3 L23 21 Q32 18 41 21 L57 3 L54 27 L63 37 L45 41 L32 60 L19 41 L1 37 L10 27 Z" fill="#1d1820" stroke="#4a3c50" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M7 3 L23 21 L15 25 Z M57 3 L41 21 L49 25 Z" fill="#e0344c" opacity=".85"/>
+    <path d="M22 22 Q22 7 35 5 Q29 10 31 15 Q35 8 44 9 Q37 13 39 18 Q43 15 48 17 Q41 19 41 22 Q32 18 22 22 Z" fill="#e0344c"/>
+    <path d="M14 31 L28 33.5 Q22 37.5 16 35 Z M50 31 L36 33.5 Q42 37.5 48 35 Z" fill="#36c7c0"/>
+    <path d="M29 51 L32 55 L35 51 Z" fill="#0f0c11"/>
+  </symbol>
+</svg>
 
 <a class="skip" href="#about" data-i18n="skip">Pular para o conteúdo</a>
-<div class="grain" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><span class="bg__blob b1"></span><span class="bg__blob b2"></span><span class="bg__blob b3"></span><span class="bg__grain"></span></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <!-- ═════════════ nav ═════════════ -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top" aria-label="Renan Pontes, início">
-    <span class="nav__mark">rp</span>
-    <span class="nav__path">~/<span id="nav-where">renan</span></span>
+    <svg class="nav__fox" aria-hidden="true"><use href="#fox"/></svg>
+    <span class="nav__name">renan<span class="acc">.</span>pontes</span>
   </a>
   <nav class="nav__links" aria-label="Principal">
     <a href="#about" data-i18n="nav.about">Sobre</a>
@@ -88,13 +96,15 @@
     <a href="#contact" data-i18n="nav.contact">Contato</a>
   </nav>
   <div class="nav__actions">
-    <a class="nav__cv" href="assets/cv/renan-pontes-cv-pt.pdf" data-cv download><span data-i18n="nav.cv">CV</span> ↓</a>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" class="lang__btn is-active" data-lang="pt">pt</button><span aria-hidden="true">/</span><button type="button" class="lang__btn" data-lang="en">en</button>
-    </div>
-    <button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
+    <button type="button" class="illusion" id="illusion" aria-pressed="false">
+      <span class="illusion__track" aria-hidden="true"><span class="illusion__knob"><svg><use href="#fox"/></svg></span></span>
+      <span class="illusion__label" id="illusion-label">ilusão</span>
     </button>
+    <a class="nav__cv" href="assets/cv/renan-pontes-cv-pt.pdf" data-cv download><span data-i18n="nav.cv">CV</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang__btn is-active" data-lang="pt">PT</button><button type="button" class="lang__btn" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -102,65 +112,61 @@
 
   <!-- ═════════════ HERO ═════════════ -->
   <section class="hero" id="top">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="hero__cmd"><span class="ps">renan@request:~$</span> whoami<span class="caret">_</span></p>
-
-        <h1 class="hero__name" aria-label="Renan Pontes">
-          <span class="hero__line" data-scramble="Renan">Renan</span>
-          <span class="hero__line hero__line--out" data-scramble="Pontes">Pontes</span>
-        </h1>
-
-        <p class="hero__tagline" data-i18n="hero.tagline">De Hacker Ético a CEO — liderando a nova era de desenvolvimento seguro e treinamentos em cyber security.</p>
-
-        <p class="hero__role" aria-live="off"><span class="prompt">→</span> <span id="typed" class="typed"></span><span class="caret">▍</span></p>
-
-        <div class="hero__cta">
-          <a class="lnk lnk--big" href="#projects"><span data-i18n="hero.ctaWork">Ver projetos</span> <i>↘</i></a>
-          <a class="lnk" href="assets/cv/renan-pontes-cv-pt.pdf" data-cv download><span data-i18n="hero.ctaCv">Baixar CV</span> <i>↓</i></a>
-          <a class="lnk" href="#contact"><span data-i18n="hero.ctaTalk">Falar comigo</span> <i>→</i></a>
+    <div class="hero__stage" id="hero-stage">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.status">CEO e co-fundador · Request.Coffee</span></p>
+          <h1 class="hero__name" aria-label="Renan Pontes">
+            <span class="hero__line" data-scramble="Renan">Renan</span>
+            <span class="hero__line hero__line--acc" data-scramble="Pontes">Pontes</span>
+          </h1>
+          <p class="hero__tagline" data-i18n="hero.tagline"></p>
+          <p class="hero__role"><span class="prompt">&gt;</span> <span class="typed" data-typed></span><span class="caret">▌</span></p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects"><span data-i18n="hero.ctaWork">Ver projetos</span> <i>→</i></a>
+            <a class="btn btn--ghost" href="assets/cv/renan-pontes-cv-pt.pdf" data-cv download><span data-i18n="hero.ctaCv">Baixar CV</span> <i>↓</i></a>
+          </div>
+          <ul class="social" data-social aria-label="Redes"></ul>
         </div>
+
+        <figure class="portrait">
+          <svg class="portrait__wheel" viewBox="-60 -60 120 120" aria-hidden="true">
+            <g class="wheel"><circle r="52" class="w-rim"/><circle r="47" class="w-rim2"/><circle r="9" class="w-hub"/>
+              <g class="w-spokes"></g><g class="w-cars"></g></g>
+          </svg>
+          <svg class="portrait__mane" viewBox="0 0 200 200" aria-hidden="true"><g class="mane"></g></svg>
+          <span class="portrait__ring" aria-hidden="true"></span>
+          <span class="portrait__frame"><img class="portrait__img" src="assets/img/renan.jpg" alt="Foto de Renan Pontes" width="640" height="640" fetchpriority="high"></span>
+          <svg class="portrait__fox" aria-hidden="true"><use href="#fox"/></svg>
+          <figcaption class="portrait__cap" data-i18n="hero.lensHint">passa o mouse aqui: nada é o que parece</figcaption>
+        </figure>
       </div>
 
-      <figure class="ascii" id="ascii">
-        <canvas id="ascii-cv" aria-hidden="true"></canvas>
-        <img id="avatar" src="assets/img/renan.jpg" alt="Foto de Renan Pontes" width="640" height="640" fetchpriority="high">
-        <figcaption class="ascii__cap"><span data-i18n="hero.asciiHint">passe o mouse pra decodificar</span><span class="ascii__fmt">renan.jpg · 640×640</span></figcaption>
-      </figure>
+      <div class="wrap">
+        <dl class="meta">
+          <div class="meta__card"><dt data-i18n="hero.k.base">base</dt><dd data-i18n="hero.location">São Paulo, Brasil</dd></div>
+          <div class="meta__card"><dt data-i18n="hero.k.time">aqui agora</dt><dd><span data-clock>--:--</span> <small>BRT</small></dd></div>
+          <div class="meta__card"><dt data-i18n="hero.k.status">status</dt><dd><i class="live"></i><span data-i18n="hero.v.status">aceitando projetos</span></dd></div>
+          <div class="meta__card"><dt data-i18n="hero.k.form">forma atual</dt><dd data-form>Zoroark</dd></div>
+        </dl>
+      </div>
     </div>
-
-    <div class="wrap">
-      <dl class="meta">
-        <div><dt data-i18n="hero.k.base">base</dt><dd data-i18n="hero.location">São Paulo, Brasil</dd></div>
-        <div><dt data-i18n="hero.k.time">hora local</dt><dd><span id="clock">--:--:--</span> <span class="dim">BRT</span></dd></div>
-        <div><dt data-i18n="hero.k.status">status</dt><dd><i class="live"></i><span data-i18n="hero.v.status">aberto a projetos</span></dd></div>
-        <div><dt data-i18n="hero.k.now">agora</dt><dd data-i18n="hero.status">CEO &amp; Co-fundador · Request.Coffee</dd></div>
-      </dl>
-      <ul class="hero__social" id="hero-social" aria-label="Redes"></ul>
-    </div>
+    <div class="hero__ghost" id="hero-ghost" aria-hidden="true"></div>
   </section>
-
-  <!-- ═════════════ marquee ═════════════ -->
-  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
 
   <!-- ═════════════ 01 ABOUT ═════════════ -->
   <section class="section" id="about">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">01</span>
-        <h2 class="sh__t" data-i18n="about.title">Sobre mim</h2>
-      </header>
-
+      <header class="sh reveal"><span class="sh__n">01</span><h2 class="sh__t" data-i18n="about.title">Sobre</h2></header>
       <div class="about">
         <div class="about__text reveal">
-          <p class="lead" data-i18n="about.p1">Da investigação forense ao desenvolvimento de soluções de defesa: minha trajetória é pautada por <strong>antecipar ameaças antes que elas virem incidentes</strong>.</p>
+          <p class="lead" data-i18n="about.p1"></p>
           <p data-i18n="about.p2"></p>
           <p data-i18n="about.p3"></p>
           <p data-i18n="about.p4"></p>
         </div>
-
-        <div class="term reveal" id="term">
-          <div class="term__bar"><b>renan@request: ~</b><span class="term__kbd"><kbd>/</kbd> <span data-i18n="term.focus">foca aqui</span></span></div>
+        <div class="term card reveal" id="term">
+          <div class="term__bar"><i></i><i></i><i></i><b>renan@request: ~</b></div>
           <div class="term__body" id="term-body" tabindex="0" aria-label="Terminal">
             <div class="term__log" id="term-log" aria-live="polite"></div>
             <form class="term__line" id="term-form" autocomplete="off" hidden>
@@ -168,62 +174,51 @@
               <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando">
             </form>
           </div>
-          <p class="term__hint" data-i18n="term.hint">Terminal interativo — digite <kbd>help</kbd></p>
+          <p class="term__hint" data-i18n="term.hint"></p>
         </div>
       </div>
-
-      <ol class="spec" id="spec"></ol>
+      <ul class="spec" id="spec"></ul>
     </div>
   </section>
 
-  <!-- ═════════════ 02 REQUEST.COFFEE ═════════════ -->
-  <section class="section" id="venture">
+  <!-- ═════════════ 02 REQUEST.COFFEE (flipped) ═════════════ -->
+  <section class="section section--flip" id="venture" data-flip>
+    <div class="flip__edge flip__edge--top" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">02</span>
-        <h2 class="sh__t" data-i18n="venture.title">Request.Coffee</h2>
-      </header>
-
-      <div class="venture reveal">
-        <div class="venture__intro">
-          <a class="venture__logo" href="https://request.coffee" target="_blank" rel="noopener">
-            <img src="assets/img/LogoNB.png" alt="Request.Coffee" width="180" height="180" loading="lazy">
-          </a>
-          <div>
-            <p class="venture__role" data-i18n="venture.role">CEO &amp; Co-fundador</p>
-            <p class="venture__award">★ <span data-i18n="venture.award">Top 5 empresas de cibersegurança do Brasil — The Manifest</span></p>
-          </div>
+      <header class="sh reveal"><span class="sh__n">02</span><h2 class="sh__t" data-i18n="venture.title">Request.Coffee</h2></header>
+      <article class="venture card reveal">
+        <div class="venture__brand">
+          <a class="venture__logo" href="https://request.coffee" target="_blank" rel="noopener"><img src="assets/img/LogoNB.png" alt="Request.Coffee" width="180" height="180" loading="lazy"></a>
+          <span class="pill" data-i18n="venture.role">CEO e co-fundador</span>
         </div>
-        <p class="venture__desc" data-i18n="venture.desc"></p>
-        <a class="lnk" href="https://request.coffee" target="_blank" rel="noopener"><span data-i18n="venture.visit">Acessar request.coffee</span> <i>↗</i></a>
-      </div>
-
-      <ul class="pillars reveal" id="pillars"></ul>
-
+        <div class="venture__body">
+          <p class="award">★ <span data-i18n="venture.award"></span></p>
+          <p class="venture__desc" data-i18n="venture.desc"></p>
+          <ul class="pillars" id="pillars"></ul>
+          <a class="btn btn--ghost btn--sm" href="https://request.coffee" target="_blank" rel="noopener"><span data-i18n="venture.visit">request.coffee</span> <i>↗</i></a>
+        </div>
+      </article>
       <div class="venture__more">
-        <a class="shot reveal" href="https://request.coffee" target="_blank" rel="noopener">
-          <span class="shot__bar">request.coffee <i>↗</i></span>
+        <a class="shot card reveal" href="https://request.coffee" target="_blank" rel="noopener">
+          <span class="shot__bar"><i></i><i></i><i></i><b>request.coffee</b></span>
           <img src="assets/img/request-coffee.jpg" alt="Página inicial da Request.Coffee" loading="lazy" width="1600" height="900">
         </a>
-
-        <div class="events reveal">
-          <h3 class="h3" data-i18n="venture.events">Onde estivemos</h3>
+        <div class="events card reveal">
+          <h3 class="h3" data-i18n="venture.events">Eventos</h3>
           <ol class="events__list" id="events"></ol>
-          <h3 class="h3" data-i18n="venture.follow">Siga a Request</h3>
-          <ul class="inline-links" id="venture-social"></ul>
-          <p class="venture__co" data-i18n="venture.co">Fundada em sociedade com Marcelo Rabello Barranco.</p>
+          <h3 class="h3" data-i18n="venture.follow">Request nas redes</h3>
+          <ul class="chips" id="venture-social"></ul>
+          <p class="venture__co" data-i18n="venture.co"></p>
         </div>
       </div>
     </div>
+    <div class="flip__edge flip__edge--bottom" aria-hidden="true"></div>
   </section>
 
   <!-- ═════════════ 03 JOURNEY ═════════════ -->
   <section class="section" id="journey">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">03</span>
-        <h2 class="sh__t" data-i18n="journey.title">Trajetória</h2>
-      </header>
+      <header class="sh reveal"><span class="sh__n">03</span><h2 class="sh__t" data-i18n="journey.title">Trajetória</h2></header>
       <ol class="timeline" id="timeline"></ol>
     </div>
   </section>
@@ -231,23 +226,22 @@
   <!-- ═════════════ 04 PROJECTS ═════════════ -->
   <section class="section" id="projects">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">04</span>
-        <h2 class="sh__t" data-i18n="projects.title">Projetos</h2>
-      </header>
-
-      <div class="proj-head reveal">
-        <p class="section__lede" data-i18n="projects.lede"></p>
+      <header class="sh reveal"><span class="sh__n">04</span><h2 class="sh__t" data-i18n="projects.title">Projetos</h2></header>
+      <p class="section__lede reveal" data-i18n="projects.lede"></p>
+      <div class="proj-bar reveal">
         <div class="filters" role="group" aria-label="Filtrar projetos">
-          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Todos</span><sup class="chip__n"></sup></button>
-          <button type="button" class="chip" data-filter="security" aria-pressed="false"><span data-i18n="filter.security">Segurança &amp; OSINT</span><sup class="chip__n"></sup></button>
-          <button type="button" class="chip" data-filter="enterprise" aria-pressed="false"><span data-i18n="filter.enterprise">Corporativo</span><sup class="chip__n"></sup></button>
-          <button type="button" class="chip" data-filter="ai" aria-pressed="false"><span data-i18n="filter.ai">IA &amp; Automação</span><sup class="chip__n"></sup></button>
-          <button type="button" class="chip" data-filter="web" aria-pressed="false"><span data-i18n="filter.web">Web &amp; Open source</span><sup class="chip__n"></sup></button>
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Todos</span> <b class="chip__n"></b></button>
+          <button type="button" class="chip" data-filter="security" aria-pressed="false"><span data-i18n="filter.security">Segurança</span> <b class="chip__n"></b></button>
+          <button type="button" class="chip" data-filter="enterprise" aria-pressed="false"><span data-i18n="filter.enterprise">Clientes</span> <b class="chip__n"></b></button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false"><span data-i18n="filter.ai">IA</span> <b class="chip__n"></b></button>
+          <button type="button" class="chip" data-filter="web" aria-pressed="false"><span data-i18n="filter.web">Open source</span> <b class="chip__n"></b></button>
+        </div>
+        <div class="views" role="group" aria-label="Visualização">
+          <button type="button" class="view is-active" data-view="cards" aria-pressed="true" data-i18n="projects.cards">cards</button>
+          <button type="button" class="view" data-view="list" aria-pressed="false" data-i18n="projects.list">lista</button>
         </div>
       </div>
-
-      <ol class="plist" id="grid"></ol>
+      <div class="grid" id="grid" data-view="cards"></div>
       <div class="peek" id="peek" aria-hidden="true"><div class="peek__in" id="peek-in"></div></div>
     </div>
   </section>
@@ -255,20 +249,11 @@
   <!-- ═════════════ 05 SKILLS ═════════════ -->
   <section class="section" id="skills">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">05</span>
-        <h2 class="sh__t" data-i18n="skills.title">Stack &amp; Competências</h2>
-      </header>
-
-      <div class="pit reveal" id="pit">
-        <p class="pit__hint"><span data-i18n="skills.play">arrasta, joga, bagunça</span> <button type="button" class="pit__btn" id="pit-shake" data-i18n="skills.shake">sacudir</button></p>
-      </div>
-
+      <header class="sh reveal"><span class="sh__n">05</span><h2 class="sh__t" data-i18n="skills.title">Stack</h2></header>
       <div class="stack" id="stack"></div>
-
-      <div class="skills-extra reveal">
+      <div class="card skills-extra reveal">
         <h3 class="h3" data-i18n="skills.tools">Ferramentas</h3>
-        <ul class="tags" id="tools"></ul>
+        <ul class="chips" id="tools"></ul>
         <p class="assess" id="assess"></p>
       </div>
     </div>
@@ -277,13 +262,10 @@
   <!-- ═════════════ 06 EDUCATION ═════════════ -->
   <section class="section" id="education">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">06</span>
-        <h2 class="sh__t" data-i18n="edu.title">Formação</h2>
-      </header>
+      <header class="sh reveal"><span class="sh__n">06</span><h2 class="sh__t" data-i18n="edu.title">Formação</h2></header>
       <div class="edu">
         <ol class="edu__list" id="edu"></ol>
-        <div class="edu__langs reveal">
+        <div class="card edu__langs reveal">
           <h3 class="h3" data-i18n="edu.langs">Idiomas</h3>
           <ul class="langs" id="langs"></ul>
         </div>
@@ -294,91 +276,65 @@
   <!-- ═════════════ 07 WRITING ═════════════ -->
   <section class="section" id="writing">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">07</span>
-        <h2 class="sh__t" data-i18n="writing.title">No LinkedIn eu escrevo sobre</h2>
-      </header>
-      <ol class="posts" id="posts"></ol>
-      <p class="reveal"><a class="lnk" href="https://www.linkedin.com/in/repontes/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="writing.follow">Acompanhe no LinkedIn</span> <i>↗</i></a></p>
+      <header class="sh reveal"><span class="sh__n">07</span><h2 class="sh__t" data-i18n="writing.title">O que eu escrevo no LinkedIn</h2></header>
+      <div class="posts" id="posts"></div>
+      <p class="center reveal"><a class="btn btn--ghost" href="https://www.linkedin.com/in/repontes/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="writing.follow">Me segue lá</span> <i>↗</i></a></p>
     </div>
   </section>
 
   <!-- ═════════════ 08 GITHUB ═════════════ -->
   <section class="section" id="github">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">08</span>
-        <h2 class="sh__t" data-i18n="gh.title">Atividade no GitHub</h2>
-      </header>
-
+      <header class="sh reveal"><span class="sh__n">08</span><h2 class="sh__t" data-i18n="gh.title">GitHub</h2></header>
       <div class="gh">
-        <div class="gh__side reveal">
+        <div class="gh__card card reveal">
+          <div class="gh__who"><img src="assets/img/renan.jpg" alt="" width="64" height="64" loading="lazy"><div><strong>Renan Pontes</strong><a href="https://github.com/Renan-Pontes" target="_blank" rel="noopener">@Renan-Pontes</a></div></div>
           <dl class="gh__stats">
-            <div><dd id="gh-repos-n">13</dd><dt data-i18n="gh.repos">repositórios públicos</dt></div>
-            <div><dd id="gh-followers">8</dd><dt data-i18n="gh.followers">seguidores</dt></div>
+            <div><dd id="gh-repos-n">14</dd><dt data-i18n="gh.repos">repositórios públicos</dt></div>
+            <div><dd id="gh-followers">9</dd><dt data-i18n="gh.followers">seguidores</dt></div>
             <div><dd id="gh-since">2023</dd><dt data-i18n="gh.since">no GitHub desde</dt></div>
           </dl>
           <p class="gh__note" data-i18n="gh.private"></p>
-          <a class="lnk" href="https://github.com/Renan-Pontes" target="_blank" rel="noopener"><span data-i18n="gh.profile">Ver perfil no GitHub</span> <i>↗</i></a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/Renan-Pontes" target="_blank" rel="noopener"><span data-i18n="gh.profile">Perfil no GitHub</span> <i>↗</i></a>
         </div>
         <div class="gh__repos reveal">
+          <h3 class="h3" data-i18n="gh.recent">Mexidos recentemente</h3>
           <ul class="repos" id="gh-repos"></ul>
         </div>
       </div>
-
-      <figure class="snake reveal">
-        <img src="https://raw.githubusercontent.com/Renan-Pontes/Renan-Pontes/output/snake-purple-dark.svg" alt="Snake roxa comendo minhas contribuições" data-i18n-alt="gh.snake" loading="lazy" width="880" height="192">
-      </figure>
     </div>
   </section>
 
   <!-- ═════════════ 09 OFFLINE ═════════════ -->
   <section class="section" id="offline">
     <div class="wrap">
-      <header class="sh reveal">
-        <span class="sh__n">09</span>
-        <h2 class="sh__t" data-i18n="offline.title">Fora do terminal</h2>
-      </header>
-      <ul class="hobbies reveal" id="hobbies"></ul>
-      <blockquote class="quote reveal"><p data-i18n="offline.quote"></p></blockquote>
-      <p class="dim reveal" data-i18n="offline.note"></p>
+      <header class="sh reveal"><span class="sh__n">09</span><h2 class="sh__t" data-i18n="offline.title">Fora do terminal</h2></header>
+      <ul class="hobbies" id="hobbies"></ul>
+      <blockquote class="quote card reveal"><p data-i18n="offline.quote"></p></blockquote>
+      <p class="center dim reveal" data-i18n="offline.note"></p>
     </div>
   </section>
 
-  <!-- ═════════════ 10 CONTACT ═════════════ -->
-  <section class="section contact-sec" id="contact">
+  <!-- ═════════════ 10 CONTACT (flipped) ═════════════ -->
+  <section class="section section--flip section--last" id="contact" data-flip>
+    <div class="flip__edge flip__edge--top" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="sh sh--ink reveal">
-        <span class="sh__n">10</span>
-        <span class="sh__c">$ <span data-i18n="contact.sub">vamos conversar</span></span>
-      </header>
-
-      <h2 class="contact__big reveal" data-i18n="contact.big">Bora<br>conversar?</h2>
-
+      <header class="sh reveal"><span class="sh__n">10</span><h2 class="sh__t" data-i18n="contact.title">Contato</h2></header>
+      <h3 class="contact__big reveal" data-i18n="contact.big">Bora conversar?</h3>
       <div class="contact">
         <div class="contact__side reveal">
           <p class="contact__lede" data-i18n="contact.lede"></p>
-          <div class="mailbox">
+          <div class="mailbox card">
             <a href="mailto:pontesrenan357@gmail.com" class="mailbox__addr">pontesrenan357@gmail.com</a>
-            <button type="button" class="mailbox__copy" id="copy-mail" data-i18n="contact.copy">Copiar e-mail</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="copy-mail" data-i18n="contact.copy">Copiar e-mail</button>
           </div>
           <ul class="contact__links" id="contact-links"></ul>
         </div>
-
-        <form class="form reveal" id="contact-form" novalidate>
-          <label class="field">
-            <span data-i18n="form.name">Seu nome</span>
-            <input type="text" name="name" required maxlength="80" autocomplete="name">
-          </label>
-          <label class="field">
-            <span data-i18n="form.topic">Assunto</span>
-            <select name="topic" id="form-topic"></select>
-          </label>
-          <label class="field">
-            <span data-i18n="form.msg">Mensagem</span>
-            <textarea name="msg" rows="5" required maxlength="2000" data-i18n-placeholder="form.placeholder" placeholder=""></textarea>
-          </label>
-          <button type="submit" class="btn"><span data-i18n="form.send">Abrir no meu e-mail</span> <i>→</i></button>
+        <form class="form card reveal" id="contact-form" novalidate>
+          <label class="field"><span data-i18n="form.name">Seu nome</span><input type="text" name="name" required maxlength="80" autocomplete="name"></label>
+          <label class="field"><span data-i18n="form.topic">Assunto</span><select name="topic" id="form-topic"></select></label>
+          <label class="field"><span data-i18n="form.msg">Mensagem</span><textarea name="msg" rows="5" required maxlength="2000" data-i18n-placeholder="form.placeholder" placeholder=""></textarea></label>
+          <button type="submit" class="btn btn--primary"><span data-i18n="form.send">Abrir no meu e-mail</span> <i>→</i></button>
           <p class="form__note" data-i18n="form.note"></p>
         </form>
       </div>
@@ -389,11 +345,13 @@
 
 <footer class="foot">
   <div class="wrap foot__inner">
-    <p class="foot__exit"><span class="u">renan@request</span>:<span class="p">~</span>$ exit<span class="caret">_</span></p>
-    <ul class="foot__social" id="foot-social" aria-label="Redes"></ul>
+    <svg class="foot__fox" aria-hidden="true"><use href="#fox"/></svg>
+    <p class="foot__exit"><span class="u">renan@request</span>:<span class="p">~</span>$ exit<span class="caret">▌</span></p>
+    <p class="foot__thanks" data-i18n="foot.thanks">Valeu pela visita!</p>
+    <ul class="social" data-social aria-label="Redes"></ul>
     <div class="foot__meta">
       <span>© <span id="year">2026</span> Renan Pontes</span>
-      <span data-i18n="foot.built">Feito do zero — sem framework, sem rastreamento.</span>
+      <span data-i18n="foot.built"></span>
       <a href="#top" data-i18n="foot.top">Voltar ao topo</a>
     </div>
   </div>
@@ -401,15 +359,14 @@
 
 <dialog class="modal" id="modal" aria-labelledby="modal-title">
   <div class="modal__box">
-    <button type="button" class="modal__close" id="modal-close" data-i18n-aria="modal.close" aria-label="Fechar">esc ✕</button>
+    <button type="button" class="modal__close" id="modal-close" data-i18n-aria="modal.close" aria-label="Fechar">✕</button>
     <div class="modal__content" id="modal-content"></div>
   </div>
 </dialog>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<noscript><style>.reveal{opacity:1!important;transform:none!important}#ascii-cv{display:none}#avatar{opacity:1!important}</style></noscript>
-<script src="assets/js/data.js?v=b33f4fe"></script>
-<script src="assets/js/app.js?v=b33f4fe"></script>
+<noscript><style>.reveal,.card-p{opacity:1!important;transform:none!important}</style></noscript>
+<script src="assets/js/data.js?v=nz3"></script>
+<script src="assets/js/app.js?v=nz3"></script>
 </body>
 </html>

@@ -2,17 +2,20 @@
 
 **https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
 
-Site pessoal bilíngue (PT/EN). Visual editorial: fundo tinta, um roxo só (`#9b6bff`), tipografia
-grande, metadados em mono e linhas finas no lugar de cards. Sem gradiente em texto, sem bolhas de brilho.
+Site pessoal bilíngue (PT/EN) com duas formas, inspiradas em Pokémon Black & White:
+a do **N** (branco e verde) e a do **Zoroark** (preto e vermelho). Toda a arte é original
+(raposa, roda-gigante, juba); nada de sprite ou artwork oficial.
 
-Coisas pra mexer:
+- **Ilusão**: na primeira visita o site abre como N e a ilusão cai pro Zoroark. O botão de raposa
+  no menu troca a forma com uma revelação circular a partir do clique (View Transitions).
+- **Lente** no topo: o mouse abre um círculo que mostra a outra forma por baixo (no celular, tocar
+  na foto troca a forma).
+- **Seções invertidas** (`data-flip`: Request.Coffee e Contato) sempre aparecem na forma oposta,
+  então a página alterna entre N e Zoroark rolando.
+- Projetos em **cards** ou **lista** (na lista, o preview segue o cursor) e o **terminal** de
+  verdade, com `zorua`, `zoroark` e `n` pra trocar a forma.
 
-- **Retrato em ASCII** no hero: a foto vira caracteres; o mouse (ou o toque) abre uma lente que mostra os pixels reais.
-- **Faixa roxa** de especialidades que acelera com a velocidade do scroll e inverte quando você rola pra cima.
-- **Índice de projetos** em lista: passando o mouse, um preview do projeto segue o cursor; clique abre o modal.
-- **Caixa de física** da stack: os ícones caem, dá pra arrastar, arremessar e sacudir.
-- **Terminal de verdade** na seção Sobre (com flag escondida), relógio de São Paulo ao vivo e o caminho no nav
-  (`~/renan/projetos`) que muda conforme a seção.
+Cores ficam em `assets/css/style.css`, nos blocos `[data-theme="zoroark"]` e `[data-theme="n"]`.
 
 HTML/CSS/JS puro: sem framework, sem build, sem rastreamento. Publicado pelo GitHub Pages
 direto da raiz do repositório.
@@ -21,7 +24,7 @@ direto da raiz do repositório.
 
 | # | Seção | Fonte do conteúdo |
 |---|---|---|
-| — | Hero: retrato ASCII, cargo, papéis digitando, CV, redes, hora local | LinkedIn |
+| — | Hero: foto com roda-gigante/juba, lente da ilusão, cargo, CV, redes, hora local | LinkedIn |
 | 01 | Sobre + terminal interativo + especialidades | LinkedIn ("Sobre") |
 | 02 | Request.Coffee: pilares, eventos, redes | request.coffee |
 | 03 | Trajetória (linha do tempo com duração calculada) | LinkedIn ("Experiência") |
@@ -43,8 +46,8 @@ index.html              marcação das seções + SEO
 cv.html                 currículo imprimível (lê o mesmo data.js)
 404.html                página de erro do GitHub Pages
 assets/js/data.js       TODO o conteúdo, em PT e EN  ← edite aqui
-assets/js/app.js        renderização, i18n, ASCII, física, terminal, animações
-assets/css/style.css    tema (tinta + roxo), layout, animações, responsivo
+assets/js/app.js        renderização, i18n, formas N/Zoroark, lente, terminal
+assets/css/style.css    as duas formas, layout, animações, responsivo
 assets/cv/              PDFs do currículo (pt / en)
 assets/fonts/           Space Grotesk + JetBrains Mono (woff2, auto-hospedadas)
 assets/icons/           ícones da stack (SVG)
@@ -141,7 +144,7 @@ python -m http.server 8000
 
 ## Acessibilidade e desempenho
 
-- Respeita `prefers-reduced-motion`: ASCII fica estático, faixa para, física vira grade fixa, revelações desligam.
+- Respeita `prefers-reduced-motion`: sem abertura automática, sem lente e sem animação; o botão troca a forma na hora.
 - Link "pular para o conteúdo", foco visível, `aria-*` nos controles, modal com `<dialog>`.
 - Fontes auto-hospedadas (sem Google Fonts em produção), ícones locais, imagens com `lazy`.
 - Únicas requisições externas: a API pública do GitHub (seção 08, com cache na sessão e

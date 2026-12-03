@@ -559,7 +559,7 @@ const I18N = {
     'about.p2': 'Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail). Depois passei um tempo na LIT fazendo investigação e inteligência.',
     'about.p3': 'Em 2025 abri a <strong>Request.Coffee</strong> com o Marcelo. A gente faz treinamento de segurança ofensiva com laboratório de CTF próprio, consultoria e software sob medida pra quem precisa que o sistema não vire o próximo caso de perícia.',
     'about.p4': 'No tempo livre eu faço coisa pra mesa de RPG, pros jogos de sábado com os amigos e uns experimentos com IA rodando local. Tá quase tudo aberto no GitHub.',
-    'term.hint': 'é um terminal de verdade, digita <kbd>help</kbd>',
+    'term.hint': 'é um terminal de verdade: <kbd>help</kbd>, ou <kbd>zorua</kbd> se quiser ver uma coisa',
     'venture.title': 'Request.Coffee', 'venture.sub': '',
     'venture.role': 'CEO e co-fundador',
     'venture.award': 'Top 5 em cibersegurança no Brasil pela The Manifest',
@@ -602,7 +602,12 @@ const I18N = {
     'term.focus': 'foca aqui',
     'projects.open': 'abrir', 'projects.empty': 'nada aqui ainda.',
     'skills.play': 'pode arrastar e jogar os ícones.', 'skills.shake': 'sacudir',
-    'contact.big': 'Bora<br>conversar?'
+    'contact.big': 'Bora<br>conversar?',
+    'illusion.label': 'ilusão', 'illusion.aria': 'Trocar a forma do site para {to}',
+    'illusion.toN': 'ilusão: forma do N', 'illusion.toZ': 'ilusão desfeita: Zoroark',
+    'illusion.break': 'a ilusão caiu. era o Zoroark o tempo todo.',
+    'hero.lensHint': 'passa o mouse: nada aqui é o que parece', 'hero.lensHintTouch': 'toca na foto: nada aqui é o que parece', 'hero.k.form': 'forma atual',
+    'projects.cards': 'cards', 'projects.list': 'lista'
   },
   en: {
     'meta.title': 'Renan Pontes · CEO of Request.Coffee · offensive security and forensics',
@@ -621,7 +626,7 @@ const I18N = {
     'about.p2': 'That is what pulled me into code. At Ventura, alongside the forensics work, I started writing the detection tooling (Python, regex, alerts on CloudTrail logs). Then I spent a while at LIT doing investigations and intelligence.',
     'about.p3': 'In 2025 I started <strong>Request.Coffee</strong> with Marcelo. We do offensive security training on our own CTF labs, consulting, and custom software for people who need their system not to become the next forensics case.',
     'about.p4': 'In my spare time I build things for my RPG table, for Saturday game nights with friends, and some experiments with AI running locally. Most of it is open on GitHub.',
-    'term.hint': "it's a real terminal, type <kbd>help</kbd>",
+    'term.hint': "it's a real terminal: <kbd>help</kbd>, or <kbd>zorua</kbd> if you want to see something",
     'venture.title': 'Request.Coffee', 'venture.sub': '',
     'venture.role': 'CEO and co-founder',
     'venture.award': 'Top 5 cybersecurity company in Brazil by The Manifest',
@@ -664,7 +669,12 @@ const I18N = {
     'term.focus': 'to focus',
     'projects.open': 'open', 'projects.empty': 'nothing here yet.',
     'skills.play': 'you can drag and throw the icons.', 'skills.shake': 'shake',
-    'contact.big': "Let's<br>talk."
+    'contact.big': "Let's<br>talk.",
+    'illusion.label': 'illusion', 'illusion.aria': 'Switch the site to {to} form',
+    'illusion.toN': "illusion: N's form", 'illusion.toZ': 'illusion broken: Zoroark',
+    'illusion.break': 'the illusion broke. it was Zoroark all along.',
+    'hero.lensHint': 'hover it: nothing here is what it seems', 'hero.lensHintTouch': 'tap the photo: nothing here is what it seems', 'hero.k.form': 'current form',
+    'projects.cards': 'cards', 'projects.list': 'list'
   }
 };
 

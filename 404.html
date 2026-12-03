@@ -5,30 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Renan Pontes</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d0a12">
+<meta name="theme-color" content="#0f0c11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=b33f4fe">
+<link rel="stylesheet" href="/assets/css/style.css?v=nz3">
 <style>
   body{min-height:100svh;display:grid;place-items:center;padding:24px}
   .nf{width:min(680px,100%);display:grid;gap:26px}
-  .nf__code{font-weight:600;font-size:clamp(7rem,30vw,14rem);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--vi);margin-left:-.05em}
-  .nf__code span{color:var(--vi)}
+  .nf__code{font-weight:600;font-size:clamp(7rem,30vw,14rem);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--acc);margin-left:-.05em}
+  .nf__code span{color:var(--acc)}
   .nf .term__body{height:auto;min-height:130px}
-  .nf .btn{background:var(--vi);color:var(--vi-ink);border-color:var(--vi);justify-self:start}
-  .nf .btn:hover{background:transparent;color:var(--vi)}
+  .nf .btn{justify-self:start}
 </style>
 </head>
-<body>
-<div class="grain" aria-hidden="true"></div>
+<body data-theme="zoroark">
+<div class="bg" aria-hidden="true"><span class="bg__blob b1"></span><span class="bg__blob b2"></span></div>
 <main class="nf">
   <p class="nf__code">4<span>0</span>4</p>
-  <div class="term">
-    <div class="term__bar"><b>renan@request: ~</b></div>
+  <div class="term card">
+    <div class="term__bar"><i></i><i></i><i></i><b>renan@request: ~</b></div>
     <div class="term__body">
       <div class="term__log" id="log"></div>
     </div>
   </div>
-  <a class="btn" href="/" id="home">Voltar ao portfólio →</a>
+  <a class="btn btn--primary" href="/" id="home">Voltar ao portfólio →</a>
 </main>
 <script>
 (function () {
