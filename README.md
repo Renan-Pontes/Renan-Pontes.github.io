@@ -126,6 +126,12 @@ Trabalho de clientes e privado é anonimizado de propósito: sem nome de cliente
 repositório, sem link, sem dado real. Os cards descrevem o problema, a stack e o resultado.
 Mantenha assim.
 
+## Cache depois do deploy
+
+Os links de CSS/JS levam `?v=<versão>` (em `index.html`, `404.html` e `cv.html`). Ao mudar CSS ou JS,
+troque esse valor (o hash curto do commit serve), senão quem já visitou pode ver o HTML novo com o
+CSS antigo por até 10 minutos.
+
 ## Visualizar localmente
 
 ```bash
