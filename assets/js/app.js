@@ -597,6 +597,101 @@
     g.innerHTML = h;
   }
 
+  /* N's hair in the wind: tapered lime strands streaming right from behind the portrait */
+  function buildHair() {
+    const g = $('.hair');
+    if (!g) return;
+    let h = '';
+    [[70, 40, 0], [92, 34, -1.2], [118, 46, -2.1], [140, 30, -.6], [162, 38, -3]].forEach(([y, w, d], i) => {
+      const x0 = 60, x1 = 290, dy = (i % 2 ? 1 : -1) * 18;
+      h += `<path style="--d:${d}s" d="M${x0} ${y} C ${x0 + 70} ${y - w * .6 + dy}, ${x0 + 140} ${y + w * .5}, ${x1} ${y + dy - 10}
+        C ${x0 + 150} ${y + w * .9}, ${x0 + 80} ${y + w * .2 + dy}, ${x0} ${y + w * .35} Z"/>`;
+    });
+    g.innerHTML = h;
+  }
+
+  /* hero ground: a night meadow with blue flowers (Zorua) or a cloud bank (N) */
+  function buildGround() {
+    const night = $('.ground--night'), sky = $('.ground--sky');
+    if (!night) return;
+    let blades = 'M0 200 L0 150', flowers = '';
+    for (let x = 0; x <= 1440; x += 12) {
+      const top = 120 + Math.sin(x / 90) * 14 + Math.random() * 22;
+      blades += ` L${x} ${(150 + Math.sin(x / 60) * 8).toFixed(0)} L${x + 5} ${top.toFixed(0)} L${x + 9} ${(152 + Math.cos(x / 70) * 6).toFixed(0)}`;
+    }
+    blades += ' L1440 200 Z';
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * 1440, y = 135 + Math.random() * 60, r = 1.6 + Math.random() * 3.4;
+      flowers += `<circle class="fl${Math.random() < .3 ? ' w' : ''}" style="--d:${(Math.random() * 4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}"/>`;
+    }
+    night.innerHTML = `<path class="grass" d="${blades}"/>${flowers}`;
+    let clouds = '';
+    for (let i = 0; i < 16; i++) {
+      const x = i * 100 - 40 + Math.random() * 40, r = 60 + Math.random() * 70;
+      clouds += `<circle class="cl" cx="${x.toFixed(0)}" cy="${(200 + r * .25).toFixed(0)}" r="${r.toFixed(0)}"/>`;
+    }
+    sky.innerHTML = clouds;
+  }
+
+  /* atmosphere: red petals + wind streaks under N's sky, fireflies in Zorua's night */
+  function initAtmos() {
+    const cv = $('#atmos');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, raf = null, last = 0;
+    const petals = [], flies = [], streaks = [];
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = W < 700 ? 14 : 26;
+      petals.length = 0; flies.length = 0;
+      for (let i = 0; i < n; i++) petals.push({ x: Math.random() * W, y: Math.random() * H, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .04, vx: .4 + Math.random() * .9, vy: .25 + Math.random() * .5, ph: Math.random() * 6, c: Math.random() < .25 ? '#f39a3a' : (Math.random() < .5 ? '#e8512f' : '#d8324a') });
+      for (let i = 0; i < n + 8; i++) flies.push({ x: Math.random() * W, y: H * .3 + Math.random() * H * .7, a: Math.random() * 6, sp: .2 + Math.random() * .5, ph: Math.random() * 6, r: 1.2 + Math.random() * 2 });
+    }
+    function draw(now) {
+      raf = null;
+      const dt = Math.min(3, (now - last) / 16.7 || 1); last = now;
+      ctx.clearRect(0, 0, W, H);
+      const n = document.body.dataset.theme === 'n';
+      if (n) {
+        if (Math.random() < .02 * dt && streaks.length < 5) streaks.push({ x: -300, y: Math.random() * H * .8, w: 160 + Math.random() * 260, v: 9 + Math.random() * 7, a: .5 + Math.random() * .4 });
+        ctx.lineCap = 'round';
+        for (let i = streaks.length - 1; i >= 0; i--) {
+          const s = streaks[i]; s.x += s.v * dt;
+          const g = ctx.createLinearGradient(s.x - s.w, 0, s.x, 0);
+          g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${s.a})`);
+          ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(s.x - s.w, s.y + 10); ctx.quadraticCurveTo(s.x - s.w / 2, s.y - 14, s.x, s.y); ctx.stroke();
+          if (s.x - s.w > W) streaks.splice(i, 1);
+        }
+        for (const p of petals) {
+          p.ph += .02 * dt; p.x += (p.vx + Math.sin(p.ph) * .6) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+          if (p.x > W + 20) p.x = -20; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, .55 + Math.sin(p.ph * 2) * .3);
+          ctx.fillStyle = p.c; ctx.globalAlpha = .75;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+      } else {
+        for (const f of flies) {
+          f.a += (Math.random() - .5) * .3 * dt; f.ph += .04 * dt;
+          f.x += Math.cos(f.a) * f.sp * dt; f.y += Math.sin(f.a) * f.sp * dt - .05 * dt;
+          if (f.x < -10) f.x = W + 10; if (f.x > W + 10) f.x = -10; if (f.y < H * .15) f.y = H + 10; if (f.y > H + 10) f.y = H * .4;
+          const glow = .35 + (Math.sin(f.ph) + 1) * .3;
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7);
+          g.addColorStop(0, `rgba(236,246,170,${glow})`); g.addColorStop(.25, `rgba(190,230,120,${glow * .5})`); g.addColorStop(1, 'rgba(190,230,120,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 7, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!REDUCED && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+    size();
+    window.addEventListener('resize', size, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && !REDUCED) raf = requestAnimationFrame(draw); });
+    if (REDUCED) draw(16.7); else raf = requestAnimationFrame(draw);
+  }
+
   function buildWheel() {
     const spokes = $('.w-spokes'), cars = $('.w-cars');
     if (!spokes) return;
@@ -932,6 +1027,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     buildWheel();
     buildMane();
+    buildHair();
+    buildGround();
+    initAtmos();
     renderSocial();
     renderChipCounts();
     initChrome();

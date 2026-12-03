@@ -12,24 +12,24 @@
 @font-face{font-family:"Space Grotesk";src:url("assets/fonts/space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --ink:#1a1417;--ink2:#4d4045;--dim:#7d6f74;--line:#efe2e4;--v:#b8233a;--v2:#e0344c;--v3:#f08a98;--bgv:#fbf4f5;
+  --ink:#141a33;--ink2:#434a66;--dim:#737a96;--line:#e4e7f2;--v:#c21d3a;--v2:#e8304a;--v3:#f08a98;--bgv:#f5f6fb;
   --display:"Space Grotesk",system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{background:#1a1417}
+html{background:#0b1130}
 body{margin:0;font-family:var(--sans);color:var(--ink);font-size:9.6pt;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
 
-.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#0f0c11;color:#f3ebee;font-family:var(--mono);font-size:12px}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#070b24;color:#eef0ff;font-family:var(--mono);font-size:12px}
 .toolbar a,.toolbar button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(233,213,255,.25);background:rgba(124,58,237,.25);color:#fff;font:inherit;cursor:pointer}
 .toolbar a:hover,.toolbar button:hover{background:#e0344c}
 .toolbar .on{background:#e0344c}
 
 .page{width:210mm;min-height:297mm;margin:16px auto;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);display:grid;grid-template-rows:auto 1fr}
 .head{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14mm 14mm 9mm;color:#fff;overflow:hidden;
-  background:linear-gradient(105deg,#0f0c11 0%,#2a1218 50%,#8f1a2e 100%)}
+  background:linear-gradient(105deg,#070b24 0%,#152452 55%,#8e1530 100%)}
 .head::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 2px 2px,rgba(233,213,255,.14) 1px,transparent 1.3px);background-size:16px 16px;pointer-events:none}
 .head svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:16px}
 .photo{position:relative;z-index:1;width:30mm;height:30mm;border-radius:50%;object-fit:cover;border:2px solid rgba(233,213,255,.6)}
@@ -138,7 +138,7 @@ h2{break-after:avoid}
   </div>
 </article>
 
-<script src="assets/js/data.js?v=nz3"></script>
+<script src="assets/js/data.js?v=nz6"></script>
 <script>
 (function () {
   'use strict';
