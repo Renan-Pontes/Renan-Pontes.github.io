@@ -40,30 +40,30 @@ const VENTURE = {
   pillars: [
     {
       icon: 'terminal', hue: 268,
-      pt: { t: 'Request Labs', d: 'Laboratórios CTF com cenários reais para treinar ataque e defesa em ambiente controlado. Plataforma própria e patenteada.', tag: 'Patente BR 10 2025 020197 6' },
-      en: { t: 'Request Labs', d: 'CTF labs with real-world scenarios to train attack and defence in a controlled environment. Own, patented platform.', tag: 'Patent BR 10 2025 020197 6' }
+      pt: { t: 'Request Labs', d: 'Laboratório de CTF com cenário real pra treinar ataque e defesa. A plataforma é nossa, com patente depositada.', tag: 'Patente BR 10 2025 020197 6' },
+      en: { t: 'Request Labs', d: 'CTF labs built on real scenarios to practise attack and defence. Our own platform, patent filed.', tag: 'Patent BR 10 2025 020197 6' }
     },
     {
       icon: 'shield', hue: 292,
-      pt: { t: 'Consultoria', d: 'Pentest, SOC e DevSecOps com equipe sênior e atendimento em todo o Brasil.', tag: 'Pentest · SOC · DevSecOps' },
+      pt: { t: 'Consultoria', d: 'Pentest, SOC e DevSecOps pra empresas do Brasil todo.', tag: 'Pentest · SOC · DevSecOps' },
       en: { t: 'Consulting', d: 'Pentest, SOC and DevSecOps with a senior team, serving companies across Brazil.', tag: 'Pentest · SOC · DevSecOps' }
     },
     {
       icon: 'users', hue: 318,
-      pt: { t: 'Comunidade & Eventos', d: 'Imersões práticas e encontros para técnicos e lideranças — SENAI, C-Levels, Mulheres em Tech.', tag: 'SENAI · Layers · CISO' },
-      en: { t: 'Community & Events', d: 'Hands-on immersions and meetups for practitioners and leadership — SENAI, C-Levels, Women in Tech.', tag: 'SENAI · Layers · CISO' }
+      pt: { t: 'Comunidade & Eventos', d: 'Imersões e encontros com SENAI, C-Levels e Mulheres em Tech.', tag: 'SENAI · Layers · CISO' },
+      en: { t: 'Community & Events', d: 'Hands-on immersions and meetups with SENAI, C-Levels and Women in Tech.', tag: 'SENAI · Layers · CISO' }
     },
     {
       icon: 'cap', hue: 250,
-      pt: { t: 'Academy & CrackerRank', d: 'Treinamentos estruturados em cibersegurança e uma plataforma de desafios e competições.', tag: 'Em desenvolvimento' },
+      pt: { t: 'Academy & CrackerRank', d: 'Trilha de cursos e uma plataforma de desafios. Ainda em construção.', tag: 'Em desenvolvimento' },
       en: { t: 'Academy & CrackerRank', d: 'Structured cybersecurity training and a challenge-and-competition platform.', tag: 'In development' }
     }
   ],
   events: [
-    { date: '2025-09-25', url: 'https://www.linkedin.com/posts/request-coffee_senai-requestlabs-ciberseguranaexa-activity-7377445486254886913-A6FP', pt: { t: 'Imersão Request Labs no SENAI', d: 'CTF interativo, palestras e prática — com o prof. Tiago Demay, MSc.' }, en: { t: 'Request Labs immersion at SENAI', d: 'Interactive CTF, talks and hands-on practice — with Prof. Tiago Demay, MSc.' } },
+    { date: '2025-09-25', url: 'https://www.linkedin.com/posts/request-coffee_senai-requestlabs-ciberseguranaexa-activity-7377445486254886913-A6FP', pt: { t: 'Imersão Request Labs no SENAI', d: 'CTF, palestras e prática, com o prof. Tiago Demay.' }, en: { t: 'Request Labs immersion at SENAI', d: 'CTF, talks and practice, with Prof. Tiago Demay.' } },
     { date: '2026-05-07', pt: { t: 'Técnicos e Experts em Tecnologia', d: 'Encontro para profissionais técnicos e especialistas.' }, en: { t: 'Technical Experts meetup', d: 'A session for technical professionals and specialists.' } },
     { date: '2026-05-14', pt: { t: 'C-Levels em Geral', d: 'Lideranças executivas discutindo risco cibernético.' }, en: { t: 'C-Levels', d: 'Executive leadership discussing cyber risk.' } },
-    { date: '2026-05-15', pt: { t: 'C-Levels — Mulheres em Tech', d: 'Lideranças femininas no setor de tecnologia.' }, en: { t: 'C-Levels — Women in Tech', d: 'Women leaders in the technology sector.' } },
+    { date: '2026-05-15', pt: { t: 'C-Levels: Mulheres em Tech', d: 'Lideranças femininas no setor de tecnologia.' }, en: { t: 'C-Levels: Women in Tech', d: 'Women leaders in the technology sector.' } },
     { date: '2026-09-28', pt: { t: 'Imersão Request no SENAI', d: 'Imersão prática em cibersegurança.' }, en: { t: 'Request immersion at SENAI', d: 'Hands-on cybersecurity immersion.' } }
   ],
   socials: [
@@ -83,24 +83,22 @@ const EXPERIENCE = [
     company: 'Request.Coffee', url: 'https://request.coffee',
     pt: {
       role: 'CEO & Co-fundador', place: 'São Paulo · Híbrido',
-      summary: 'Fundei a empresa do zero para unir desenvolvimento de software e segurança ofensiva — treinamentos de elite e software seguro sob medida.',
+      summary: 'Abri a empresa com meu sócio em 2025. Cuido do produto, dos treinamentos e da parte técnica dos projetos de cliente.',
       points: [
-        'Liderança estratégica: visão da empresa unindo desenvolvimento de software e segurança ofensiva.',
-        'Programas de treinamento em Ethical Hacking, Pentest e Defensive Coding.',
-        'Arquitetura de segurança: software seguro e ferramentas de segurança sob medida para clientes corporativos.',
-        'Crescimento: parcerias e expansão no mercado de educação em cibersegurança.',
-        'Request Labs: plataforma própria de CTF, com patente depositada.'
+        'Montei os treinamentos de Ethical Hacking, Pentest e Defensive Coding.',
+        'Desenho e escrevo software e ferramenta de segurança pra cliente corporativo.',
+        'Construímos o Request Labs, nossa plataforma de CTF (patente depositada).',
+        'Fecho parcerias e levo a Request pra eventos, como as imersões no SENAI.'
       ]
     },
     en: {
       role: 'CEO & Co-founder', place: 'São Paulo · Hybrid',
-      summary: 'Built the company from the ground up to bridge software development and offensive security — elite training and custom secure software.',
+      summary: 'Started the company with my partner in 2025. I own product, training and the technical side of client projects.',
       points: [
-        "Strategic leadership: the company's vision bridges software development and offensive security.",
-        'Training programmes in Ethical Hacking, Pentesting and Defensive Coding.',
-        'Security architecture: secure software and custom security tooling for corporate clients.',
-        'Growth: partnerships and expansion into the cybersecurity education market.',
-        'Request Labs: an in-house CTF platform with a filed patent.'
+        'Built the Ethical Hacking, Pentesting and Defensive Coding courses.',
+        'Design and write security software and tooling for corporate clients.',
+        'We built Request Labs, our CTF platform (patent filed).',
+        'Close partnerships and take Request to events, like the SENAI immersions.'
       ]
     },
     tags: ['Leadership', 'Ethical Hacking', 'Pentest', 'Training', 'Secure Software']
@@ -110,22 +108,22 @@ const EXPERIENCE = [
     company: 'LIT — Inteligência e Tecnologia',
     pt: {
       role: 'Investigative Analyst', place: 'São Paulo · Presencial',
-      summary: 'Investigações de inteligência digital e identificação de ameaças com análise orientada por tecnologia.',
+      summary: 'Investigação e inteligência digital: achar a ameaça no meio de muito dado.',
       points: [
-        'Investigações de alto nível focadas em inteligência digital e identificação de ameaças.',
-        'Monitoramento e análise de conjuntos de dados complexos para relatórios investigativos.',
-        'Documentação de inteligência para apoiar decisão e avaliação de risco.',
-        'Otimizou fluxos de investigação com análise orientada por tecnologia, reduzindo o tempo até identificar ameaças críticas.'
+        'Investigações de inteligência digital e identificação de ameaças.',
+        'Análise de bases grandes pra montar relatório investigativo.',
+        'Relatórios de inteligência pra apoiar decisão de risco.',
+        'Automatizei parte do fluxo de investigação, o que encurtou o tempo até achar as ameaças críticas.'
       ]
     },
     en: {
       role: 'Investigative Analyst', place: 'São Paulo · On-site',
-      summary: 'Digital-intelligence investigations and threat identification driven by technical analysis.',
+      summary: 'Investigations and digital intelligence: finding the threat inside a lot of data.',
       points: [
-        'High-level investigations focused on digital intelligence and threat identification.',
-        'Monitored and analysed complex data sets to surface patterns for investigative reports.',
-        'Intelligence documentation supporting decision-making and risk assessment.',
-        'Optimised investigation workflows with technology-driven analysis, cutting time-to-identify for critical threats.'
+        'Digital intelligence investigations and threat identification.',
+        'Analysed large data sets to build investigative reports.',
+        'Wrote intelligence reports to support risk decisions.',
+        'Automated part of the investigation workflow, which cut the time to find critical threats.'
       ]
     },
     tags: ['OSINT', 'Threat Intelligence', 'Data Analysis', 'Reporting']
@@ -135,22 +133,22 @@ const EXPERIENCE = [
     company: 'Ventura ERM',
     pt: {
       role: 'Software Engineer', place: 'São Paulo · Híbrido',
-      summary: 'Engenharia de software com foco em segurança: automação de detecção e alertas em nuvem em tempo real.',
+      summary: 'Ferramentas internas de detecção e alerta, escritas por quem fazia a perícia.',
       points: [
         'Scripts em Python/RegEx para automatizar detecção de comportamento malicioso, análise de tráfego de firewall e monitoramento de IPs.',
         'Sistema de alertas integrado à AWS usando logs do CloudTrail para reportar ameaças de infraestrutura em tempo real.',
         'Sistema próprio de gestão de tarefas para fluxos de projeto, alocação de recursos e rastreio de evidências.',
-        'Ciclo completo de desenvolvimento, QA, documentação e times ágeis multidisciplinares.'
+        'Do desenvolvimento ao QA e à documentação, em time pequeno.'
       ]
     },
     en: {
       role: 'Software Engineer', place: 'São Paulo · Hybrid',
-      summary: 'Security-minded software engineering: detection automation and real-time cloud alerting.',
+      summary: 'Internal detection and alerting tools, written by someone who also did the forensics.',
       points: [
         'Python/RegEx tooling to automate detection of malicious behaviour, firewall traffic analysis and IP monitoring.',
         'AWS-integrated alerting built on CloudTrail logs to report infrastructure threats in real time.',
         'In-house task management system for project workflows, resource allocation and evidence tracking.',
-        'Full-cycle development, QA, documentation and cross-functional Agile teams.'
+        'Development through QA and documentation, in a small team.'
       ]
     },
     tags: ['Python', 'RegEx', 'AWS CloudTrail', 'CloudFormation', 'Automation']
@@ -160,10 +158,10 @@ const EXPERIENCE = [
     company: 'Ventura ERM',
     pt: {
       role: 'Digital Forensics Analyst', place: 'São Paulo · Híbrido',
-      summary: 'Resposta a incidentes e forense digital: ransomware, vazamentos de dados e evidência para processos judiciais.',
+      summary: 'Resposta a incidente e perícia: ransomware, vazamento e evidência pra processo judicial.',
       points: [
-        'Liderou a recuperação em ataques de ransomware de alta criticidade, restaurando sistemas criptografados e reduzindo o downtime.',
-        'Identificou e recuperou dados exfiltrados em múltiplos casos, gerando evidência técnica decisiva para processos judiciais.',
+        'Liderei a recuperação de ataques de ransomware graves, trazendo sistemas criptografados de volta.',
+        'Achei e recuperei dados exfiltrados em vários casos, que viraram prova em processo judicial.',
         'Investigações de intrusão em Windows e Linux, com análise de logs de tráfego.',
         'Coleta, preservação e análise forense de servidores e redes com IPED e Magnet AXIOM.',
         'Análise de malware, OSINT e recuperação de dados com cadeia de custódia preservada.'
@@ -171,10 +169,10 @@ const EXPERIENCE = [
     },
     en: {
       role: 'Digital Forensics Analyst', place: 'São Paulo · Hybrid',
-      summary: 'Incident response and digital forensics: ransomware, data breaches and evidence for legal proceedings.',
+      summary: 'Incident response and forensics: ransomware, breaches and evidence for court.',
       points: [
-        'Led recovery in high-criticality ransomware attacks, restoring encrypted systems and limiting downtime.',
-        'Identified and recovered exfiltrated data across multiple cases, providing decisive evidence for court proceedings.',
+        'Led recovery from serious ransomware attacks, bringing encrypted systems back.',
+        'Found and recovered exfiltrated data in several cases, which became evidence in court.',
         'Intrusion investigations across Windows and Linux, including traffic log analysis.',
         'Collection, preservation and forensic analysis of servers and networks with IPED and Magnet AXIOM.',
         'Malware analysis, OSINT and data recovery with preserved chain of custody.'
@@ -188,19 +186,19 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   {
-    school: 'FIAP', start: '2023', end: '2027', current: true, hue: 330,
+    school: 'Universidade Cruzeiro do Sul', start: '2023', end: '2027', current: true, hue: 330,
     pt: { degree: 'Bacharelado em Engenharia de Software', note: 'Desenvolvimento de websites e outros softwares · Machine Learning · PostgreSQL' },
     en: { degree: "Bachelor's in Software Engineering", note: 'Web and software development · Machine Learning · PostgreSQL' }
   },
   {
     school: 'Universidade Cruzeiro do Sul', start: '2025', end: '2029', current: true, hue: 268,
-    pt: { degree: 'Bacharelado em Ciência da Computação', note: 'Hackathon Cruzeiro do Sul — plataforma de farmácia (CRUZ)' },
-    en: { degree: "Bachelor's in Computer Science", note: 'Cruzeiro do Sul Hackathon — pharmacy platform (CRUZ)' }
+    pt: { degree: 'Bacharelado em Ciência da Computação', note: 'Hackathon da Cruzeiro do Sul: plataforma de farmácia (CRUZ)' },
+    en: { degree: "Bachelor's in Computer Science", note: 'Cruzeiro do Sul hackathon: pharmacy platform (CRUZ)' }
   },
   {
     school: 'Cultura Inglesa', start: '2012', end: '2020', hue: 292,
-    pt: { degree: 'Inglês', note: 'Oito anos de formação contínua no idioma' },
-    en: { degree: 'English', note: 'Eight years of continuous language study' }
+    pt: { degree: 'Inglês', note: 'Oito anos de curso' },
+    en: { degree: 'English', note: 'Eight years of classes' }
   },
   {
     school: 'West Georgia Technical College (US) · VanWest College (CA)', start: '2017', end: '2018', hue: 250,
@@ -217,18 +215,18 @@ const LANGUAGES = [
 /* ───────────────────────── Skills ───────────────────────── */
 
 const SPECIALTIES = [
-  { icon: 'crosshair', pt: { t: 'Ethical Hacking & Pentest',      d: 'Mentalidade ofensiva aplicada a achar a porta de entrada antes do atacante.' },
-                     en: { t: 'Ethical Hacking & Pentest',      d: 'An offensive mindset applied to finding the way in before an attacker does.' } },
-  { icon: 'search',   pt: { t: 'DFIR — Forense & Resposta',      d: 'Ransomware, intrusões e vazamentos: coleta, preservação e análise de evidências.' },
-                     en: { t: 'DFIR — Forensics & Response',    d: 'Ransomware, intrusions and breaches: evidence collection, preservation and analysis.' } },
-  { icon: 'globe',    pt: { t: 'OSINT & Threat Intelligence',    d: 'Coleta e correlação de fontes abertas para enxergar ameaças antes do incidente.' },
-                     en: { t: 'OSINT & Threat Intelligence',    d: 'Collecting and correlating open sources to see threats before they become incidents.' } },
-  { icon: 'code',     pt: { t: 'Desenvolvimento Seguro',         d: 'Software com segurança desde a arquitetura: secure coding e DevSecOps.' },
-                     en: { t: 'Secure Software Development',    d: 'Software with security built into the architecture: secure coding and DevSecOps.' } },
-  { icon: 'bug',      pt: { t: 'Malware & Cloud Security',       d: 'Análise de malware e detecção em nuvem com AWS CloudTrail.' },
-                     en: { t: 'Malware & Cloud Security',       d: 'Malware analysis and cloud detection with AWS CloudTrail.' } },
-  { icon: 'flag',     pt: { t: 'Treinamentos & CTF',             d: 'Programas que ensinam desenvolvedores e times de segurança a pensar como atacantes.' },
-                     en: { t: 'Training & CTF',                 d: 'Programmes that teach developers and security teams to think like attackers.' } }
+  { icon: 'crosshair', pt: { t: 'Pentest e ethical hacking',     d: 'Achar a porta de entrada antes de quem não foi convidado.' },
+                     en: { t: 'Pentest e ethical hacking',     d: 'Finding the way in before someone uninvited does.' } },
+  { icon: 'search',   pt: { t: 'Forense e resposta a incidente', d: 'Ransomware, intrusão e vazamento. Coletar, preservar e explicar o que aconteceu.' },
+                     en: { t: 'Forensics and incident response', d: 'Ransomware, intrusions and breaches. Collect, preserve and explain what happened.' } },
+  { icon: 'globe',    pt: { t: 'OSINT e threat intel',          d: 'Cruzar fonte aberta até a história fazer sentido.' },
+                     en: { t: 'OSINT and threat intel',        d: 'Cross-checking open sources until the story makes sense.' } },
+  { icon: 'code',     pt: { t: 'Desenvolvimento Seguro',         d: 'Pensar em segurança desde o desenho do sistema, não no final.' },
+                     en: { t: 'Secure Software Development',    d: 'Thinking about security when the system is designed, not at the end.' } },
+  { icon: 'bug',      pt: { t: 'Malware e nuvem',               d: 'Análise de malware e detecção em cima de log da AWS.' },
+                     en: { t: 'Malware and cloud',             d: 'Malware analysis and detection on top of AWS logs.' } },
+  { icon: 'flag',     pt: { t: 'Treinamento e CTF',             d: 'Ensinar dev e time de segurança a pensar como atacante.' },
+                     en: { t: 'Training and CTF',              d: 'Teaching devs and security teams to think like attackers.' } }
 ];
 
 /* Icon ids map to files in assets/icons/<id>.svg (skillicons.dev, MIT). */
@@ -264,20 +262,20 @@ const PROJECTS = [
     image: 'assets/img/osint-platform.jpg', private: true, featured: true,
     tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'OSINT'],
     en: { title: 'OSINT Intelligence Platform', kicker: 'Private · Personal product',
-      desc: 'A dashboard that centralises open-source intelligence collection: gathers signals from multiple public sources, normalises them into a single schema and surfaces correlations an analyst would otherwise miss across dozens of tabs.',
+      desc: 'Pulls OSINT from many public sources into one place and one format, and shows the links an analyst would miss with twenty tabs open.',
       points: ['Multi-source collectors with rate-limit handling', 'Normalised entity model for cross-source correlation', 'Analyst dashboard with saved investigations'] },
     pt: { title: 'Plataforma de Inteligência OSINT', kicker: 'Privado · Produto pessoal',
-      desc: 'Dashboard que centraliza a coleta de inteligência de fontes abertas: reúne sinais de várias fontes públicas, normaliza tudo em um schema único e evidencia correlações que o analista perderia em dezenas de abas.',
+      desc: 'Junta OSINT de várias fontes públicas num lugar só, no mesmo formato, e mostra as ligações que o analista perderia com vinte abas abertas.',
       points: ['Coletores multi-fonte com tratamento de rate limit', 'Modelo de entidades normalizado para correlação', 'Dashboard de analista com investigações salvas'] }
   },
   {
     id: 'request-cup', cat: 'security', art: 'graph', hue: 300,
     image: 'assets/img/request-cup.jpg', featured: true,
     tags: ['React', 'WebSocket', 'Real-time', 'Request.Coffee'],
-    en: { title: 'Request Cup — Live CTF Arena', kicker: 'Request.Coffee · Labs',
+    en: { title: 'Request Cup: live CTF arena', kicker: 'Request.Coffee · Labs',
       desc: 'A live competition platform built for Request.Coffee events: the organiser projects a room code on the big screen, players join from their phones, and the whole arena stays in sync in real time.',
       points: ['Room codes and instant join from any phone', 'Real-time state synced across every player', "Built for Cyber World Cup '26 events"] },
-    pt: { title: 'Request Cup — Arena de CTF ao Vivo', kicker: 'Request.Coffee · Labs',
+    pt: { title: 'Request Cup: arena de CTF ao vivo', kicker: 'Request.Coffee · Labs',
       desc: 'Plataforma de competição ao vivo feita para os eventos da Request.Coffee: o organizador projeta o código da sala no telão, os jogadores entram pelo celular e a arena inteira fica sincronizada em tempo real.',
       points: ['Código de sala e entrada instantânea pelo celular', 'Estado sincronizado em tempo real entre todos', "Feito para os eventos do Cyber World Cup '26"] }
   },
@@ -285,10 +283,10 @@ const PROJECTS = [
     id: 'investigation-graph', cat: 'security', art: 'graph', hue: 268, private: true, featured: true,
     tags: ['Python', 'D3.js', 'Graph analysis'],
     en: { title: 'Investigation Graph Engine', kicker: 'Private · Analysis tooling',
-      desc: 'Turns a flat pile of investigation records into an interactive graph — entities as nodes, relationships as edges — so the shape of a case becomes visible instead of buried in spreadsheets.',
+      desc: 'Takes a pile of investigation records and turns it into a graph: entities are nodes, relationships are edges. You see the shape of the case instead of digging through spreadsheets.',
       points: ['Entity/relationship extraction from raw records', 'Force-directed interactive exploration', 'Path finding between entities of interest'] },
     pt: { title: 'Motor de Grafos para Investigação', kicker: 'Privado · Ferramenta de análise',
-      desc: 'Transforma uma pilha de registros de investigação em um grafo interativo — entidades como nós, relações como arestas — deixando visível a forma do caso em vez de enterrada em planilhas.',
+      desc: 'Pega uma pilha de registros de investigação e vira um grafo: entidade é nó, relação é aresta. Dá pra ver o formato do caso em vez de caçar em planilha.',
       points: ['Extração de entidades e relações de registros brutos', 'Exploração interativa force-directed', 'Busca de caminhos entre entidades de interesse'] }
   },
   {
@@ -307,10 +305,10 @@ const PROJECTS = [
     image: 'assets/img/fraud-portal.jpg', private: true, featured: true,
     tags: ['Python', 'Anomaly detection', 'Pandas'],
     en: { title: 'Internal Fraud Detection System', kicker: 'Private · Client project',
-      desc: 'Detection and prevention of fraud committed from inside the organisation. Behavioural baselines per user, deviation scoring on sensitive operations and alerting before the loss is booked.',
+      desc: 'Catches fraud by people inside the company: it learns each user\'s normal behaviour and flags sensitive operations that drift too far from it.',
       points: ['Per-user behavioural baselines', 'Risk scoring on sensitive transactions', 'Alert pipeline with analyst triage queue'] },
     pt: { title: 'Sistema de Detecção de Fraude Interna', kicker: 'Privado · Projeto de cliente',
-      desc: 'Detecção e prevenção de fraudes cometidas dentro da própria organização. Baselines de comportamento por usuário, score de desvio em operações sensíveis e alerta antes do prejuízo ser contabilizado.',
+      desc: 'Pega fraude feita por quem tá dentro da empresa: aprende o comportamento normal de cada usuário e avisa quando uma operação sensível foge muito disso.',
       points: ['Baseline de comportamento por usuário', 'Score de risco em transações sensíveis', 'Pipeline de alertas com fila de triagem'] }
   },
   {
@@ -327,10 +325,10 @@ const PROJECTS = [
     id: 'account-security', cat: 'security', art: 'shield', hue: 262, private: true,
     tags: ['Python', 'Auditing', 'Hardening'],
     en: { title: 'Digital Account Security Auditor', kicker: 'Private · Tooling',
-      desc: 'Audits the security posture of digital accounts — exposure checks, weak configuration detection and a prioritised remediation list instead of a raw dump of findings.',
+      desc: 'Looks at a digital account and tells you what is exposed, what is misconfigured and what to fix first.',
       points: ['Exposure and breach checks', 'Configuration weakness detection', 'Prioritised, actionable remediation report'] },
     pt: { title: 'Auditor de Segurança de Contas Digitais', kicker: 'Privado · Ferramenta',
-      desc: 'Audita a postura de segurança de contas digitais — checagem de exposição, detecção de configuração fraca e lista priorizada de correções em vez de um despejo bruto de achados.',
+      desc: 'Olha uma conta digital e diz o que tá exposto, o que tá mal configurado e o que corrigir primeiro.',
       points: ['Checagem de exposição e vazamentos', 'Detecção de configuração fraca', 'Relatório de correção priorizado e acionável'] }
   },
 
@@ -340,10 +338,10 @@ const PROJECTS = [
     image: 'assets/img/ops-hub.jpg', private: true, featured: true,
     tags: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
     en: { title: 'Unified Security Operations Hub', kicker: 'Private · Client project',
-      desc: 'A private security company ran its operation across half a dozen disconnected tools. This is the single application that replaced them — one login, one data model, one place where every operational module lives.',
+      desc: 'A private security company ran its operation on six tools that did not talk to each other. I merged them into one system with one login and one database.',
       points: ['Consolidated six internal tools into one platform', 'Role-based access across departments', 'Shared data model reused by every module'] },
     pt: { title: 'Núcleo Unificado de Operações de Segurança', kicker: 'Privado · Projeto de cliente',
-      desc: 'Uma empresa de segurança privada tocava a operação em meia dúzia de ferramentas desconectadas. Este é o aplicativo único que substituiu todas — um login, um modelo de dados, um lugar para cada módulo operacional.',
+      desc: 'Uma empresa de segurança privada tocava a operação em seis ferramentas que não conversavam. Juntei tudo num sistema só, com um login e um banco.',
       points: ['Consolidou seis ferramentas internas em uma plataforma', 'Controle de acesso por papel entre departamentos', 'Modelo de dados compartilhado entre os módulos'] }
   },
   {
@@ -351,10 +349,10 @@ const PROJECTS = [
     image: 'assets/img/hiring-portal.jpg', private: true,
     tags: ['JavaScript', 'Node.js', 'Workflow'],
     en: { title: 'Hiring &amp; Onboarding System', kicker: 'Private · Client project',
-      desc: 'Built to take the friction out of hiring new staff: candidate intake, document collection and validation, and a tracked approval flow that replaced a chain of paper forms and messages.',
+      desc: 'Paperless hiring: the candidate signs up, sends documents, the system validates them and approval goes through tracked steps. It used to be printed forms and messages.',
       points: ['Candidate intake with document validation', 'Multi-step approval flow with audit trail', 'Cut manual paperwork out of every hire'] },
     pt: { title: 'Sistema de Contratação e Onboarding', kicker: 'Privado · Projeto de cliente',
-      desc: 'Feito para tirar o atrito da contratação de novos funcionários: entrada de candidatos, coleta e validação de documentos e um fluxo de aprovação rastreado que substituiu uma corrente de formulários em papel e mensagens.',
+      desc: 'Contratação sem papel: o candidato entra, manda os documentos, o sistema valida e a aprovação passa por etapas com registro. Antes era formulário impresso e mensagem.',
       points: ['Entrada de candidatos com validação de documentos', 'Fluxo de aprovação em etapas com trilha de auditoria', 'Eliminou papelada manual em cada contratação'] }
   },
   {
@@ -362,30 +360,30 @@ const PROJECTS = [
     image: 'assets/img/field-dashboard.jpg', private: true,
     tags: ['JavaScript', 'Dashboards', 'Real-time'],
     en: { title: 'Field Operations Dashboard', kicker: 'Private · Client project',
-      desc: 'Operational overview for teams working in the field — live status, activity history and the handful of numbers management actually checks, on one screen built for a wall display.',
+      desc: 'A panel for field teams: live status, history and the numbers management actually looks at, on a screen made for the wall.',
       points: ['Live operational status at a glance', 'Historical activity and trend views', 'Designed for always-on wall displays'] },
     pt: { title: 'Dashboard de Operações em Campo', kicker: 'Privado · Projeto de cliente',
-      desc: 'Visão operacional para equipes em campo — status ao vivo, histórico de atividade e os poucos números que a gestão realmente acompanha, em uma tela pensada para painel de parede.',
+      desc: 'Painel pra equipe em campo: status ao vivo, histórico e os números que a gestão olha de verdade, numa tela feita pra ficar na parede.',
       points: ['Status operacional ao vivo em uma olhada', 'Visões de histórico e tendência', 'Pensado para telas de parede sempre ligadas'] }
   },
   {
     id: 'uptime-monitor', cat: 'enterprise', art: 'wave', hue: 312, private: true,
     tags: ['HTML', 'JavaScript', 'Monitoring'],
     en: { title: 'Camera Uptime Monitor', kicker: 'Private · Client project',
-      desc: 'Deliberately simple: continuously pings a fleet of surveillance cameras and makes an offline device impossible to miss. Small tool, but the one that stops a blind spot going unnoticed for days.',
+      desc: 'Very simple: keeps pinging the surveillance cameras and makes it obvious when one drops. Before this, an offline camera could go days unnoticed.',
       points: ['Continuous reachability checks across the fleet', 'Immediate visual flag on any offline device', 'Zero-dependency, runs anywhere'] },
     pt: { title: 'Monitor de Disponibilidade de Câmeras', kicker: 'Privado · Projeto de cliente',
-      desc: 'Deliberadamente simples: pinga continuamente uma frota de câmeras de vigilância e torna impossível não notar um dispositivo offline. Ferramenta pequena, mas é a que impede um ponto cego passar dias despercebido.',
+      desc: 'Bem simples: fica pingando as câmeras de vigilância e deixa gritante quando uma cai. Antes, câmera offline passava dias sem ninguém ver.',
       points: ['Checagem contínua de alcance em toda a frota', 'Sinalização visual imediata de dispositivo offline', 'Sem dependências, roda em qualquer lugar'] }
   },
   {
     id: 'records-pipeline', cat: 'enterprise', art: 'flow', hue: 244, private: true,
     tags: ['Python', 'ETL', 'Pandas'],
     en: { title: 'Public Records Data Pipeline', kicker: 'Private · Client project',
-      desc: 'Monthly ingestion of public government datasets: fetch, clean, reconcile against previous cycles and publish a report the team can act on — replacing a manual download-and-spreadsheet routine.',
+      desc: 'Every month it downloads public government datasets, cleans them, compares with the previous month and writes a report. It used to be downloads and spreadsheets by hand.',
       points: ['Scheduled monthly ingestion and cleaning', 'Reconciliation against previous cycles', 'Automated reporting output'] },
     pt: { title: 'Pipeline de Dados de Registros Públicos', kicker: 'Privado · Projeto de cliente',
-      desc: 'Ingestão mensal de bases públicas do governo: baixa, limpa, reconcilia com os ciclos anteriores e publica um relatório acionável — substituindo uma rotina manual de download e planilha.',
+      desc: 'Todo mês baixa bases públicas do governo, limpa, compara com o mês anterior e gera relatório. Antes era download e planilha na mão.',
       points: ['Ingestão e limpeza mensais agendadas', 'Reconciliação com ciclos anteriores', 'Geração automatizada de relatórios'] }
   },
 
@@ -394,10 +392,10 @@ const PROJECTS = [
     id: 'ai-video', cat: 'ai', art: 'stack', hue: 288, private: true, featured: true,
     tags: ['Python', 'PyTorch', 'CogVideoX-5b-I2V', 'XTTS-v2'],
     en: { title: 'Modular AI Video Generator', kicker: 'Private · Personal R&amp;D',
-      desc: 'An end-to-end generation pipeline that goes from a text prompt to a finished clip: image conditioning, image-to-video synthesis and voice synthesis, each stage swappable for a different model.',
+      desc: 'Goes from a text prompt to a finished clip: image, image-to-video and voice, with a swappable model at each step.',
       points: ['Text + image + audio in one modular pipeline', 'CogVideoX-5b-I2V for image-to-video synthesis', 'XTTS-v2 voice cloning for narration'] },
     pt: { title: 'Gerador de Vídeo com IA Modular', kicker: 'Privado · P&amp;D pessoal',
-      desc: 'Pipeline de geração ponta a ponta que vai do prompt de texto ao clipe pronto: condicionamento por imagem, síntese image-to-video e síntese de voz, com cada etapa trocável por outro modelo.',
+      desc: 'Vai do prompt de texto ao vídeo pronto: imagem, image-to-video e voz, e dá pra trocar o modelo de cada etapa.',
       points: ['Texto + imagem + áudio em um pipeline modular', 'CogVideoX-5b-I2V para síntese image-to-video', 'Clonagem de voz com XTTS-v2 para narração'] }
   },
   {
@@ -405,21 +403,21 @@ const PROJECTS = [
     image: 'assets/img/spritesheet.jpg', repo: 'SpriteSheetCreator_WithAI',
     tags: ['Python', 'PyTorch', 'Stable Diffusion', 'ControlNet'],
     en: { title: 'SpriteSheet Creator with AI', kicker: 'Open source · 100% local AI',
-      desc: 'Upload a base image of a character, pick an animation (walk, run, attack, jump…) and get a consistent sprite sheet — generated entirely on your own machine with open models.',
+      desc: 'Upload a character image, pick an animation (walk, run, attack, jump) and get a consistent sprite sheet. It all runs on your machine with open models.',
       points: ['IP-Adapter + fixed seed + ControlNet OpenPose for frame-to-frame consistency', 'Stable Diffusion 1.5 + LCM-LoRA for fast generation', 'Exports a JSON skeleton rig and body-part PNGs for any engine'] },
     pt: { title: 'SpriteSheet Creator com IA', kicker: 'Open source · IA 100% local',
-      desc: 'Envie a imagem base de um personagem, escolha a animação (andar, correr, atacar, pular…) e receba um spritesheet consistente — gerado inteiramente na sua máquina com modelos abertos.',
+      desc: 'Você manda a imagem de um personagem, escolhe a animação (andar, correr, atacar, pular) e sai um spritesheet coerente. Roda tudo na sua máquina, com modelo aberto.',
       points: ['IP-Adapter + seed fixa + ControlNet OpenPose para consistência entre frames', 'Stable Diffusion 1.5 + LCM-LoRA para geração rápida', 'Exporta rig com esqueleto em JSON e partes do corpo em PNG'] }
   },
   {
     id: 'agent-plugin', cat: 'ai', art: 'terminal', hue: 272, private: true,
     tags: ['LLM agents', 'Tooling', 'Automation'],
     en: { title: 'Coding Agent Plugin', kicker: 'Private · Tooling',
-      desc: 'A plugin that extends an AI coding agent with custom commands and workflows for my own stack — the repetitive parts of a task become one instruction instead of ten.',
-      points: ['Custom commands wired to real workflows', 'Repeatable task automation', 'Built around day-to-day development friction'] },
+      desc: 'A plugin for my coding agent with commands for my stack. What took ten steps becomes one.',
+      points: ['Commands wired to my own workflow', 'Repeated tasks become one command'] },
     pt: { title: 'Plugin para Agente de Código', kicker: 'Privado · Ferramenta',
-      desc: 'Plugin que estende um agente de código com comandos e fluxos customizados para a minha stack — as partes repetitivas de uma tarefa viram uma instrução em vez de dez.',
-      points: ['Comandos customizados ligados a fluxos reais', 'Automação de tarefas repetíveis', 'Construído a partir do atrito do dia a dia'] }
+      desc: 'Plugin pro meu agente de código com comandos da minha stack. O que eu fazia em dez passos vira um.',
+      points: ['Comandos ligados ao meu fluxo de trabalho', 'Tarefa repetida vira um comando'] }
   },
 
   /* ───────── Web & Open source ───────── */
@@ -428,30 +426,30 @@ const PROJECTS = [
     image: 'assets/img/sabado-games.jpg', live: 'https://sabadogames.app', repo: 'SabadoGamesForUS',
     tags: ['React', 'TypeScript', 'Django', 'PostgreSQL'],
     en: { title: 'Sábado Games', kicker: 'Open source · Live',
-      desc: 'Party games for the whole group: the TV is the board, every phone is a controller. Scan, type a nickname and play — no account, no password. The current season is a Halloween edition, "Noite do Terror".',
+      desc: 'Party games for the group: the TV is the board, every phone is a controller. Scan, type a nickname and play, no account and no password. The current season is a Halloween one, "Noite do Terror".',
       points: ['Up to 15 players on one TV, phones as controllers', '10 games in the catalogue, with rooms joined by code', 'Scares measured for photosensitivity safety on a living-room TV'] },
     pt: { title: 'Sábado Games', kicker: 'Open source · No ar',
-      desc: 'Jogos de festa para a galera: a TV é o tabuleiro e cada celular vira controle. Escaneia, digita um apelido e joga — sem conta e sem senha. A temporada atual é a edição de Halloween, "Noite do Terror".',
+      desc: 'Jogo de festa pra galera: a TV é o tabuleiro e o celular vira controle. Lê o QR, põe um apelido e joga, sem conta e sem senha. A temporada agora é a de Halloween, "Noite do Terror".',
       points: ['Até 15 jogadores numa TV, celulares como controle', '10 jogos no catálogo, com salas por código', 'Sustos medidos para fotossensibilidade numa TV de sala'] }
   },
   {
     id: 'forja-de-herois', cat: 'web', art: 'terminal', hue: 262, featured: true,
     image: 'assets/img/rpg-dd5e.jpg', live: 'https://rpg-d-d-5e-fichas-easy.vercel.app', repo: 'RPG-D-D-5e-fichas-Easy',
     tags: ['React', 'Vite', 'Django', 'DRF'],
-    en: { title: 'Forja de Heróis — D&amp;D 5e', kicker: 'Open source · Live',
+    en: { title: 'Forja de Heróis (D&amp;D 5e)', kicker: 'Open source · Live',
       desc: 'D&amp;D 5e character sheets with accounts, campaigns and a game master panel, plus a public TV screen showing animated HP, conditions and initiative for the whole table.',
       points: ['Declarative progression engine for all 12 PHB classes', 'Level-up approval workflow between player and DM', 'Public TV screen built for 1080p at 2–3 m'] },
-    pt: { title: 'Forja de Heróis — D&amp;D 5e', kicker: 'Open source · No ar',
+    pt: { title: 'Forja de Heróis (D&amp;D 5e)', kicker: 'Open source · No ar',
       desc: 'Fichas de D&amp;D 5e com contas, campanhas e painel do mestre, além de um telão público com HP animado, condições e iniciativa para a mesa inteira.',
       points: ['Engine de progressão declarativa para as 12 classes do PHB', 'Fluxo de aprovação de nível entre jogador e mestre', 'Telão público pensado para 1080p a 2–3 m'] }
   },
   {
     id: 'fate-forge', cat: 'web', art: 'stack', hue: 300, repo: 'RPG-FATE-FICHAEREGISTRO',
     tags: ['React', 'Django', 'Python'],
-    en: { title: 'FATE Forge — Game Master Table', kicker: 'Open source',
+    en: { title: 'FATE Forge', kicker: 'Open source',
       desc: 'A FATE Accelerated system with hidden attributes for anime campaigns (JoJo, JJK, Bleach): players see their dice, the master sees everything behind the screen.',
       points: ['Six hidden attributes visible only to the master', 'Casino-style FATE dice roll with Fate Points', 'Inventory, item trades, NPCs and image projection'] },
-    pt: { title: 'FATE Forge — Mesa do Mestre', kicker: 'Open source',
+    pt: { title: 'FATE Forge', kicker: 'Open source',
       desc: 'Sistema de FATE Acelerado com atributos ocultos para campanhas de anime (JoJo, JJK, Bleach): o jogador vê seus dados, o mestre vê tudo atrás do escudo.',
       points: ['Seis atributos ocultos, visíveis só para o mestre', 'Rolagem de dados FATE estilo cassino com Fate Points', 'Inventário, troca de itens, NPCs e projeção de imagens'] }
   },
@@ -460,31 +458,31 @@ const PROJECTS = [
     image: 'assets/img/mtg-deckbuilder.jpg', repo: 'MTG-DeckBuilder',
     tags: ['Node.js', 'Express', 'Scryfall API', 'Vanilla JS'],
     en: { title: 'MTG Deck Builder', kicker: 'Open source',
-      desc: 'A local, offline-friendly Magic: The Gathering deck builder and collection manager backed by the Scryfall API — with Commander colour identity, combo detection and a clickable mana curve.',
+      desc: 'A local Magic: The Gathering deck builder and collection manager on top of the Scryfall API, with Commander colour identity, combo detection and a clickable mana curve.',
       points: ['Combo detection, including combos 1–2 cards away', 'Real Commander support with colour-identity checks', 'Collection tracking, price comparison and PT-BR card search'] },
     pt: { title: 'MTG Deck Builder', kicker: 'Open source',
-      desc: 'Construtor de decks e gestor de coleção de Magic: The Gathering, local e offline-friendly, usando a API do Scryfall — com identidade de cor de Commander, detecção de combos e curva de mana clicável.',
+      desc: 'Deck builder e controle de coleção de Magic que roda local, em cima da API do Scryfall. Tem identidade de cor de Commander, detecção de combo e curva de mana clicável.',
       points: ['Detecção de combos, inclusive os que faltam 1–2 cartas', 'Commander de verdade com checagem de identidade de cor', 'Coleção, comparação de preços e busca de cartas em PT-BR'] }
   },
   {
     id: 'iasd', cat: 'web', art: 'grid', hue: 280, repo: 'SITE-IASD',
     tags: ['TypeScript', 'React', 'Django', 'PWA'],
-    en: { title: 'IASD Gestão — Church Management', kicker: 'Open source · Non-profit',
+    en: { title: 'IASD Gestão', kicker: 'Open source · Non-profit',
       desc: 'A non-profit web app for organising churches: events with approval flows, groups with chat and polls, elders voting on agenda items, and a digital calendar for every member.',
       points: ['Event proposals approved by elders, with recurrence', 'Secret ballots, quorum and auto-applied decisions', 'Installable PWA designed for older users: big buttons, high contrast'] },
-    pt: { title: 'IASD Gestão — Gestão de Igrejas', kicker: 'Open source · Beneficente',
+    pt: { title: 'IASD Gestão', kicker: 'Open source · Beneficente',
       desc: 'Webapp beneficente para organizar igrejas: eventos com fluxo de aprovação, grupos com chat e enquetes, anciões votando pautas e uma agenda digital para todos os membros.',
       points: ['Eventos propostos e aprovados pelos anciões, com recorrência', 'Voto secreto, quórum e decisões aplicadas automaticamente', 'PWA instalável pensado para anciões: botões grandes, alto contraste'] }
   },
   {
     id: 'pharmacy-hackathon', cat: 'web', art: 'graph', hue: 326, repo: 'CRUZ',
     tags: ['TypeScript', 'React', 'Django', 'Hackathon'],
-    en: { title: 'CRUZ — Pharmacy Platform', kicker: 'Open source · Hackathon',
-      desc: 'Built under hackathon time pressure at Cruzeiro do Sul: a pharmacy-focused platform taken from an empty repo to a working demo inside the event window.',
-      points: ['Concept to working demo within the event', 'Full-stack build under hard time constraints', 'Team delivery, shipped and demoed'] },
-    pt: { title: 'CRUZ — Plataforma de Farmácia', kicker: 'Open source · Hackathon',
-      desc: 'Construído sob pressão de tempo no hackathon da Cruzeiro do Sul: uma plataforma voltada a farmácia, do repositório vazio ao demo funcional dentro da janela do evento.',
-      points: ['Do conceito ao demo funcional dentro do evento', 'Build full-stack sob restrição dura de tempo', 'Entrega em equipe, apresentada ao vivo'] }
+    en: { title: 'CRUZ', kicker: 'Open source · Hackathon',
+      desc: 'Built at the Cruzeiro do Sul hackathon: a pharmacy platform, from an empty repo to a working demo during the event.',
+      points: ['Front em React/TypeScript, API em Django', 'Apresentado ao vivo no fim do evento'] },
+    pt: { title: 'CRUZ', kicker: 'Open source · Hackathon',
+      desc: 'Feito no hackathon da Cruzeiro do Sul: plataforma pra farmácia, do repositório vazio ao demo funcionando dentro do evento.',
+      points: ['Front em React/TypeScript, API em Django', 'Apresentado ao vivo no fim do evento'] }
   }
 ];
 
@@ -498,8 +496,8 @@ const POSTS = [
   },
   {
     hue: 300,
-    pt: { t: 'O atacante não espera a janela de manutenção.', d: 'Vulnerabilidade crítica explorada ativamente em equipamento de borda não é item de backlog. É decisão de risco — e quem decide é a liderança.', tags: ['Risco', 'Liderança'] },
-    en: { t: "Attackers don't wait for the maintenance window.", d: "An actively exploited critical flaw in an edge device isn't a backlog item. It's a risk decision — and leadership owns it.", tags: ['Risk', 'Leadership'] }
+    pt: { t: 'O atacante não espera a janela de manutenção.', d: 'Vulnerabilidade crítica explorada ativamente em equipamento de borda não é item de backlog. É decisão de risco, e quem decide é a liderança.', tags: ['Risco', 'Liderança'] },
+    en: { t: "Attackers don't wait for the maintenance window.", d: "An actively exploited critical flaw in an edge device isn't a backlog item. It's a risk decision, and leadership owns it.", tags: ['Risk', 'Leadership'] }
   },
   {
     hue: 330,
@@ -508,8 +506,8 @@ const POSTS = [
   },
   {
     hue: 250,
-    pt: { t: '2027: dados viram um novo modelo de risco.', d: 'Pipelines com IA, agentes e serviços conversando entre si ampliam a superfície de ataque. O pipeline mais rápido não será o melhor — será o mais confiável.', tags: ['Engenharia de dados', 'IA'] },
-    en: { t: '2027: data becomes a new risk model.', d: "AI-powered pipelines and agents talking to services widen the attack surface. The fastest pipeline won't win — the most trustworthy one will.", tags: ['Data engineering', 'AI'] }
+    pt: { t: '2027: dados viram um novo modelo de risco.', d: 'Pipelines com IA, agentes e serviços conversando entre si ampliam a superfície de ataque. Ganha o pipeline confiável, não o mais rápido.', tags: ['Engenharia de dados', 'IA'] },
+    en: { t: '2027: data becomes a new risk model.', d: "AI-powered pipelines and agents talking to services widen the attack surface. The trustworthy pipeline wins, not the fastest one.", tags: ['Data engineering', 'AI'] }
   },
   {
     hue: 284,
@@ -534,138 +532,138 @@ const HOBBIES = [
 /* Fallback for the GitHub section when the API is rate-limited or offline. */
 const GITHUB_FALLBACK = [
   { name: 'SabadoGamesForUS',        lang: 'TypeScript', desc: { pt: 'Jogos de festa na TV com o celular de controle.', en: 'Party games on the TV with phones as controllers.' } },
-  { name: 'RPG-D-D-5e-fichas-Easy',  lang: 'JavaScript', desc: { pt: 'Forja de Heróis — fichas de D&D 5e com telão.', en: 'Forja de Heróis — D&D 5e sheets with a TV screen.' } },
+  { name: 'RPG-D-D-5e-fichas-Easy',  lang: 'JavaScript', desc: { pt: 'Forja de Heróis: fichas de D&D 5e com telão.', en: 'Forja de Heróis: D&D 5e sheets with a TV screen.' } },
   { name: 'MTG-DeckBuilder',         lang: 'JavaScript', desc: { pt: 'Deck builder de Magic com combos e coleção.', en: 'Magic deck builder with combos and collection.' } },
   { name: 'SpriteSheetCreator_WithAI', lang: 'Python',   desc: { pt: 'Spritesheets com IA rodando 100% local.', en: 'Sprite sheets with 100% local AI.' } },
   { name: 'SITE-IASD',               lang: 'Python',     desc: { pt: 'Gestão de igrejas, open source.', en: 'Open-source church management.' } },
-  { name: 'RPG-FATE-FICHAEREGISTRO', lang: 'Python',     desc: { pt: 'FATE Forge — mesa do mestre.', en: 'FATE Forge — game master table.' } }
+  { name: 'RPG-FATE-FICHAEREGISTRO', lang: 'Python',     desc: { pt: 'FATE Forge: mesa do mestre.', en: 'FATE Forge: game master table.' } }
 ];
 
 /* ───────────────────────── Interface strings ───────────────────────── */
 
 const I18N = {
   pt: {
-    'meta.title': 'Renan Pontes — CEO @ Request.Coffee · Ethical Hacker · DFIR',
+    'meta.title': 'Renan Pontes · CEO da Request.Coffee · segurança ofensiva e forense',
     'skip': 'Pular para o conteúdo',
     'nav.about': 'Sobre', 'nav.venture': 'Request.Coffee', 'nav.journey': 'Trajetória', 'nav.projects': 'Projetos',
     'nav.skills': 'Stack', 'nav.education': 'Formação', 'nav.contact': 'Contato', 'nav.cv': 'CV',
-    'hero.status': 'CEO & Co-fundador · Request.Coffee',
-    'hero.tagline': 'De Hacker Ético a CEO — liderando a nova era de desenvolvimento seguro e treinamentos em cyber security.',
-    'hero.roles': ['Ethical Hacker → CEO @ Request.Coffee', 'Forense Digital & Resposta a Incidentes', 'OSINT · Threat Intelligence', 'Desenvolvimento de Software Seguro', 'CTF Labs & Treinamentos em Cyber'],
-    'hero.lede': 'Da investigação forense ao desenvolvimento de soluções de defesa: meu trabalho é antecipar ameaças antes que elas virem incidentes.',
+    'hero.status': 'CEO e co-fundador · Request.Coffee',
+    'hero.tagline': 'Comecei na perícia digital, hoje toco uma empresa de segurança. Ensino gente a atacar e escrevo software que aguenta ataque.',
+    'hero.roles': ['ethical hacker virou CEO', 'forense digital e resposta a incidente', 'OSINT e threat intel', 'software seguro', 'CTF e treinamento'],
+    'hero.lede': '',
     'hero.ctaWork': 'Ver projetos', 'hero.ctaCv': 'Baixar CV', 'hero.ctaTalk': 'Falar comigo',
     'hero.location': 'São Paulo, Brasil',
     'stats.years': 'anos em segurança', 'stats.repos': 'repositórios', 'stats.projects': 'projetos no portfólio', 'stats.rank': 'cyber no Brasil',
-    'about.title': 'Sobre mim', 'about.sub': 'whoami',
-    'about.p1': 'Da investigação forense ao desenvolvimento de soluções de defesa: minha trajetória é pautada por <strong>antecipar ameaças antes que elas virem incidentes</strong>.',
-    'about.p2': 'Comecei liderando investigações de intrusão, recuperação pós-ransomware e resposta a vazamentos de dados. Levei essa bagagem para a engenharia de software, automatizando detecção de ameaças com Python e AWS, e depois para a inteligência investigativa.',
-    'about.p3': 'Hoje, como <strong>CEO da Request.Coffee</strong>, uno a mentalidade ofensiva do Ethical Hacking ao rigor da Engenharia de Software em dois pilares: <strong>treinamentos de elite</strong> e <strong>desenvolvimento de software seguro</strong>.',
-    'about.p4': 'Fora dos clientes, construo em aberto: IA local, ferramentas de OSINT e apps para comunidades, mesas de RPG e hackathons.',
-    'term.hint': 'Terminal interativo — digite <kbd>help</kbd>',
-    'venture.title': 'Request.Coffee', 'venture.sub': 'segurança digital sem atalhos',
-    'venture.role': 'CEO & Co-fundador',
-    'venture.award': 'Top 5 empresas de cibersegurança do Brasil — The Manifest',
-    'venture.desc': 'Hub brasileiro de cibersegurança: laboratórios CTF, consultoria, eventos e uma comunidade que conecta o ecossistema no Brasil. Lidero a operação com dois pilares — treinamentos de elite e desenvolvimento de software seguro.',
-    'venture.visit': 'Acessar request.coffee', 'venture.co': 'Fundada em sociedade com Marcelo Rabello Barranco.',
-    'venture.events': 'Onde estivemos', 'venture.follow': 'Siga a Request',
-    'journey.title': 'Trajetória', 'journey.sub': 'forense → engenharia → inteligência → CEO',
-    'journey.now': 'atual', 'journey.present': 'o momento',
-    'projects.title': 'Projetos', 'projects.sub': 'trabalhos selecionados',
-    'projects.lede': 'Projetos de clientes e internos aparecem sem nomes, links ou dados identificáveis. O que é open source linka direto para o código.',
-    'filter.all': 'Todos', 'filter.security': 'Segurança & OSINT', 'filter.enterprise': 'Corporativo', 'filter.ai': 'IA & Automação', 'filter.web': 'Web & Open source',
+    'about.title': 'Sobre', 'about.sub': '',
+    'about.p1': 'Passei os primeiros anos do lado de quem chega <strong>depois</strong> do ataque: servidor criptografado por ransomware, dado vazado, cliente querendo saber o que aconteceu e se dá pra provar.',
+    'about.p2': 'Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail). Depois passei um tempo na LIT fazendo investigação e inteligência.',
+    'about.p3': 'Em 2025 abri a <strong>Request.Coffee</strong> com o Marcelo. A gente faz treinamento de segurança ofensiva com laboratório de CTF próprio, consultoria e software sob medida pra quem precisa que o sistema não vire o próximo caso de perícia.',
+    'about.p4': 'No tempo livre eu faço coisa pra mesa de RPG, pros jogos de sábado com os amigos e uns experimentos com IA rodando local. Tá quase tudo aberto no GitHub.',
+    'term.hint': 'é um terminal de verdade, digita <kbd>help</kbd>',
+    'venture.title': 'Request.Coffee', 'venture.sub': '',
+    'venture.role': 'CEO e co-fundador',
+    'venture.award': 'Top 5 em cibersegurança no Brasil pela The Manifest',
+    'venture.desc': 'Empresa de segurança que eu fundei com o Marcelo Barranco em 2025. Tem laboratório de CTF próprio (com patente depositada), consultoria de pentest e DevSecOps, e eventos com SENAI e lideranças de tecnologia.',
+    'venture.visit': 'request.coffee', 'venture.co': 'Sócio: Marcelo Rabello Barranco.',
+    'venture.events': 'Eventos', 'venture.follow': 'Request nas redes',
+    'journey.title': 'Trajetória', 'journey.sub': '',
+    'journey.now': 'atual', 'journey.present': 'hoje',
+    'projects.title': 'Projetos', 'projects.sub': '',
+    'projects.lede': 'Trabalho de cliente aparece sem nome, sem link e sem dado real. O que é meu e aberto tem link pro código.',
+    'filter.all': 'Todos', 'filter.security': 'Segurança', 'filter.enterprise': 'Clientes', 'filter.ai': 'IA', 'filter.web': 'Open source',
     'card.private': 'Confidencial', 'card.source': 'Código', 'card.featured': 'Destaque', 'card.live': 'No ar', 'card.more': 'Detalhes',
-    'modal.close': 'Fechar', 'modal.stack': 'Stack', 'modal.highlights': 'Destaques',
-    'modal.confidential': 'Projeto confidencial: o cliente, o código e os dados não são divulgados. A descrição mostra o problema, a stack e o resultado.',
-    'skills.title': 'Stack & Competências', 'skills.sub': 'o que eu uso no dia a dia',
-    'skills.specialties': 'Especialidades', 'skills.languages': 'Linguagens', 'skills.web': 'Web & Backend', 'skills.infra': 'Dados, infra & IA',
-    'skills.tools': 'Ferramentas & domínios', 'skills.soft': 'Competências interpessoais', 'skills.assess': 'Aprovado nas avaliações de competências do LinkedIn',
-    'edu.title': 'Formação', 'edu.sub': 'aprendizado contínuo', 'edu.current': 'cursando', 'edu.langs': 'Idiomas',
-    'writing.title': 'No LinkedIn eu escrevo sobre', 'writing.sub': 'risco cibernético como decisão de negócio',
-    'writing.read': 'Ler no LinkedIn', 'writing.follow': 'Acompanhe no LinkedIn',
-    'gh.title': 'Atividade no GitHub', 'gh.sub': 'git log --oneline',
-    'gh.repos': 'repositórios públicos', 'gh.followers': 'seguidores', 'gh.since': 'no GitHub desde', 'gh.recent': 'Atualizados recentemente',
-    'gh.profile': 'Ver perfil no GitHub', 'gh.snake': 'Snake roxa comendo minhas contribuições',
-    'gh.updated': 'atualizado', 'gh.private': 'Além destes, a maior parte do meu código vive em repositórios privados de clientes e da Request.Coffee.',
-    'offline.title': 'Fora do terminal', 'offline.sub': 'o que me recarrega',
+    'modal.close': 'Fechar', 'modal.stack': 'Stack', 'modal.highlights': 'O que tem',
+    'modal.confidential': 'Projeto confidencial. Não divulgo cliente, código nem dado; aqui só o problema, a stack e o que saiu.',
+    'skills.title': 'Stack', 'skills.sub': '',
+    'skills.specialties': 'Especialidades', 'skills.languages': 'Linguagens', 'skills.web': 'Web e backend', 'skills.infra': 'Dados, infra e IA',
+    'skills.tools': 'Ferramentas', 'skills.soft': 'Competências', 'skills.assess': 'avaliações de competência do LinkedIn',
+    'edu.title': 'Formação', 'edu.sub': '', 'edu.current': 'cursando', 'edu.langs': 'Idiomas',
+    'writing.title': 'O que eu escrevo no LinkedIn', 'writing.sub': '',
+    'writing.read': 'Ler no LinkedIn', 'writing.follow': 'Me segue lá',
+    'gh.title': 'GitHub', 'gh.sub': '',
+    'gh.repos': 'repositórios públicos', 'gh.followers': 'seguidores', 'gh.since': 'no GitHub desde', 'gh.recent': 'Mexidos recentemente',
+    'gh.profile': 'Perfil no GitHub', 'gh.snake': 'Snake roxa comendo minhas contribuições',
+    'gh.updated': 'atualizado', 'gh.private': 'A maior parte do código que escrevo fica em repositório privado de cliente ou da Request. Aqui é o que dá pra mostrar.',
+    'offline.title': 'Fora do terminal', 'offline.sub': '',
     'offline.quote': 'Onde há uma vontade forte, não pode haver grandes dificuldades.',
-    'offline.note': 'Vários projetos open source nasceram daqui: Forja de Heróis, FATE Forge, MTG Deck Builder e Sábado Games.',
-    'contact.title': 'Contato', 'contact.sub': 'vamos conversar',
-    'contact.lede': 'Pentest, treinamentos, CTF para eventos, software seguro ou só trocar uma ideia sobre segurança — o caminho mais rápido é o e-mail.',
+    'offline.note': 'Forja de Heróis, FATE Forge, MTG Deck Builder e Sábado Games saíram daqui.',
+    'contact.title': 'Contato', 'contact.sub': 'contato',
+    'contact.lede': 'Pentest, treinamento, CTF pro seu evento, software, ou só pra trocar ideia sobre segurança. Manda e-mail que eu respondo.',
     'form.name': 'Seu nome', 'form.topic': 'Assunto', 'form.msg': 'Mensagem', 'form.send': 'Abrir no meu e-mail',
-    'form.topics': ['Consultoria / Pentest', 'Treinamentos & CTF Labs', 'Palestra ou evento', 'Desenvolvimento de software seguro', 'Oportunidade / parceria', 'Outro assunto'],
-    'form.note': 'Nada é enviado por este site: o botão só abre o seu app de e-mail com a mensagem pronta.',
-    'form.placeholder': 'Conte um pouco sobre o que você precisa…',
-    'contact.copy': 'Copiar e-mail', 'contact.copied': 'E-mail copiado!',
-    'foot.thanks': 'Obrigado pela visita!', 'foot.built': 'Feito do zero — sem framework, sem rastreamento.', 'foot.top': 'Voltar ao topo',
+    'form.topics': ['Consultoria / pentest', 'Treinamento e CTF', 'Palestra ou evento', 'Desenvolvimento de software', 'Parceria', 'Outro assunto'],
+    'form.note': 'O site não envia nada. O botão só abre seu app de e-mail com a mensagem pronta.',
+    'form.placeholder': 'Conta o que você precisa',
+    'contact.copy': 'Copiar e-mail', 'contact.copied': 'E-mail copiado',
+    'foot.thanks': 'Valeu pela visita!', 'foot.built': 'Feito na mão, sem framework e sem rastreamento.', 'foot.top': 'Voltar ao topo',
     'cv.web': 'versão web',
-    'hero.asciiHint': 'passe o mouse pra decodificar', 'hero.asciiHintTouch': 'toque pra decodificar',
-    'hero.k.base': 'base', 'hero.k.time': 'hora local', 'hero.k.status': 'status', 'hero.k.now': 'agora',
-    'hero.v.status': 'aberto a projetos',
+    'hero.asciiHint': 'passa o mouse', 'hero.asciiHintTouch': 'toca na foto',
+    'hero.k.base': 'base', 'hero.k.time': 'aqui agora', 'hero.k.status': 'status', 'hero.k.now': 'trabalho',
+    'hero.v.status': 'aceitando projetos',
     'term.focus': 'foca aqui',
     'projects.open': 'abrir', 'projects.empty': 'nada aqui ainda.',
-    'skills.play': 'arrasta, joga, bagunça —', 'skills.shake': 'sacudir',
+    'skills.play': 'pode arrastar e jogar os ícones.', 'skills.shake': 'sacudir',
     'contact.big': 'Bora<br>conversar?'
   },
   en: {
-    'meta.title': 'Renan Pontes — CEO @ Request.Coffee · Ethical Hacker · DFIR',
+    'meta.title': 'Renan Pontes · CEO of Request.Coffee · offensive security and forensics',
     'skip': 'Skip to content',
     'nav.about': 'About', 'nav.venture': 'Request.Coffee', 'nav.journey': 'Journey', 'nav.projects': 'Projects',
     'nav.skills': 'Stack', 'nav.education': 'Education', 'nav.contact': 'Contact', 'nav.cv': 'CV',
-    'hero.status': 'CEO & Co-founder · Request.Coffee',
-    'hero.tagline': 'From Ethical Hacker to CEO — leading a new era of secure development and cybersecurity training.',
-    'hero.roles': ['Ethical Hacker → CEO @ Request.Coffee', 'Digital Forensics & Incident Response', 'OSINT · Threat Intelligence', 'Secure Software Development', 'CTF Labs & Cyber Training'],
-    'hero.lede': 'From forensic investigations to building defensive solutions: my work is about anticipating threats before they become incidents.',
-    'hero.ctaWork': 'View projects', 'hero.ctaCv': 'Download CV', 'hero.ctaTalk': 'Get in touch',
+    'hero.status': 'CEO and co-founder · Request.Coffee',
+    'hero.tagline': 'I started in digital forensics and now run a security company. I teach people to attack and write software that holds up when attacked.',
+    'hero.roles': ['ethical hacker turned CEO', 'digital forensics and incident response', 'OSINT and threat intel', 'secure software', 'CTF and training'],
+    'hero.lede': '',
+    'hero.ctaWork': 'See projects', 'hero.ctaCv': 'Download CV', 'hero.ctaTalk': 'Get in touch',
     'hero.location': 'São Paulo, Brazil',
     'stats.years': 'years in security', 'stats.repos': 'repositories', 'stats.projects': 'portfolio projects', 'stats.rank': 'cyber in Brazil',
-    'about.title': 'About me', 'about.sub': 'whoami',
-    'about.p1': 'From forensic investigations to building defensive solutions: my work is about <strong>anticipating threats before they become incidents</strong>.',
-    'about.p2': 'I started out leading intrusion investigations, ransomware recovery and data-breach response. I took that into software engineering, automating threat detection with Python and AWS, and then into investigative intelligence.',
-    'about.p3': 'Today, as <strong>CEO of Request.Coffee</strong>, I combine the offensive mindset of Ethical Hacking with the rigour of Software Engineering on two pillars: <strong>elite training</strong> and <strong>secure software development</strong>.',
-    'about.p4': 'Outside client work I build in the open: local AI, OSINT tooling and apps for communities, tabletop RPG tables and hackathons.',
-    'term.hint': 'Interactive terminal — type <kbd>help</kbd>',
-    'venture.title': 'Request.Coffee', 'venture.sub': 'digital security, no shortcuts',
-    'venture.role': 'CEO & Co-founder',
-    'venture.award': 'Top 5 cybersecurity companies in Brazil — The Manifest',
-    'venture.desc': "A Brazilian cybersecurity hub: CTF labs, consulting, events and a community that connects the country's security ecosystem. I lead the operation on two pillars — elite training and secure software development.",
-    'venture.visit': 'Visit request.coffee', 'venture.co': 'Co-founded with Marcelo Rabello Barranco.',
-    'venture.events': "Where we've been", 'venture.follow': 'Follow Request',
-    'journey.title': 'Journey', 'journey.sub': 'forensics → engineering → intelligence → CEO',
-    'journey.now': 'current', 'journey.present': 'present',
-    'projects.title': 'Projects', 'projects.sub': 'selected work',
-    'projects.lede': 'Client and internal projects are shown without names, links or identifying data. Open-source work links straight to the code.',
-    'filter.all': 'All', 'filter.security': 'Security & OSINT', 'filter.enterprise': 'Enterprise', 'filter.ai': 'AI & Automation', 'filter.web': 'Web & Open source',
+    'about.title': 'About', 'about.sub': '',
+    'about.p1': 'I spent my first years on the side that shows up <strong>after</strong> the attack: servers encrypted by ransomware, leaked data, a client wanting to know what happened and whether it can be proven.',
+    'about.p2': 'That is what pulled me into code. At Ventura, alongside the forensics work, I started writing the detection tooling (Python, regex, alerts on CloudTrail logs). Then I spent a while at LIT doing investigations and intelligence.',
+    'about.p3': 'In 2025 I started <strong>Request.Coffee</strong> with Marcelo. We do offensive security training on our own CTF labs, consulting, and custom software for people who need their system not to become the next forensics case.',
+    'about.p4': 'In my spare time I build things for my RPG table, for Saturday game nights with friends, and some experiments with AI running locally. Most of it is open on GitHub.',
+    'term.hint': "it's a real terminal, type <kbd>help</kbd>",
+    'venture.title': 'Request.Coffee', 'venture.sub': '',
+    'venture.role': 'CEO and co-founder',
+    'venture.award': 'Top 5 cybersecurity company in Brazil by The Manifest',
+    'venture.desc': 'A security company I co-founded with Marcelo Barranco in 2025. We run our own CTF lab (patent filed), pentest and DevSecOps consulting, and events with SENAI and tech leadership.',
+    'venture.visit': 'request.coffee', 'venture.co': 'Partner: Marcelo Rabello Barranco.',
+    'venture.events': 'Events', 'venture.follow': 'Request online',
+    'journey.title': 'Journey', 'journey.sub': '',
+    'journey.now': 'current', 'journey.present': 'now',
+    'projects.title': 'Projects', 'projects.sub': '',
+    'projects.lede': 'Client work shows up with no name, no link and no real data. My own open work links to the code.',
+    'filter.all': 'All', 'filter.security': 'Security', 'filter.enterprise': 'Clients', 'filter.ai': 'AI', 'filter.web': 'Open source',
     'card.private': 'Confidential', 'card.source': 'Source', 'card.featured': 'Featured', 'card.live': 'Live', 'card.more': 'Details',
-    'modal.close': 'Close', 'modal.stack': 'Stack', 'modal.highlights': 'Highlights',
-    'modal.confidential': 'Confidential project: the client, the code and the data stay private. The description shows the problem, the stack and the outcome.',
-    'skills.title': 'Stack & Skills', 'skills.sub': 'what I use every day',
-    'skills.specialties': 'Specialties', 'skills.languages': 'Languages', 'skills.web': 'Web & Backend', 'skills.infra': 'Data, infra & AI',
-    'skills.tools': 'Tools & domains', 'skills.soft': 'Soft skills', 'skills.assess': 'Passed LinkedIn skill assessments',
-    'edu.title': 'Education', 'edu.sub': 'always learning', 'edu.current': 'in progress', 'edu.langs': 'Languages',
-    'writing.title': 'On LinkedIn I write about', 'writing.sub': 'cyber risk as a business decision',
-    'writing.read': 'Read on LinkedIn', 'writing.follow': 'Follow on LinkedIn',
-    'gh.title': 'GitHub activity', 'gh.sub': 'git log --oneline',
-    'gh.repos': 'public repositories', 'gh.followers': 'followers', 'gh.since': 'on GitHub since', 'gh.recent': 'Recently updated',
-    'gh.profile': 'View GitHub profile', 'gh.snake': 'Purple snake eating my contributions',
-    'gh.updated': 'updated', 'gh.private': 'Beyond these, most of my code lives in private repositories for clients and Request.Coffee.',
-    'offline.title': 'Away from the terminal', 'offline.sub': 'what recharges me',
+    'modal.close': 'Close', 'modal.stack': 'Stack', 'modal.highlights': "What's in it",
+    'modal.confidential': "Confidential project. I don't share the client, code or data; only the problem, the stack and the result.",
+    'skills.title': 'Stack', 'skills.sub': '',
+    'skills.specialties': 'Specialties', 'skills.languages': 'Languages', 'skills.web': 'Web and backend', 'skills.infra': 'Data, infra and AI',
+    'skills.tools': 'Tools', 'skills.soft': 'Skills', 'skills.assess': 'LinkedIn skill assessments',
+    'edu.title': 'Education', 'edu.sub': '', 'edu.current': 'in progress', 'edu.langs': 'Languages',
+    'writing.title': 'What I write about on LinkedIn', 'writing.sub': '',
+    'writing.read': 'Read on LinkedIn', 'writing.follow': 'Follow me there',
+    'gh.title': 'GitHub', 'gh.sub': '',
+    'gh.repos': 'public repositories', 'gh.followers': 'followers', 'gh.since': 'on GitHub since', 'gh.recent': 'Recently touched',
+    'gh.profile': 'GitHub profile', 'gh.snake': 'Purple snake eating my contributions',
+    'gh.updated': 'updated', 'gh.private': "Most of the code I write lives in private repos for clients or Request. This is what I can show.",
+    'offline.title': 'Away from the terminal', 'offline.sub': '',
     'offline.quote': 'Where there is a strong will, there cannot be great difficulties.',
-    'offline.note': 'Several open-source projects were born here: Forja de Heróis, FATE Forge, MTG Deck Builder and Sábado Games.',
-    'contact.title': 'Contact', 'contact.sub': "let's talk",
-    'contact.lede': 'Pentesting, training, CTFs for events, secure software or just a chat about security — email is the fastest way to reach me.',
+    'offline.note': 'Forja de Heróis, FATE Forge, MTG Deck Builder and Sábado Games all came from here.',
+    'contact.title': 'Contact', 'contact.sub': 'contact',
+    'contact.lede': "Pentesting, training, a CTF for your event, software, or just to talk security. Email me and I'll answer.",
     'form.name': 'Your name', 'form.topic': 'Topic', 'form.msg': 'Message', 'form.send': 'Open in my email app',
-    'form.topics': ['Consulting / Pentest', 'Training & CTF Labs', 'Talk or event', 'Secure software development', 'Opportunity / partnership', 'Something else'],
-    'form.note': 'Nothing is sent by this site: the button only opens your email app with the message ready.',
-    'form.placeholder': 'Tell me a bit about what you need…',
-    'contact.copy': 'Copy email', 'contact.copied': 'Email copied!',
-    'foot.thanks': 'Thanks for stopping by!', 'foot.built': 'Built from scratch — no framework, no tracking.', 'foot.top': 'Back to top',
+    'form.topics': ['Consulting / pentest', 'Training and CTF', 'Talk or event', 'Software development', 'Partnership', 'Something else'],
+    'form.note': "The site doesn't send anything. The button just opens your email app with the message filled in.",
+    'form.placeholder': 'Tell me what you need',
+    'contact.copy': 'Copy email', 'contact.copied': 'Email copied',
+    'foot.thanks': 'Thanks for stopping by!', 'foot.built': 'Hand-made, no framework, no tracking.', 'foot.top': 'Back to top',
     'cv.web': 'web version',
-    'hero.asciiHint': 'hover to decode', 'hero.asciiHintTouch': 'tap to decode',
-    'hero.k.base': 'based in', 'hero.k.time': 'local time', 'hero.k.status': 'status', 'hero.k.now': 'now',
-    'hero.v.status': 'open to projects',
+    'hero.asciiHint': 'hover it', 'hero.asciiHintTouch': 'tap the photo',
+    'hero.k.base': 'based in', 'hero.k.time': 'my time', 'hero.k.status': 'status', 'hero.k.now': 'work',
+    'hero.v.status': 'taking projects',
     'term.focus': 'to focus',
     'projects.open': 'open', 'projects.empty': 'nothing here yet.',
-    'skills.play': 'drag it, throw it, mess it up —', 'skills.shake': 'shake',
+    'skills.play': 'you can drag and throw the icons.', 'skills.shake': 'shake',
     'contact.big': "Let's<br>talk."
   }
 };
@@ -674,24 +672,24 @@ const I18N = {
 const TERMINAL_INTRO = {
   pt: [
     ['cmd', 'whoami'],
-    ['out', 'Renan Pontes — CEO & Co-fundador @ Request.Coffee'],
+    ['out', 'Renan Pontes, CEO e co-fundador da Request.Coffee'],
     ['cmd', 'cat perfil.yaml'],
-    ['kv', 'base', 'São Paulo, Brasil'],
-    ['kv', 'trajetória', 'Forense Digital → Eng. de Software → Inteligência → CEO'],
-    ['kv', 'foco', '[Ethical Hacking, DFIR, OSINT, Secure Software, IA]'],
-    ['kv', 'estudando', '[Eng. de Software @ FIAP, Ciência da Computação @ Cruzeiro do Sul]'],
-    ['kv', 'idiomas', '[Português, English]'],
-    ['kv', 'status', 'aberto a projetos, palestras e parcerias ☕']
+    ['kv', 'base', 'São Paulo'],
+    ['kv', 'caminho', 'perícia → engenharia → inteligência → Request'],
+    ['kv', 'foco', '[pentest, DFIR, OSINT, software seguro]'],
+    ['kv', 'estudando', '[Eng. de Software, Ciência da Computação] @ Cruzeiro do Sul'],
+    ['kv', 'idiomas', '[português, inglês]'],
+    ['kv', 'status', 'aceitando projetos ☕']
   ],
   en: [
     ['cmd', 'whoami'],
-    ['out', 'Renan Pontes — CEO & Co-founder @ Request.Coffee'],
+    ['out', 'Renan Pontes, CEO and co-founder of Request.Coffee'],
     ['cmd', 'cat profile.yaml'],
-    ['kv', 'base', 'São Paulo, Brazil'],
-    ['kv', 'journey', 'Digital Forensics → Software Eng. → Intelligence → CEO'],
-    ['kv', 'focus', '[Ethical Hacking, DFIR, OSINT, Secure Software, AI]'],
-    ['kv', 'studying', '[Software Eng. @ FIAP, Computer Science @ Cruzeiro do Sul]'],
+    ['kv', 'base', 'São Paulo'],
+    ['kv', 'path', 'forensics → engineering → intelligence → Request'],
+    ['kv', 'focus', '[pentest, DFIR, OSINT, secure software]'],
+    ['kv', 'studying', '[Software Eng., Computer Science] @ Cruzeiro do Sul'],
     ['kv', 'languages', '[Portuguese, English]'],
-    ['kv', 'status', 'open to projects, talks and partnerships ☕']
+    ['kv', 'status', 'taking projects ☕']
   ]
 };

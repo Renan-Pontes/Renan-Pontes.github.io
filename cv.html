@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renan Pontes — Currículo</title>
-<meta name="description" content="Currículo de Renan Pontes — CEO & Co-fundador da Request.Coffee. Ethical Hacking, DFIR, OSINT e desenvolvimento de software seguro.">
+<title>Renan Pontes · Currículo</title>
+<meta name="description" content="Currículo de Renan Pontes, CEO e co-fundador da Request.Coffee. Pentest, perícia digital, OSINT e software seguro.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://renan-pontes.github.io/cv.html">
@@ -63,6 +63,8 @@ section{margin-bottom:12px;break-inside:auto}
 
 .proj{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
 .proj>div{break-inside:avoid}
+h2{break-after:avoid}
+@media print{.sec-proj{break-before:page}}
 .proj h3{font-family:var(--display);font-size:9.4pt;font-weight:700}
 .proj p{font-size:8.2pt;color:var(--ink2)}
 .proj .meta{font-family:var(--mono);font-size:7pt;color:var(--v);margin-top:1px}
@@ -123,7 +125,7 @@ section{margin-bottom:12px;break-inside:auto}
     <div class="main">
       <section><h2 id="h-summary"></h2><p class="summary" id="cv-summary"></p></section>
       <section><h2 id="h-exp"></h2><div id="cv-exp"></div></section>
-      <section><h2 id="h-proj"></h2><div class="proj" id="cv-proj"></div></section>
+      <section class="sec-proj"><h2 id="h-proj"></h2><div class="proj" id="cv-proj"></div></section>
     </div>
     <aside class="side">
       <section><h2 id="h-spec"></h2><ul class="spec" id="cv-spec"></ul></section>
@@ -152,7 +154,7 @@ section{margin-bottom:12px;break-inside:auto}
     pt: {
       title: 'Renan Pontes — Currículo', role: 'CEO & Co-fundador @ Request.Coffee',
       tag: 'Ethical Hacker · Forense Digital & Resposta a Incidentes (DFIR) · OSINT · Desenvolvimento de Software Seguro',
-      summary: 'Profissional de cibersegurança com trajetória que vai da investigação forense ao desenvolvimento de soluções de defesa. Liderou recuperação de ataques de ransomware e resposta a vazamentos de dados com evidência para processos judiciais, automatizou detecção de ameaças com Python e AWS e atuou em inteligência investigativa. Hoje, como CEO da Request.Coffee — Top 5 em cibersegurança no Brasil (The Manifest) —, une a mentalidade ofensiva do Ethical Hacking ao rigor da Engenharia de Software em dois pilares: treinamentos de elite e desenvolvimento de software seguro.',
+      summary: 'Profissional de segurança que começou na perícia digital. Liderei recuperação de ataques de ransomware e resposta a vazamento de dados, com evidência usada em processo judicial; depois escrevi as ferramentas de detecção (Python e AWS) e trabalhei com investigação e inteligência. Desde 2025 sou CEO e co-fundador da Request.Coffee, eleita Top 5 em cibersegurança no Brasil pela The Manifest, onde cuido dos treinamentos de segurança ofensiva, do laboratório de CTF e do software que entregamos pra clientes.',
       h: { summary: 'Resumo', exp: 'Experiência', proj: 'Projetos selecionados', spec: 'Especialidades', stack: 'Stack', edu: 'Formação', lang: 'Idiomas', soft: 'Competências' },
       present: 'o momento', current: 'cursando',
       award: '🏆 Request.Coffee: Top 5 empresas de cibersegurança do Brasil — The Manifest. Request Labs: plataforma CTF própria, patente BR 10 2025 020197 6.',
@@ -163,7 +165,7 @@ section{margin-bottom:12px;break-inside:auto}
     en: {
       title: 'Renan Pontes — Résumé', role: 'CEO & Co-founder @ Request.Coffee',
       tag: 'Ethical Hacker · Digital Forensics & Incident Response (DFIR) · OSINT · Secure Software Development',
-      summary: 'Cybersecurity professional whose path runs from forensic investigation to building defensive solutions. Led recovery from ransomware attacks and data-breach response with evidence for legal proceedings, automated threat detection with Python and AWS, and worked in investigative intelligence. Today, as CEO of Request.Coffee — a Top 5 cybersecurity company in Brazil (The Manifest) — combines the offensive mindset of Ethical Hacking with the rigour of Software Engineering on two pillars: elite training and secure software development.',
+      summary: 'Security professional who started in digital forensics. I led recovery from ransomware attacks and data-breach response, with evidence used in court; then I wrote the detection tooling (Python and AWS) and worked in investigations and intelligence. Since 2025 I am CEO and co-founder of Request.Coffee, ranked Top 5 in cybersecurity in Brazil by The Manifest, where I run offensive security training, our CTF lab and the software we deliver to clients.',
       h: { summary: 'Summary', exp: 'Experience', proj: 'Selected projects', spec: 'Specialties', stack: 'Stack', edu: 'Education', lang: 'Languages', soft: 'Skills' },
       present: 'present', current: 'in progress',
       award: '🏆 Request.Coffee: Top 5 cybersecurity companies in Brazil — The Manifest. Request Labs: in-house CTF platform, patent BR 10 2025 020197 6.',

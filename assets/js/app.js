@@ -299,7 +299,6 @@
         <ul class="stack__list">${g.icons.map(([id, name]) => `<li data-ico="${id}">${name}</li>`).join('')}</ul>
       </div>`).join('');
     $('#tools').innerHTML = TOOLS.map(x => `<li>${x}</li>`).join('');
-    $('#soft').innerHTML = (SOFT[lang] || SOFT.pt).map(x => `<li>${x}</li>`).join('');
     $('#assess').innerHTML = ASSESSMENTS.map(x => `<b>${ICONS.check}${x}</b>`).join('') + `<span>${t('skills.assess')}</span>`;
   }
 
@@ -490,8 +489,6 @@
           if (!e.isIntersecting) return;
           e.target.classList.add('is-in');
           io.unobserve(e.target);
-          const h = $('.sh__t', e.target);
-          if (h && !h.dataset.done) { h.dataset.done = '1'; scramble(h, h.textContent, 700); }
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     }

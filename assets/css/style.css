@@ -398,7 +398,7 @@ a.badge:hover{text-decoration:underline}
 .stack__list li:not(:last-child)::after{content:" · ";color:var(--vi);white-space:pre}
 .stack__list li{transition:color .2s}
 .stack__list li.is-hot{color:#fff}
-.skills-extra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:48px}
+.skills-extra{margin-top:48px;max-width:780px}
 .tags{margin-top:0;font-size:13px;color:var(--paper2)}
 .tags--soft li::before{content:"+";}
 .assess{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:18px;font:500 12.5px var(--mono);color:var(--mute)}
@@ -538,7 +538,7 @@ a.badge:hover{text-decoration:underline}
   .meta>div:nth-child(-n+2){padding-bottom:14px;border-bottom:1px solid var(--line)}
   .sh{grid-template-columns:auto 1fr}
   .sh__c{grid-column:1 / -1;text-align:left;padding-bottom:0}
-  .about,.venture,.venture__more,.edu,.gh,.contact,.skills-extra{grid-template-columns:1fr}
+  .about,.venture,.venture__more,.edu,.gh,.contact{grid-template-columns:1fr}
   .venture__intro{grid-row:auto}
   .spec{grid-template-columns:1fr}
   .spec__item:nth-child(odd){border-right:0}
