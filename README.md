@@ -2,9 +2,17 @@
 
 **https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
 
-Site pessoal bilíngue (PT/EN) com o mesmo visual roxo e animado do
-[perfil do GitHub](https://github.com/Renan-Pontes): faixas onduladas em cada seção,
-hero e rodapé com ondas em movimento, aurora no fundo e um terminal interativo.
+Site pessoal bilíngue (PT/EN). Visual editorial: fundo tinta, um roxo só (`#9b6bff`), tipografia
+grande, metadados em mono e linhas finas no lugar de cards. Sem gradiente em texto, sem bolhas de brilho.
+
+Coisas pra mexer:
+
+- **Retrato em ASCII** no hero: a foto vira caracteres; o mouse (ou o toque) abre uma lente que mostra os pixels reais.
+- **Faixa roxa** de especialidades que acelera com a velocidade do scroll e inverte quando você rola pra cima.
+- **Índice de projetos** em lista: passando o mouse, um preview do projeto segue o cursor; clique abre o modal.
+- **Caixa de física** da stack: os ícones caem, dá pra arrastar, arremessar e sacudir.
+- **Terminal de verdade** na seção Sobre (com flag escondida), relógio de São Paulo ao vivo e o caminho no nav
+  (`~/renan/projetos`) que muda conforme a seção.
 
 HTML/CSS/JS puro: sem framework, sem build, sem rastreamento. Publicado pelo GitHub Pages
 direto da raiz do repositório.
@@ -13,7 +21,7 @@ direto da raiz do repositório.
 
 | # | Seção | Fonte do conteúdo |
 |---|---|---|
-| — | Hero: foto, cargo, papéis digitando, CV, redes, números | LinkedIn |
+| — | Hero: retrato ASCII, cargo, papéis digitando, CV, redes, hora local | LinkedIn |
 | 01 | Sobre + terminal interativo + especialidades | LinkedIn ("Sobre") |
 | 02 | Request.Coffee: pilares, eventos, redes | request.coffee |
 | 03 | Trajetória (linha do tempo com duração calculada) | LinkedIn ("Experiência") |
@@ -35,8 +43,8 @@ index.html              marcação das seções + SEO
 cv.html                 currículo imprimível (lê o mesmo data.js)
 404.html                página de erro do GitHub Pages
 assets/js/data.js       TODO o conteúdo, em PT e EN  ← edite aqui
-assets/js/app.js        renderização, i18n, ondas, terminal, animações
-assets/css/style.css    tema roxo, layout, animações, responsivo
+assets/js/app.js        renderização, i18n, ASCII, física, terminal, animações
+assets/css/style.css    tema (tinta + roxo), layout, animações, responsivo
 assets/cv/              PDFs do currículo (pt / en)
 assets/fonts/           Space Grotesk + JetBrains Mono (woff2, auto-hospedadas)
 assets/icons/           ícones da stack (SVG)
@@ -127,7 +135,7 @@ python -m http.server 8000
 
 ## Acessibilidade e desempenho
 
-- Respeita `prefers-reduced-motion`: fundo animado, boot, digitação, ondas e revelações desligam.
+- Respeita `prefers-reduced-motion`: ASCII fica estático, faixa para, física vira grade fixa, revelações desligam.
 - Link "pular para o conteúdo", foco visível, `aria-*` nos controles, modal com `<dialog>`.
 - Fontes auto-hospedadas (sem Google Fonts em produção), ícones locais, imagens com `lazy`.
 - Únicas requisições externas: a API pública do GitHub (seção 08, com cache na sessão e

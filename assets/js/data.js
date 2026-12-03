@@ -597,7 +597,14 @@ const I18N = {
     'form.placeholder': 'Conte um pouco sobre o que você precisa…',
     'contact.copy': 'Copiar e-mail', 'contact.copied': 'E-mail copiado!',
     'foot.thanks': 'Obrigado pela visita!', 'foot.built': 'Feito do zero — sem framework, sem rastreamento.', 'foot.top': 'Voltar ao topo',
-    'cv.web': 'versão web'
+    'cv.web': 'versão web',
+    'hero.asciiHint': 'passe o mouse pra decodificar', 'hero.asciiHintTouch': 'toque pra decodificar',
+    'hero.k.base': 'base', 'hero.k.time': 'hora local', 'hero.k.status': 'status', 'hero.k.now': 'agora',
+    'hero.v.status': 'aberto a projetos',
+    'term.focus': 'foca aqui',
+    'projects.open': 'abrir', 'projects.empty': 'nada aqui ainda.',
+    'skills.play': 'arrasta, joga, bagunça —', 'skills.shake': 'sacudir',
+    'contact.big': 'Bora<br>conversar?'
   },
   en: {
     'meta.title': 'Renan Pontes — CEO @ Request.Coffee · Ethical Hacker · DFIR',
@@ -652,7 +659,14 @@ const I18N = {
     'form.placeholder': 'Tell me a bit about what you need…',
     'contact.copy': 'Copy email', 'contact.copied': 'Email copied!',
     'foot.thanks': 'Thanks for stopping by!', 'foot.built': 'Built from scratch — no framework, no tracking.', 'foot.top': 'Back to top',
-    'cv.web': 'web version'
+    'cv.web': 'web version',
+    'hero.asciiHint': 'hover to decode', 'hero.asciiHintTouch': 'tap to decode',
+    'hero.k.base': 'based in', 'hero.k.time': 'local time', 'hero.k.status': 'status', 'hero.k.now': 'now',
+    'hero.v.status': 'open to projects',
+    'term.focus': 'to focus',
+    'projects.open': 'open', 'projects.empty': 'nothing here yet.',
+    'skills.play': 'drag it, throw it, mess it up —', 'skills.shake': 'shake',
+    'contact.big': "Let's<br>talk."
   }
 };
 

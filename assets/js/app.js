@@ -1,5 +1,5 @@
 /* ============================================================================
-   app.js — rendering, i18n, motion and the interactive terminal
+   app.js — rendering, i18n, motion, toys and the interactive terminal
    Reads everything from data.js. No dependencies.
    ========================================================================== */
 (function () {
@@ -10,6 +10,8 @@
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pad2 = (n) => String(n).padStart(2, '0');
 
   /* ══════════════════════════ language ══════════════════════════ */
 
@@ -29,38 +31,12 @@
   /* ══════════════════════════ icons ══════════════════════════ */
 
   const ICONS = {
-    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>',
-    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
-    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>',
-    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.77.12V9.77a5.7 5.7 0 0 0-.77-.05A5.68 5.68 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.8 6.8 8.2 6.2 8.2-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-    coffee: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm12 1h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.55.12-.16.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c.58.25 1.04.4 1.4.51.58.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>',
-    ext: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.2" fill="currentColor"/></svg>',
-    repo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5v-16ZM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-    plus: '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    check: '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    check: '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ghSmall: '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.5-2.7-1 0-.1-.5-.9-.9-1.1-.3-.2-.7-.6 0-.6.6 0 1 .6 1.2.9.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.2 0-.2-.3-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.6v2.2c0 .2.1.5.5.4A8 8 0 0 0 8 0Z"/></svg>'
   };
-  ICONS.ghSmall = '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.5-2.7-1 0-.1-.5-.9-.9-1.1-.3-.2-.7-.6 0-.6.6 0 1 .6 1.2.9.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.2 0-.2-.3-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.6v2.2c0 .2.1.5.5.4A8 8 0 0 0 8 0Z"/></svg>';
 
-  /* Line icons for specialties and Request.Coffee pillars (24×24, stroke = currentColor). */
-  const GLYPHS = {
-    crosshair: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M7.2 10.5h1.6l1.2-2.2 1.6 4.4 1.2-2.2h1"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/>',
-    code: '<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.2 5.5l-2.4 13"/>',
-    bug: '<rect x="7.5" y="8" width="9" height="12" rx="4.5"/><path d="M12 8v12M9 5.5l1.2 2M15 5.5l-1.2 2M4 11h3.5M16.5 11H20M4 16h3.5M16.5 16H20"/>',
-    flag: '<path d="M5.5 21V3.5"/><path d="M5.5 4h11.5l-2.2 4 2.2 4H5.5"/>',
-    terminal: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15h4.5"/>',
-    shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
-    users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.7 4.5 4.4"/>',
-    cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.5v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3v-4.2M21.5 9.5v5"/>'
-  };
-  const glyph = (k, hue, cls) => `<span class="glyph ${cls || ''}" style="--hue:${hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPHS[k] || GLYPHS.shield}</svg></span>`;
-
-  /* ══════════════════════════ generated cover art ══════════════════════════ */
+  /* ══════════════════════════ generated cover art (projects without a screenshot) ══════════════════════════ */
 
   const ART = {
     radar: () => `<div class="art art--radar"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="sweep"></span>
@@ -86,7 +62,6 @@
       <path class="track" d="M4 70 C 50 70, 46 20, 100 20 S 150 70, 196 70"/>
       <circle class="pkt" r="3.2"><animateMotion dur="3.2s" repeatCount="indefinite" path="M4 70 C 50 70, 46 20, 100 20 S 150 70, 196 70"/></circle>
       <circle class="pkt" r="2.4"><animateMotion dur="3.2s" begin="-1.1s" repeatCount="indefinite" path="M4 70 C 50 70, 46 20, 100 20 S 150 70, 196 70"/></circle>
-      <circle class="pkt" r="2.4"><animateMotion dur="3.2s" begin="-2.2s" repeatCount="indefinite" path="M4 70 C 50 70, 46 20, 100 20 S 150 70, 196 70"/></circle>
       </svg></div>`,
     stack: () => `<div class="art art--stack"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>`,
     shield: () => `<div class="art art--shield"><svg viewBox="0 0 100 90" aria-hidden="true">
@@ -96,48 +71,9 @@
       return `<div class="art art--terminal">${w.map((x, i) => `<i style="--w:${x}%;--d:${i * 0.16}s"></i>`).join('')}<span class="cursor"></span></div>`;
     }
   };
-
-  /* ══════════════════════════ flowing waves ══════════════════════════ */
-  /* Paths are 2400 wide and repeat every `period`; the SVG is 200% wide and
-     slides by -50%, so the loop is seamless as long as 1200 % period === 0. */
-
-  function wavePath(w, h, base, amp, period, closed) {
-    const half = period / 2;
-    let d = `M0 ${base} Q ${half / 2} ${base - amp} ${half} ${base}`;
-    for (let x = half * 2; x <= w; x += half) d += ` T ${x} ${base}`;
-    return closed ? `${d} L ${w} ${h} L 0 ${h} Z` : d;
-  }
-
-  function injectWaves(box) {
-    // the outer wavy edge itself is a CSS mask on the container; these are the inner swells
-    const layers = [
-      { base: 46, amp: 14, period: 600, fill: 'rgba(196,181,253,.16)', dur: 11, rev: true },
-      { base: 66, amp: 12, period: 400, fill: 'rgba(20,10,44,.42)', dur: 8 }
-    ];
-    box.innerHTML = layers.map(l =>
-      `<svg class="wave${l.rev ? ' wave--rev' : ''}" style="--dur:${l.dur}s" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="${wavePath(2400, 120, l.base, l.amp, l.period, true)}" fill="${l.fill}"/></svg>`).join('');
-  }
-
-  function injectBandWaves() {
-    $$('.band__fx').forEach((fx, i) => {
-      const d1 = 8 + (i % 3) * 1.5, d2 = 11 + (i % 2) * 2;
-      fx.innerHTML =
-        `<svg class="w1" style="--dur:${d1}s" viewBox="0 0 2400 40" preserveAspectRatio="none"><path d="${wavePath(2400, 40, 20, 12, 600)}" fill="none" stroke="rgba(233,213,255,.26)" stroke-width="2"/></svg>` +
-        `<svg class="w2" style="--dur:${d2}s" viewBox="0 0 2400 40" preserveAspectRatio="none"><path d="${wavePath(2400, 40, 20, 8, 400)}" fill="none" stroke="rgba(196,181,253,.16)" stroke-width="1.5"/></svg>`;
-    });
-  }
-
-  function injectParticles() {
-    const box = $('.hero__particles');
-    if (!box || REDUCED) return;
-    let html = '';
-    const n = window.innerWidth < 640 ? 14 : 30;
-    for (let i = 0; i < n; i++) {
-      html += `<i style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 85).toFixed(1)}%;--s:${(1 + Math.random() * 2).toFixed(1)}px;--t:${(3.8 + Math.random() * 2.6).toFixed(1)}s;--d:${(Math.random() * 5).toFixed(1)}s"></i>`;
-    }
-    box.innerHTML = html;
-  }
+  const artHTML = (p, eager) => p.image
+    ? `<div class="art art--img"><img src="${p.image}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async"></div>`
+    : (ART[p.art] || ART.grid)().replace('class="art ', `style="--hue:${p.hue}" class="art `);
 
   /* ══════════════════════════ dates ══════════════════════════ */
 
@@ -170,12 +106,10 @@
 
   /* ══════════════════════════ renderers ══════════════════════════ */
 
-  function socialIcons(list) {
-    return list.map(s => `<li><a class="soc" href="${s.url}" ${s.url.startsWith('mailto') ? '' : 'target="_blank" rel="noopener"'} aria-label="${esc(s.label)}" title="${esc(s.label)}">${ICONS[s.id] || ''}</a></li>`).join('');
-  }
+  const ext = (url) => url.startsWith('mailto') || url.startsWith('#') ? '' : ' target="_blank" rel="noopener"';
 
   function renderSocial() {
-    const html = socialIcons(SOCIAL);
+    const html = SOCIAL.map(s => `<li><a href="${s.url}"${ext(s.url)}>${esc(s.label.toLowerCase())}</a></li>`).join('');
     $('#hero-social').innerHTML = html;
     $('#foot-social').innerHTML = html;
   }
@@ -183,47 +117,47 @@
   function renderSpecialties() {
     $('#spec').innerHTML = SPECIALTIES.map((s, i) => {
       const c = L(s);
-      return `<li class="spec__item reveal" style="--i:${i}">
-        ${glyph(s.icon, 258 + i * 14, 'spec__art')}
-        <h3>${c.t}</h3><p>${c.d}</p></li>`;
+      return `<li class="spec__item reveal"><span class="spec__n">${pad2(i + 1)}</span><h3>${c.t}</h3><p>${c.d}</p></li>`;
     }).join('');
   }
 
+  function renderMarquee() {
+    const words = SPECIALTIES.map(s => L(s).t).concat(['Request.Coffee', 'CTF', 'São Paulo']);
+    const one = words.map(w => `<span>${esc(w)}</span><b>✳</b>`).join('');
+    const box = $('#marquee');
+    box.innerHTML = `<div style="display:flex">${one}</div><div style="display:flex">${one}</div>`;
+  }
+
   function renderVenture() {
-    $('#pillars').innerHTML = VENTURE.pillars.map(p => {
+    $('#pillars').innerHTML = VENTURE.pillars.map((p, i) => {
       const c = L(p);
-      return `<li class="pillar" style="--hue:${p.hue}">
-        ${glyph(p.icon, p.hue, 'pillar__art')}
-        <h4 class="pillar__t">${c.t}</h4><p class="pillar__d">${c.d}</p><span class="pillar__tag">${c.tag}</span></li>`;
+      return `<li class="pillar"><span class="pillar__n">${pad2(i + 1)}</span><h4 class="pillar__t">${c.t}</h4><p class="pillar__d">${c.d}</p><span class="pillar__tag">${c.tag}</span></li>`;
     }).join('');
 
     $('#events').innerHTML = VENTURE.events.slice().reverse().map(e => {
       const c = L(e);
       const d = new Date(e.date + 'T12:00:00');
       const inner = `<strong>${c.t}</strong><p>${c.d}</p>`;
-      return `<li class="ev">
-        <time class="ev__date" datetime="${e.date}"><b>${String(d.getDate()).padStart(2, '0')}</b><span>${MONTHS[lang][d.getMonth()]} ${d.getFullYear()}</span></time>
+      return `<li class="ev"><time class="ev__date" datetime="${e.date}">${pad2(d.getDate())} ${MONTHS[lang][d.getMonth()]} ${String(d.getFullYear()).slice(2)}</time>
         <div>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${inner}</a>` : inner}</div></li>`;
     }).join('');
 
-    $('#venture-social').innerHTML = VENTURE.socials.map(s =>
-      `<li><a class="pill-link" href="${s.url}" target="_blank" rel="noopener">${ICONS[s.id] || ''}<span>${esc(s.label)}</span></a></li>`).join('');
+    $('#venture-social').innerHTML = VENTURE.socials.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('');
   }
 
   function renderTimeline() {
-    $('#timeline').innerHTML = EXPERIENCE.map((x, i) => {
+    $('#timeline').innerHTML = EXPERIENCE.map((x) => {
       const c = L(x);
       const now = !x.end;
       const period = `${fmtYM(x.start)} — ${now ? t('journey.present') : fmtYM(x.end)}`;
       const company = x.url ? `<a href="${x.url}" target="_blank" rel="noopener">${x.company}</a>` : x.company;
-      return `<li class="tl reveal${now ? ' tl--now' : ''}" style="--hue:${x.hue};--i:${i}">
-        <span class="tl__node" aria-hidden="true"></span>
-        <article class="tl__card">
-          <header class="tl__head">
-            <span class="tl__period">${period}</span>
-            <span class="tl__dur">${fmtDuration(monthsBetween(x.start, x.end))}</span>
-            ${now ? `<span class="tl__now">${t('journey.now')}</span>` : ''}
-          </header>
+      return `<li class="tl reveal${now ? ' tl--now' : ''}">
+        <div class="tl__when">
+          <span class="tl__year">${ym(x.start).y}</span>
+          <span class="tl__period">${period}</span>
+          <span class="tl__dur">${fmtDuration(monthsBetween(x.start, x.end))}</span>${now ? `<span class="tl__now">${t('journey.now')}</span>` : ''}
+        </div>
+        <article>
           <h3 class="tl__role">${c.role}</h3>
           <p class="tl__co">${company} · <span>${c.place}</span></p>
           <p class="tl__sum">${c.summary}</p>
@@ -233,68 +167,87 @@
     }).join('');
   }
 
-  /* ── projects ── */
+  /* ── projects: an index, not a card grid ── */
 
   let filter = 'all';
 
   function badgesHTML(p) {
     const b = [];
-    if (p.private) {
-      b.push(`<span class="badge badge--lock">${ICONS.lock}${t('card.private')}</span>`);
-    } else {
+    if (p.private) b.push(`<span class="badge badge--lock">${ICONS.lock}${t('card.private')}</span>`);
+    else {
       if (p.live) b.push(`<a class="badge badge--live" href="${p.live}" target="_blank" rel="noopener"><i class="badge__dot"></i>${t('card.live')}</a>`);
-      if (p.repo) b.push(`<a class="badge badge--src" href="https://github.com/${SITE.github}/${p.repo}" target="_blank" rel="noopener">${ICONS.ghSmall}${t('card.source')}</a>`);
+      if (p.repo) b.push(`<a class="badge" href="https://github.com/${SITE.github}/${p.repo}" target="_blank" rel="noopener">${ICONS.ghSmall}${t('card.source')}</a>`);
     }
-    return `<span class="card__badges">${b.join('')}</span>`;
-  }
-
-  function artHTML(p) {
-    return p.image
-      ? `<div class="art art--img"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>`
-      : (ART[p.art] || ART.grid)();
-  }
-
-  function cardHTML(p, i) {
-    const c = L(p);
-    return `<article class="card${p.featured ? ' card--featured' : ''}" style="--hue:${p.hue};--i:${i}" data-cat="${p.cat}" data-id="${p.id}">
-        <div class="card__art">${artHTML(p)}<span class="card__glow"></span>
-          <button type="button" class="card__more" data-open="${p.id}">${ICONS.plus}${t('card.more')}</button></div>
-        <div class="card__body">
-          <div class="card__top"><span class="card__kicker">${c.kicker}</span>${badgesHTML(p)}</div>
-          <h3 class="card__title">${c.title}</h3>
-          <p class="card__desc">${c.desc}</p>
-          <ul class="card__points">${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
-          <ul class="card__tags">${p.tags.map(x => `<li>${x}</li>`).join('')}</ul>
-        </div>
-      </article>`;
+    return b.join('');
   }
 
   function sortedProjects() {
-    // featured first, keeping the authored order inside each group
     return PROJECTS.map((p, i) => ({ p, i })).sort((a, b) => (b.p.featured ? 1 : 0) - (a.p.featured ? 1 : 0) || a.i - b.i).map(x => x.p);
   }
 
   function renderGrid() {
-    const grid = $('#grid');
     const list = sortedProjects().filter(p => filter === 'all' || p.cat === filter);
-    grid.innerHTML = list.map(cardHTML).join('');
-    const show = () => $$('.card', grid).forEach(el => el.classList.add('is-in'));
-    if (REDUCED || grid.dataset.seen) show(); else gridIO.observe(grid);
+    const grid = $('#grid');
+    grid.innerHTML = list.length ? list.map((p, i) => {
+      const c = L(p);
+      return `<li class="prow${p.featured ? ' is-feat' : ''}" style="--i:${i}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(c.title)} — ${t('projects.open')}">
+        <span class="prow__n">${pad2(i + 1)}</span>
+        <span class="prow__thumb" aria-hidden="true">${FINE_POINTER ? '' : artHTML(p)}</span>
+        <div class="prow__main"><h3 class="prow__title">${c.title}</h3><span class="prow__kick">${c.kicker}</span></div>
+        <span class="prow__tags">${p.tags.join(' · ')}</span>
+        <span class="prow__badges">${badgesHTML(p)}</span>
+        <span class="prow__go" aria-hidden="true">→</span></li>`;
+    }).join('') : `<li class="dim" style="padding:24px 0">${t('projects.empty')}</li>`;
+    const show = () => $$('.prow', grid).forEach(el => el.classList.add('is-in'));
+    if (REDUCED || grid.dataset.seen) requestAnimationFrame(show); else gridIO.observe(grid);
   }
   const gridIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
     es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.dataset.seen = '1';
-      $$('.card', e.target).forEach(el => el.classList.add('is-in'));
+      $$('.prow', e.target).forEach(el => el.classList.add('is-in'));
       gridIO.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px' }) : { observe: (g) => $$('.card', g).forEach(el => el.classList.add('is-in')), unobserve() {} };
+  }, { rootMargin: '0px 0px -10% 0px' }) : { observe: (g) => $$('.prow', g).forEach(el => el.classList.add('is-in')), unobserve() {} };
 
   function renderChipCounts() {
     $$('.chip').forEach(chip => {
       const f = chip.dataset.filter;
       $('.chip__n', chip).textContent = f === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === f).length;
     });
+  }
+
+  /* floating preview that trails the cursor over the project list */
+  function initPeek() {
+    const peek = $('#peek'), inner = $('#peek-in'), grid = $('#grid');
+    if (!FINE_POINTER || !peek) return;
+    let cur = null, x = 0, y = 0, px = 0, py = 0, raf = null;
+    function loop() {
+      const dx = x - px;
+      px += dx * 0.16; py += (y - py) * 0.16;
+      peek.style.left = px + 'px'; peek.style.top = py + 'px';
+      peek.style.setProperty('--rot', clamp(dx * 0.06, -8, 8).toFixed(2) + 'deg');
+      raf = (cur || Math.abs(dx) > 0.5) ? requestAnimationFrame(loop) : null;
+    }
+    grid.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX + 190; y = e.clientY;
+      if (x + 180 > window.innerWidth) x = e.clientX - 190;
+      const row = e.target.closest('.prow');
+      const id = row && row.dataset.id;
+      if (id !== cur) {
+        cur = id;
+        if (id) {
+          const p = PROJECTS.find(q => q.id === id);
+          inner.innerHTML = artHTML(p, true);
+          if (!peek.classList.contains('is-on')) { px = x; py = y; }
+        }
+        peek.classList.toggle('is-on', !!id);
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    grid.addEventListener('pointerleave', () => { cur = null; peek.classList.remove('is-on'); });
+    window.addEventListener('scroll', () => { if (cur) { cur = null; peek.classList.remove('is-on'); } }, { passive: true });
   }
 
   /* ── modal ── */
@@ -305,18 +258,18 @@
     if (!p || !modal) return;
     const c = L(p);
     const actions = [];
-    if (p.live) actions.push(`<a class="btn btn--primary btn--sm" href="${p.live}" target="_blank" rel="noopener"><span>${t('card.live')}</span>${ICONS.ext}</a>`);
-    if (p.repo) actions.push(`<a class="btn btn--ghost btn--sm" href="https://github.com/${SITE.github}/${p.repo}" target="_blank" rel="noopener">${ICONS.ghSmall}<span>${t('card.source')}</span></a>`);
+    if (p.live) actions.push(`<a class="lnk" href="${p.live}" target="_blank" rel="noopener"><span>${t('card.live')}</span> <i>↗</i></a>`);
+    if (p.repo) actions.push(`<a class="lnk" href="https://github.com/${SITE.github}/${p.repo}" target="_blank" rel="noopener"><span>${t('card.source')}</span> <i>↗</i></a>`);
     $('#modal-content').innerHTML = `
-      <div class="modal__art" style="--hue:${p.hue}">${artHTML(p).replace(' loading="lazy"', '')}</div>
-      <div class="modal__body" style="--hue:${p.hue}">
-        <div class="card__top"><span class="card__kicker">${c.kicker}</span>${badgesHTML(p)}</div>
+      <div class="modal__art">${artHTML(p, true)}</div>
+      <div class="modal__body">
+        <p class="modal__kick"><span>${c.kicker}</span>${badgesHTML(p)}</p>
         <h3 id="modal-title">${c.title}</h3>
-        <p class="card__desc">${c.desc}</p>
+        <p class="modal__desc">${c.desc}</p>
         <h4>${t('modal.highlights')}</h4>
-        <ul class="card__points">${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
+        <ul class="modal__pts">${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
         <h4>${t('modal.stack')}</h4>
-        <ul class="card__tags">${p.tags.map(x => `<li>${x}</li>`).join('')}</ul>
+        <ul class="tags">${p.tags.map(x => `<li>${x}</li>`).join('')}</ul>
         ${p.private ? `<p class="modal__note">${ICONS.lock}<span>${t('modal.confidential')}</span></p>` : ''}
         ${actions.length ? `<div class="modal__actions">${actions.join('')}</div>` : ''}
       </div>`;
@@ -341,10 +294,9 @@
 
   function renderStack() {
     $('#stack').innerHTML = STACK.map(g => `
-      <div class="stack__group panel reveal">
+      <div class="stack__group reveal">
         <h3 class="h3">${t('skills.' + g.key)}</h3>
-        <ul class="icons">${g.icons.map(([id, name], j) =>
-          `<li class="ico" style="--i:${j}"><img src="assets/icons/${id}.svg" alt="" width="44" height="44" loading="lazy"><span>${name}</span></li>`).join('')}</ul>
+        <ul class="stack__list">${g.icons.map(([id, name]) => `<li data-ico="${id}">${name}</li>`).join('')}</ul>
       </div>`).join('');
     $('#tools').innerHTML = TOOLS.map(x => `<li>${x}</li>`).join('');
     $('#soft').innerHTML = (SOFT[lang] || SOFT.pt).map(x => `<li>${x}</li>`).join('');
@@ -352,12 +304,13 @@
   }
 
   function renderEducation() {
-    $('#edu').innerHTML = EDUCATION.map((e, i) => {
+    $('#edu').innerHTML = EDUCATION.map((e) => {
       const c = L(e);
-      const years = e.start === e.end ? e.start : `${e.start} — ${e.end}`;
-      return `<li class="edu__item reveal" style="--hue:${e.hue};--i:${i}">
-        <div class="edu__top"><span class="edu__years">${years}</span>${e.current ? `<span class="edu__now">${t('edu.current')}</span>` : ''}</div>
-        <h3>${c.degree}</h3><p class="edu__school">${e.school}</p><p class="edu__note">${c.note}</p></li>`;
+      const years = e.start === e.end ? e.start : `${e.start}–${e.end}`;
+      return `<li class="edu__item reveal">
+        <span class="edu__years">${years}</span>
+        <h3>${c.degree}${e.current ? `<span class="edu__now">${t('edu.current')}</span>` : ''}</h3>
+        <p class="edu__school">${e.school}</p><p class="edu__note">${c.note}</p></li>`;
     }).join('');
     $('#langs').innerHTML = LANGUAGES.map(l => {
       const c = L(l);
@@ -367,26 +320,22 @@
 
   function renderPosts() {
     const url = 'https://www.linkedin.com/in/repontes/recent-activity/all/';
-    $('#posts').innerHTML = POSTS.map((p, i) => {
+    $('#posts').innerHTML = POSTS.map((p) => {
       const c = L(p);
-      return `<article class="post reveal" style="--hue:${p.hue};--i:${i}">
-        <span class="post__q" aria-hidden="true">”</span>
-        <h3>${esc(c.t)}</h3><p>${c.d}</p>
-        <ul class="post__tags">${c.tags.map(x => `<li>#${x.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}</li>`).join('')}</ul>
-        <a class="post__link" href="${url}" target="_blank" rel="noopener">${t('writing.read')} ${ICONS.ext}</a></article>`;
+      return `<li class="post reveal">
+        <h3><a href="${url}" target="_blank" rel="noopener">${esc(c.t)}</a></h3>
+        <div><p>${c.d}</p><ul class="post__tags">${c.tags.map(x => `<li>#${x.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}</li>`).join('')}</ul></div></li>`;
     }).join('');
   }
 
   function renderHobbies() {
-    $('#hobbies').innerHTML = HOBBIES.map((h, i) =>
-      `<li class="hobby reveal" style="--i:${i}"><span class="hobby__e" aria-hidden="true">${h.e}</span><span class="hobby__t">${h[lang] || h.pt}</span></li>`).join('');
+    $('#hobbies').innerHTML = HOBBIES.map((h) =>
+      `<li class="hobby" tabindex="0"><span class="hobby__e" aria-hidden="true">${h.e}</span>${esc(h[lang] || h.pt)}</li>`).join('');
   }
 
   function renderContact() {
     $('#contact-links').innerHTML = SOCIAL.filter(s => s.id !== 'mail').map(s =>
-      `<li><a class="link-card" href="${s.url}" target="_blank" rel="noopener">
-        <span class="link-card__ico">${ICONS[s.id] || ''}</span>
-        <span class="link-card__k">${esc(s.label)}</span><span class="link-card__v">${esc(s.handle)}</span></a></li>`).join('');
+      `<li><a href="${s.url}" target="_blank" rel="noopener"><span>${esc(s.label.toLowerCase())}</span><span>${esc(s.handle)}</span></a></li>`).join('');
     const sel = $('#form-topic');
     const keep = sel.selectedIndex;
     sel.innerHTML = t('form.topics').map(x => `<option>${esc(x)}</option>`).join('');
@@ -408,24 +357,22 @@
 
   function renderRepos() {
     const box = $('#gh-repos');
-    const fallbackDesc = (name) => { const f = GITHUB_FALLBACK.find(x => x.name === name); return f ? L(f.desc) || f.desc[lang] : ''; };
+    const curated = (name) => { const f = GITHUB_FALLBACK.find(x => x.name === name); return f ? (f.desc[lang] || f.desc.pt) : ''; };
     const list = ghData && ghData.repos && ghData.repos.length
       ? ghData.repos
       : GITHUB_FALLBACK.map(f => ({ name: f.name, language: f.lang, description: '', pushed_at: null }));
     box.innerHTML = list.map(r => {
-      const desc = (typeof fallbackDesc(r.name) === 'string' && fallbackDesc(r.name)) || r.description || '';
-      const meta = [`<i class="lang-dot" style="--c:${LANG_COLORS[r.language] || '#a78bfa'}"></i>${r.language || '—'}`];
-      if (r.pushed_at) meta.push(`· ${t('gh.updated')} ${relTime(r.pushed_at)}`);
+      const desc = curated(r.name) || r.description || '';
+      const meta = `<i class="lang-dot" style="--c:${LANG_COLORS[r.language] || '#9b6bff'}"></i>${r.language || '—'}${r.pushed_at ? ` · ${relTime(r.pushed_at)}` : ''}`;
       return `<li><a class="repo" href="https://github.com/${SITE.github}/${r.name}" target="_blank" rel="noopener">
-        <span class="repo__name">${ICONS.repo}${esc(r.name)}</span>
-        ${desc ? `<p class="repo__desc">${esc(desc)}</p>` : ''}
-        <span class="repo__meta">${meta.join(' ')}</span></a></li>`;
+        <span class="repo__ico">●</span><span class="repo__name">${esc(r.name)}</span><span class="repo__meta">${meta}</span>
+        ${desc ? `<p class="repo__desc">${esc(desc)}</p>` : ''}</a></li>`;
     }).join('');
   }
 
   function loadGitHub() {
     const box = $('#gh-repos');
-    box.innerHTML = '<li class="repo repo--skel"></li>'.repeat(4);
+    box.innerHTML = '<li class="repo--skel"></li>'.repeat(4);
     const KEY = 'gh-cache-v2';
     try {
       const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
@@ -439,7 +386,6 @@
         ghData = {
           at: Date.now(),
           user: { public_repos: u.public_repos, followers: u.followers, created_at: u.created_at },
-          // only repos that explain themselves: a GitHub description or a curated one in data.js
           repos: repos.filter(r => !r.fork && !r.archived && !skip.has(r.name) && (r.description || GITHUB_FALLBACK.some(f => f.name === r.name)))
                       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
                       .slice(0, 6)
@@ -465,6 +411,7 @@
   function applyLang() {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = t('meta.title');
+    $$('.sh__t').forEach(el => { el._scr = 0; });
     $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.innerHTML = v; });
     $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
@@ -472,8 +419,10 @@
     $$('[data-cv]').forEach(a => { a.href = SITE.cv[lang]; });
     $$('.lang__btn').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
     const av = $('#avatar'); if (av) av.alt = lang === 'pt' ? 'Foto de Renan Pontes' : 'Photo of Renan Pontes';
+    if (!FINE_POINTER) { const h = $('.ascii__cap span'); if (h) h.textContent = t('hero.asciiHintTouch'); }
 
     renderSpecialties();
+    renderMarquee();
     renderVenture();
     renderTimeline();
     renderGrid();
@@ -486,25 +435,28 @@
     startTyping();
     termOnLang();
     observeReveals();
+    updateWhere();
     store('lang', lang);
   }
 
-  /* ══════════════════════════ hero text motion ══════════════════════════ */
+  /* ══════════════════════════ text motion ══════════════════════════ */
 
   const CHARS = '!<>-_\\/[]{}—=+*^?#01';
   function scramble(el, text, duration) {
     if (REDUCED) { el.textContent = text; return; }
+    const token = (el._scr = (el._scr || 0) + 1);
     const total = duration || 900, start = performance.now();
     const seeds = text.split('').map((_, i) => (i / text.length) * 0.55 + Math.random() * 0.2);
     (function frame(now) {
+      if (el._scr !== token) return;
       const p = Math.min(1, (now - start) / total);
       el.textContent = text.split('').map((ch, i) => {
         if (ch === ' ') return ' ';
         if (p >= seeds[i] + 0.28) return ch;
-        if (p < seeds[i]) return ' ';
+        if (p < seeds[i]) return ch === '\n' ? ch : ' ';
         return CHARS[(Math.random() * CHARS.length) | 0];
       }).join('');
-      if (p < 1) requestAnimationFrame(frame); else el.textContent = text;
+      if (p < 1) requestAnimationFrame(frame); else { el.textContent = text; el._scr = 0; }
     })(start);
   }
 
@@ -520,14 +472,14 @@
       const word = roles[ri % roles.length];
       ci += deleting ? -1 : 1;
       el.textContent = word.slice(0, ci);
-      let wait = deleting ? 28 : 55;
-      if (!deleting && ci === word.length) { wait = 1800; deleting = true; }
-      else if (deleting && ci === 0) { deleting = false; ri++; wait = 320; }
+      let wait = deleting ? 24 : 48;
+      if (!deleting && ci === word.length) { wait = 1900; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; ri++; wait = 300; }
       typeTimer = setTimeout(tick, wait);
     })();
   }
 
-  /* ══════════════════════════ scroll: reveal, counters, progress, nav ══════════════════════════ */
+  /* ══════════════════════════ scroll: reveal, progress, nav ══════════════════════════ */
 
   let io;
   function observeReveals() {
@@ -538,146 +490,357 @@
           if (!e.isIntersecting) return;
           e.target.classList.add('is-in');
           io.unobserve(e.target);
-          $$('.count', e.target).forEach(runCounter);
+          const h = $('.sh__t', e.target);
+          if (h && !h.dataset.done) { h.dataset.done = '1'; scramble(h, h.textContent, 700); }
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     }
     $$('.reveal:not(.is-in)').forEach(el => io.observe(el));
   }
 
-  function runCounter(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = '1';
-    const target = +el.dataset.count;
-    if (REDUCED) { el.textContent = target; return; }
-    const dur = 1300, start = performance.now();
-    (function frame(now) {
-      const p = Math.min(1, (now - start) / dur);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(frame);
-    })(start);
+  let activeSection = '';
+  const WHERE = { about: 'nav.about', venture: 'nav.venture', journey: 'nav.journey', projects: 'nav.projects', skills: 'nav.skills', education: 'nav.education', writing: 'writing.title', github: 'gh.title', offline: 'offline.title', contact: 'nav.contact' };
+  function updateWhere() {
+    const el = $('#nav-where');
+    if (!el) return;
+    const key = WHERE[activeSection];
+    el.textContent = key ? 'renan/' + String(t(key)).toLowerCase().replace(/&amp;|&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-') : 'renan';
   }
 
+  let scrollVel = 0;
   function initScroll() {
-    const nav = $('#nav'), bar = $('.progress span'), top = $('#to-top'), tl = $('#timeline');
-    let ticking = false;
+    const nav = $('#nav'), bar = $('.progress span'), tl = $('#timeline');
+    let ticking = false, lastY = window.scrollY;
     function update() {
       ticking = false;
       const y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+      const dy = y - lastY; lastY = y;
+      scrollVel += dy;
       nav.classList.toggle('is-stuck', y > 24);
+      if (!nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', dy > 4 && y > 400 ? true : dy < -4 ? false : nav.classList.contains('is-hidden'));
       bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
-      top.classList.toggle('is-on', y > window.innerHeight * 1.2);
       if (tl) {
         const r = tl.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
-        tl.style.setProperty('--tl', p.toFixed(3));
+        tl.style.setProperty('--tl', clamp((window.innerHeight * 0.6 - r.top) / r.height, 0, 1).toFixed(3));
       }
     }
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     update();
-    top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
 
-    // active nav link
     if ('IntersectionObserver' in window) {
       const links = $$('.nav__links a');
       const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
       const spy = new IntersectionObserver((es) => {
         es.forEach(e => {
           if (!e.isIntersecting) return;
+          activeSection = e.target.id === 'top' ? '' : e.target.id;
           links.forEach(a => a.classList.remove('is-active'));
           const a = map.get(e.target.id);
           if (a) a.classList.add('is-active');
+          updateWhere();
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       $$('main section[id]').forEach(s => spy.observe(s));
     }
   }
 
-  /* ══════════════════════════ background network ══════════════════════════ */
+  /* ══════════════════════════ marquee (reacts to scroll speed + direction) ══════════════════════════ */
 
-  function initNetwork() {
-    const cv = $('#net');
-    if (!cv || REDUCED) return;
-    const ctx = cv.getContext('2d');
-    let w = 0, h = 0, nodes = [], raf = null;
-    const mouse = { x: -9999, y: -9999 };
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cap = w < 640 ? 22 : w < 1024 ? 44 : 70;
-      const count = Math.min(cap, Math.round((w * h) / 19000));
-      nodes = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.26 }));
+  function initMarquee() {
+    const track = $('#marquee');
+    if (!track || REDUCED) return;
+    let x = 0, dir = 1, speed = 0, last = performance.now(), visible = true, raf = null;
+    function frame(now) {
+      const dt = Math.min(64, now - last); last = now;
+      if (Math.abs(scrollVel) > 1) dir = scrollVel > 0 ? 1 : -1;
+      speed += (clamp(Math.abs(scrollVel) * 0.9, 0, 26) - speed) * 0.08;
+      scrollVel *= 0.85;
+      const half = track.scrollWidth / 2 || 1;
+      x -= dir * (0.06 + speed * 0.012) * dt;
+      if (x <= -half) x += half;
+      if (x > 0) x -= half;
+      track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      raf = visible ? requestAnimationFrame(frame) : null;
     }
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      const LINK = 130;
-      for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-        const dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 16000 && d2 > 1) { const f = (1 - d2 / 16000) * 0.7, d = Math.sqrt(d2); n.x += (dx / d) * f; n.y += (dy / d) * f; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(track.parentNode);
+    } else raf = requestAnimationFrame(frame);
+  }
+
+  /* ══════════════════════════ clock ══════════════════════════ */
+
+  function initClock() {
+    const el = $('#clock');
+    if (!el) return;
+    let fmt;
+    try { fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (e) { fmt = null; }
+    const tick = () => { el.textContent = fmt ? fmt.format(new Date()) : new Date().toTimeString().slice(0, 8); };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* ══════════════════════════ ASCII portrait ══════════════════════════
+     The photo is sampled into a grid of glyphs. A lens follows the pointer
+     and shows the real pixels; glyphs near the lens glitch. */
+
+  function initAscii() {
+    const fig = $('#ascii'), cv = $('#ascii-cv'), img = $('#avatar');
+    if (!fig || !cv || !img) return;
+    const ctx = cv.getContext('2d');
+    const RAMP = ' .\'`:-~=+*cxo#%@';
+    const GLITCH = '01<>/\\#$%&*+=?';
+    let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cw = 0, ch = 0, lum = null, seed = null;
+    let ready = false, raf = null, visible = true, born = 0;
+    const lens = { x: 0, y: 0, tx: 0, ty: 0, r: 0, tr: 0 };
+    let touchTimer = null;
+
+    function sample() {
+      const rect = fig.getBoundingClientRect();
+      W = rect.width; H = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = W < 380 ? 52 : 70;
+      cw = W / cols; ch = cw * 1.55; rows = Math.floor(H / ch);
+      const off = document.createElement('canvas');
+      off.width = cols; off.height = rows;
+      const o = off.getContext('2d');
+      o.drawImage(img, 0, 0, cols, rows);
+      let data;
+      try { data = o.getImageData(0, 0, cols, rows).data; } catch (e) { return false; }
+      lum = new Float32Array(cols * rows);
+      let lo = 1, hi = 0;
+      for (let i = 0; i < cols * rows; i++) {
+        const v = (0.2126 * data[i * 4] + 0.7152 * data[i * 4 + 1] + 0.0722 * data[i * 4 + 2]) / 255;
+        lum[i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
       }
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.hypot(dx, dy);
-          if (d < LINK) {
-            ctx.strokeStyle = `rgba(167,139,250,${(1 - d / LINK) * 0.2})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+      const span = Math.max(0.01, hi - lo);
+      for (let i = 0; i < lum.length; i++) lum[i] = Math.pow((lum[i] - lo) / span, 0.72);
+      seed = new Float32Array(cols * rows).map(() => Math.random());
+      ctx.font = `500 ${(cw * 1.62).toFixed(2)}px "JetBrains Mono", monospace`;
+      ctx.textBaseline = 'top';
+      return true;
+    }
+
+    function draw(now) {
+      if (!lum) return;
+      ctx.clearRect(0, 0, W, H);
+      const t0 = (now - born) / 1000;
+      lens.x += (lens.tx - lens.x) * 0.18; lens.y += (lens.ty - lens.y) * 0.18;
+      lens.r += (lens.tr - lens.r) * 0.14;
+      const scanY = ((t0 * 0.18) % 1.3 - 0.15) * H;
+      const R = lens.r, R2 = (R + 46) * (R + 46);
+      for (let r = 0; r < rows; r++) {
+        const y = r * ch;
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          let v = lum[i];
+          const x = c * cw;
+          // intro: glyphs resolve left to right
+          const born_t = t0 * 1.6 - (c / cols) * 0.8 - seed[i] * 0.4;
+          if (born_t < 0) continue;
+          let glyph, alpha;
+          const dx = x - lens.x, dy = y - lens.y, d2 = dx * dx + dy * dy;
+          const nearScan = Math.abs(y - scanY) < ch * 1.2;
+          if (born_t < 0.35 || (R > 2 && d2 < R2 && d2 > R * R * 0.82) || (nearScan && seed[i] > 0.9)) {
+            glyph = GLITCH[(Math.random() * GLITCH.length) | 0];
+            alpha = 0.55 + v * 0.45;
+            ctx.fillStyle = '#c7adff';
+          } else {
+            if (v < 0.16) continue;
+            glyph = RAMP[Math.min(RAMP.length - 1, (v * RAMP.length) | 0)];
+            alpha = 0.18 + v * 0.82;
+            ctx.fillStyle = v > 0.72 ? '#ece6f5' : '#9b6bff';
+          }
+          ctx.globalAlpha = alpha;
+          ctx.fillText(glyph, x, y);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (R > 2) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(lens.x, lens.y, R, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = '#0d0a12'; ctx.fillRect(lens.x - R, lens.y - R, R * 2, R * 2);
+        ctx.drawImage(img, 0, 0, W, H);
+        ctx.restore();
+        ctx.strokeStyle = '#9b6bff'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(lens.x, lens.y, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = `500 11px "JetBrains Mono", monospace`;
+        ctx.fillStyle = '#c7adff';
+        ctx.fillText(`x:${(lens.x / W * 640) | 0} y:${(lens.y / H * 640) | 0}`, lens.x + R * 0.72, lens.y + R * 0.72);
+        ctx.font = `500 ${(cw * 1.62).toFixed(2)}px "JetBrains Mono", monospace`;
+      }
+    }
+
+    let lastDraw = 0;
+    function loop(now) {
+      raf = null;
+      if (now - lastDraw > 33) { draw(now); lastDraw = now; }
+      if (visible && !REDUCED) raf = requestAnimationFrame(loop);
+    }
+    const kick = () => { if (REDUCED) { requestAnimationFrame((n) => draw(n + 1e5)); return; } if (!raf && visible) raf = requestAnimationFrame(loop); };
+
+    function start() {
+      if (!sample()) { img.style.opacity = 1; cv.remove(); return; }
+      ready = true; born = performance.now() - (REDUCED ? 1e5 : 0);
+      kick();
+    }
+    const point = (e) => { const r = fig.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    fig.addEventListener('pointermove', (e) => {
+      if (!ready || e.pointerType !== 'mouse') return;
+      const [x, y] = point(e);
+      if (lens.tr === 0) { lens.x = x; lens.y = y; }
+      lens.tx = x; lens.ty = y; lens.tr = W * 0.2;
+      kick();
+    });
+    fig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { lens.tr = 0; kick(); } });
+    fig.addEventListener('pointerdown', (e) => {
+      if (!ready || e.pointerType === 'mouse') return;
+      const [x, y] = point(e);
+      lens.x = lens.tx = x; lens.y = lens.ty = y; lens.tr = W * 0.24;
+      clearTimeout(touchTimer); touchTimer = setTimeout(() => { lens.tr = 0; kick(); }, 1800);
+      kick();
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(fig);
+    let rz;
+    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ready) { sample(); kick(); } }, 150); }, { passive: true });
+
+    const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(start) : start());
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+  }
+
+  /* ══════════════════════════ the stack pit: tiny physics toy ══════════════════════════ */
+
+  function initPit() {
+    const pit = $('#pit');
+    if (!pit) return;
+    const items = [];
+    STACK.forEach(g => g.icons.forEach(([id, name]) => items.push({ id, name })));
+    let W = 0, H = 0, R = 26;
+    const balls = items.map(it => {
+      const el = document.createElement('div');
+      el.className = 'ball';
+      el.innerHTML = `<img src="assets/icons/${it.id}.svg" alt="" draggable="false"><span>${esc(it.name)}</span>`;
+      el.setAttribute('aria-hidden', 'true');
+      pit.appendChild(el);
+      return { el, id: it.id, x: 0, y: 0, vx: 0, vy: 0, drag: false };
+    });
+    function size() {
+      const r = pit.getBoundingClientRect();
+      W = r.width; H = r.height;
+      R = clamp(Math.sqrt((W * H * 0.44) / balls.length / Math.PI), 18, 34);
+      balls.forEach(b => { b.el.style.width = b.el.style.height = (R * 2) + 'px'; b.x = clamp(b.x, R, W - R); b.y = clamp(b.y, R, H - R); });
+    }
+    function place() {
+      balls.forEach(b => { b.x = R + Math.random() * (W - 2 * R); b.y = -R - Math.random() * H * 1.6; b.vx = (Math.random() - 0.5) * 4; b.vy = 0; });
+    }
+    function layoutStatic() {
+      const per = Math.max(1, Math.floor(W / (R * 2.3)));
+      balls.forEach((b, i) => { b.x = R * 1.3 + (i % per) * R * 2.3; b.y = H - R * 1.2 - Math.floor(i / per) * R * 2.2; render(b); });
+    }
+    function render(b) { b.el.style.transform = `translate(${(b.x - R).toFixed(1)}px,${(b.y - R).toFixed(1)}px)`; }
+
+    const hot = (id, on) => { const li = $(`.stack__list li[data-ico="${id}"]`); if (li) li.classList.toggle('is-hot', on); };
+    balls.forEach(b => {
+      b.el.addEventListener('pointerenter', () => hot(b.id, true));
+      b.el.addEventListener('pointerleave', () => { if (!b.drag) hot(b.id, false); });
+    });
+
+    size();
+    if (REDUCED) { layoutStatic(); window.addEventListener('resize', () => { size(); layoutStatic(); }); return; }
+    place(); balls.forEach(render);
+
+    const mouse = { x: -999, y: -999, px: 0, py: 0 };
+    let dragged = null, running = false, visible = false, started = false, raf = null, last = 0;
+    pit.addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.ball');
+      if (!el) return;
+      e.preventDefault();
+      dragged = balls.find(b => b.el === el);
+      dragged.drag = true; el.classList.add('is-drag');
+      el.setPointerCapture(e.pointerId);
+      const r = pit.getBoundingClientRect();
+      mouse.x = mouse.px = e.clientX - r.left; mouse.y = mouse.py = e.clientY - r.top;
+      wake();
+    });
+    pit.addEventListener('pointermove', (e) => {
+      const r = pit.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+      wake();
+    });
+    const release = () => {
+      if (!dragged) return;
+      dragged.drag = false; dragged.el.classList.remove('is-drag'); hot(dragged.id, false);
+      dragged = null;
+    };
+    pit.addEventListener('pointerup', release);
+    pit.addEventListener('pointercancel', release);
+    pit.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    $('#pit-shake').addEventListener('click', () => {
+      balls.forEach(b => { b.vy -= 9 + Math.random() * 9; b.vx += (Math.random() - 0.5) * 16; });
+      wake();
+    });
+
+    function step(dt) {
+      const G = 0.55 * dt, damp = Math.pow(0.995, dt);
+      let energy = 0;
+      if (dragged) {
+        const nx = clamp(mouse.x, R, W - R), ny = clamp(mouse.y, R, H - R);
+        dragged.vx = (nx - dragged.x) / dt; dragged.vy = (ny - dragged.y) / dt;
+        dragged.x = nx; dragged.y = ny;
+      }
+      for (const b of balls) {
+        if (b.drag) continue;
+        b.vy += G;
+        // the cursor nudges things it passes through
+        const mdx = b.x - mouse.x, mdy = b.y - mouse.y, md2 = mdx * mdx + mdy * mdy, rr = (R * 2.2) * (R * 2.2);
+        if (!dragged && md2 < rr && md2 > 1) { const f = (1 - md2 / rr) * 1.1 * dt, d = Math.sqrt(md2); b.vx += mdx / d * f; b.vy += mdy / d * f; }
+        b.vx *= damp; b.vy *= damp;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * 0.55; }
+        if (b.x > W - R) { b.x = W - R; b.vx = -Math.abs(b.vx) * 0.55; }
+        if (b.y > H - R) { b.y = H - R; b.vy = -Math.abs(b.vy) * 0.42; b.vx *= 0.94; if (Math.abs(b.vy) < 0.8) b.vy = 0; }
+      }
+      for (let k = 0; k < 2; k++) {
+        for (let i = 0; i < balls.length; i++) {
+          const a = balls[i];
+          for (let j = i + 1; j < balls.length; j++) {
+            const b = balls[j];
+            const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, min = R * 2;
+            if (d2 >= min * min || d2 === 0) continue;
+            const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, over = (min - d);
+            const wa = a.drag ? 0 : b.drag ? 1 : 0.5, wb = 1 - wa;
+            a.x -= nx * over * wa; a.y -= ny * over * wa;
+            b.x += nx * over * wb; b.y += ny * over * wb;
+            const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+            if (rv < 0) {
+              const imp = -rv * 0.85;
+              if (!a.drag) { a.vx -= nx * imp * (b.drag ? 1 : 0.5); a.vy -= ny * imp * (b.drag ? 1 : 0.5); }
+              if (!b.drag) { b.vx += nx * imp * (a.drag ? 1 : 0.5); b.vy += ny * imp * (a.drag ? 1 : 0.5); }
+            }
           }
         }
-        ctx.fillStyle = 'rgba(216,180,254,.55)';
-        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, 1.5, 0, Math.PI * 2); ctx.fill();
       }
-      raf = requestAnimationFrame(draw);
+      for (const b of balls) { render(b); energy += b.vx * b.vx + b.vy * b.vy; if (b.y < R) energy += 1; }
+      return energy;
     }
-    const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = null; } };
-    const play = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
-    resize(); play();
-  }
+    let calm = 0;
+    function frame(now) {
+      raf = null;
+      const dt = clamp((now - last) / 16.67, 0.2, 2.5); last = now;
+      const e = step(dt);
+      calm = e < 0.4 && !dragged ? calm + 1 : 0;
+      if (visible && calm < 40) raf = requestAnimationFrame(frame); else running = false;
+    }
+    function wake() { calm = 0; if (!running && visible && started) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
 
-  function initCursorGlow() {
-    const g = $('.cursor-glow');
-    if (!g || REDUCED || !FINE_POINTER) return;
-    let x = 0, y = 0, pending = false;
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      x = e.clientX; y = e.clientY;
-      document.body.classList.add('has-pointer');
-      if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; g.style.transform = `translate(${x}px,${y}px)`; }); }
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => document.body.classList.remove('has-pointer'));
-  }
-
-  /* ══════════════════════════ boot ══════════════════════════ */
-
-  const BOOT = {
-    pt: ['> init portfolio.sys', '> carregando módulos ...... ok', '> auth renan@request ...... ok', '> ocultando dados de clientes ok', '> pronto ☕'],
-    en: ['> init portfolio.sys', '> loading modules ......... ok', '> auth renan@request ...... ok', '> redacting client data ... ok', '> ready ☕']
-  };
-  function boot(done) {
-    const box = $('#boot');
-    let seen = false;
-    try { seen = sessionStorage.getItem('booted'); sessionStorage.setItem('booted', '1'); } catch (e) { seen = true; }
-    if (REDUCED || seen || location.hash.length > 1) { box.remove(); done(); return; }
-    const pre = $('.boot__log', box);
-    const lines = BOOT[lang];
-    let i = 0;
-    (function next() {
-      if (i >= lines.length) {
-        setTimeout(() => { box.classList.add('is-out'); setTimeout(() => box.remove(), 520); done(); }, 220);
-        return;
-      }
-      pre.textContent += lines[i++] + '\n';
-      setTimeout(next, 120);
-    })();
+    const io2 = 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) started = true;
+      if (visible) wake();
+    }, { threshold: 0.25 }) : null;
+    if (io2) io2.observe(pit); else { visible = true; started = true; wake(); }
+    window.addEventListener('resize', () => { size(); wake(); }, { passive: true });
   }
 
   /* ══════════════════════════ interactive terminal ══════════════════════════ */
@@ -978,45 +1141,37 @@
       renderGrid();
     }));
 
-    $('#grid').addEventListener('click', (e) => {
+    const grid = $('#grid');
+    grid.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      const btn = e.target.closest('[data-open]');
-      const card = e.target.closest('.card');
-      if (btn) openProject(btn.dataset.open);
-      else if (card) openProject(card.dataset.id);
+      const row = e.target.closest('.prow');
+      if (row) openProject(row.dataset.id);
+    });
+    grid.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('prow')) { e.preventDefault(); openProject(e.target.dataset.id); }
     });
 
     const name = $('.hero__name');
-    name.addEventListener('pointerenter', () => scramble(name, name.dataset.scramble, 700));
+    const lines = $$('.hero__line', name);
+    name.addEventListener('pointerenter', () => lines.forEach(l => scramble(l, l.dataset.scramble, 650)));
 
     $('.snake img').addEventListener('error', function () { this.closest('.snake').classList.add('is-broken'); });
-
     $('#year').textContent = new Date().getFullYear();
 
-    // keep the stats honest over time
-    const firstJob = EXPERIENCE[EXPERIENCE.length - 1].start;
-    $('.stat .count').dataset.count = Math.floor(monthsBetween(firstJob, null) / 12);
-    $('#stat-projects').dataset.count = PROJECTS.length;
-
-    // deep link to a project: #p/<id>
     const m = location.hash.match(/^#p\/([\w-]+)/);
     if (m) setTimeout(() => { document.getElementById('projects').scrollIntoView(); openProject(m[1]); }, 300);
   }
 
   function consoleHello() {
     try {
-      console.log('%c renan@request:~$ %c whoami ', 'background:#7c3aed;color:#fff;padding:4px 6px;border-radius:4px 0 0 4px;font-weight:700', 'background:#1e0b3a;color:#e9d5ff;padding:4px 6px;border-radius:0 4px 4px 0');
-      console.log('%cCurioso(a)? O terminal da seção "Sobre" é de verdade — tente `ls -a`.\nCurious? The terminal in "About" is real — try `ls -a`.', 'color:#c4b5fd');
+      console.log('%c renan@request:~$ %c whoami ', 'background:#9b6bff;color:#1a0f33;padding:4px 6px;font-weight:700', 'background:#1a0f33;color:#ece6f5;padding:4px 6px');
+      console.log('%cCurioso(a)? O terminal da seção "Sobre" é de verdade — tente `ls -a`.\nCurious? The terminal in "About" is real — try `ls -a`.', 'color:#c7adff');
     } catch (e) { /* ignore */ }
   }
 
   /* ══════════════════════════ go ══════════════════════════ */
 
   document.addEventListener('DOMContentLoaded', () => {
-    injectWaves($('.hero .waves'));
-    injectWaves($('.foot .waves'));
-    injectBandWaves();
-    injectParticles();
     renderSocial();
     renderChipCounts();
     initChrome();
@@ -1024,15 +1179,13 @@
     initTerminal();
     applyLang();
     initScroll();
-    initNetwork();
-    initCursorGlow();
+    initMarquee();
+    initClock();
+    initAscii();
+    initPeek();
+    initPit();
     loadGitHub();
     consoleHello();
-    boot(() => {
-      document.body.classList.add('is-ready');
-      observeReveals();
-      const name = $('.hero__name');
-      scramble(name, name.dataset.scramble, 1100);
-    });
+    $$('.hero__line').forEach((l, i) => setTimeout(() => scramble(l, l.dataset.scramble, 1100), i * 160));
   });
 })();

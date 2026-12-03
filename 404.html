@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Renan Pontes</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0718">
+<meta name="theme-color" content="#0d0a12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 <style>
   body{min-height:100svh;display:grid;place-items:center;padding:24px}
-  .nf{position:relative;z-index:2;width:min(640px,100%);text-align:center;display:grid;gap:22px;justify-items:center}
-  .nf__code{font-family:var(--display);font-size:clamp(5rem,22vw,9rem);font-weight:700;line-height:.9;letter-spacing:-.05em;
-    background:linear-gradient(110deg,#fff,var(--v300) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 34px rgba(168,85,247,.6))}
-  .nf .term{width:100%;text-align:left}
-  .nf .term__body{height:auto;min-height:150px}
+  .nf{width:min(680px,100%);display:grid;gap:26px}
+  .nf__code{font-weight:600;font-size:clamp(7rem,30vw,14rem);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--vi);margin-left:-.05em}
+  .nf__code span{color:var(--vi)}
+  .nf .term__body{height:auto;min-height:130px}
+  .nf .btn{background:var(--vi);color:var(--vi-ink);border-color:var(--vi);justify-self:start}
+  .nf .btn:hover{background:transparent;color:var(--vi)}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><span class="bg__blob b1"></span><span class="bg__blob b3"></span><span class="bg__dots"></span></div>
+<div class="grain" aria-hidden="true"></div>
 <main class="nf">
-  <p class="nf__code">404</p>
+  <p class="nf__code">4<span>0</span>4</p>
   <div class="term">
-    <div class="term__bar"><i></i><i></i><i></i><b>renan@request: ~</b></div>
+    <div class="term__bar"><b>renan@request: ~</b></div>
     <div class="term__body">
       <div class="term__log" id="log"></div>
     </div>
   </div>
-  <a class="btn btn--primary" href="/" id="home">Voltar ao portfólio</a>
+  <a class="btn" href="/" id="home">Voltar ao portfólio →</a>
 </main>
 <script>
 (function () {
@@ -44,7 +44,7 @@
        '<span class="t-dim">// either the page moved, or someone is fuzzing around here 👀</span>',
        '<span class="u">renan@request</span>:<span class="p">~</span>$ cd ~ <span class="t-dim"># try the button below</span>'];
   document.getElementById('log').innerHTML = lines.map(function (l) { return '<div>' + l + '</div>'; }).join('');
-  if (!pt) { document.documentElement.lang = 'en'; document.getElementById('home').textContent = 'Back to the portfolio'; }
+  if (!pt) { document.documentElement.lang = 'en'; document.getElementById('home').textContent = 'Back to the portfolio →'; }
 })();
 </script>
 </body>
