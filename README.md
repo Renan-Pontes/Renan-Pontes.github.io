@@ -1,6 +1,6 @@
 # Renan Pontes — Portfólio
 
-**https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
+**https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) e Request Solutions · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
 
 Site pessoal bilíngue (PT/EN) com o tema do **N** (Pokémon Black & White), sem desenhar personagem
 nenhum: o papel de parede de nuvens do quarto dele virou um céu de verdade, e o que boia nele são
@@ -44,7 +44,7 @@ repositório; só o mundo 3D tem build (`npm install && npm run build`: esbuild 
 |---|---|---|
 | — | Hero: céu de manhã, Void Cube 3D, cargo, CV, cartão com foto, redes e hora local | LinkedIn |
 | 01 | Sobre + terminal interativo + especialidades | LinkedIn ("Sobre") |
-| 02 | Request.Coffee: pilares, eventos, redes | request.coffee |
+| 02 | Empresas: Request.Coffee (pilares, eventos, redes) e Request Solutions | request.coffee |
 | 03 | Trajetória (linha do tempo com duração calculada) | LinkedIn ("Experiência") |
 | 04 | Projetos (filtros + modal de detalhes) | repositórios + trabalho de clientes anonimizado |
 | 05 | Stack & competências | LinkedIn ("Competências") + repositórios |
@@ -85,7 +85,7 @@ Quase tudo está em **`assets/js/data.js`**:
   é calculada sozinha, no mesmo formato do LinkedIn.
 - `PROJECTS`: um objeto por card, com blocos `pt` e `en`.
 - `EDUCATION`, `LANGUAGES`, `SPECIALTIES`, `STACK`, `TOOLS`, `SOFT`: formação e competências.
-- `VENTURE`: Request.Coffee (pilares, eventos, redes).
+- `VENTURE`: Request.Coffee (pilares, eventos, redes). `SOLUTIONS`: Request Solutions (sem site; trabalho de cliente fica anônimo).
 - `POSTS`: artigos do LinkedIn. `HOBBIES`: "Fora do terminal".
 - `SOCIAL` / `SITE`: links, e-mail e caminhos dos PDFs.
 - `I18N`: todos os textos fixos da interface, nos dois idiomas.

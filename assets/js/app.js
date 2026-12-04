@@ -140,6 +140,10 @@
       return `<li class="ev"><time class="ev__date" datetime="${e.date}"><b>${pad2(d.getDate())}</b><span>${MONTHS[lang][d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span></time>
         <div>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${inner}</a>` : inner}</div></li>`;
     }).join('');
+    const sp = $('#sol-points');
+    if (sp && typeof SOLUTIONS !== 'undefined') sp.innerHTML = SOLUTIONS.points.map(x => `<li>${x[lang] || x.pt}</li>`).join('');
+    const see = $('#sol-see');
+    if (see && !see.dataset.wired) { see.dataset.wired = '1'; see.addEventListener('click', () => { const c = $('.chip[data-filter="enterprise"]'); if (c) c.click(); }); }
     $('#venture-social').innerHTML = VENTURE.socials.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${ICONS[s.id] ? ICONS[s.id].replace('<svg', '<svg width="13" height="13"') : ''}<span>${esc(s.label)}</span></a></li>`).join('');
   }
 
