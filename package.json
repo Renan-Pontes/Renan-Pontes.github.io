@@ -1,0 +1,13 @@
+{
+  "name": "renan-pontes-portfolio",
+  "private": true,
+  "description": "Static site. Only the 3D world (src/world) needs a build: npm run build -> assets/js/world.js",
+  "scripts": {
+    "build": "esbuild src/world/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=assets/js/world.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

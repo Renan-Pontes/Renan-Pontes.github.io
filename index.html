@@ -8,7 +8,7 @@
 <meta name="author" content="Renan Pontes">
 <meta name="keywords" content="Renan Pontes, Request.Coffee, cibersegurança, ethical hacking, pentest, DFIR, forense digital, OSINT, threat intelligence, desenvolvimento seguro, CTF, São Paulo">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#cfe0ee">
+<meta name="theme-color" content="#cfe2f2">
 <link rel="canonical" href="https://renan-pontes.github.io/">
 
 <meta property="og:type" content="profile">
@@ -34,7 +34,44 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=n6">
+<script>document.documentElement.className+=' js boot-on booting';setTimeout(function(){var r=document.documentElement;if(!(window.__boot&&window.__boot.alive))r.className=r.className.replace(/s?(boot-on|booting)/g,'')},5000);</script>
+<style>
+/* ── loader: N's room (cloud wallpaper, toy train, the puzzle cube) ── */
+.boot{display:none}
+.boot-on .boot{display:grid;position:fixed;inset:0;z-index:200;place-items:center;align-content:center;gap:14px;overflow:hidden;background:#cfe2f2;color:#16232b;font:500 14px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;transition:opacity .7s cubic-bezier(.2,.9,.25,1),visibility 0s .7s;user-select:none;-webkit-user-select:none}
+.booting{overflow:hidden}
+.boot__wall{position:absolute;inset:-120px 0 0 -240px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170'%3E%3Cg fill='%23fff' opacity='.85'%3E%3Cpath d='M28 62a16 16 0 0 1 27-12 21 21 0 0 1 39 6 14 14 0 0 1 2 28H32a11 11 0 0 1-4-22z'/%3E%3Cpath d='M142 140a12 12 0 0 1 20-9 16 16 0 0 1 30 5 10 10 0 0 1 1 21h-48a8 8 0 0 1-3-17z'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.45'%3E%3Cpath d='M170 40a9 9 0 0 1 15-7 12 12 0 0 1 22 4 8 8 0 0 1 1 16h-36a6 6 0 0 1-2-13z'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 170px;animation:bootWall 40s linear infinite;will-change:transform}
+@keyframes bootWall{to{transform:translate(240px,120px)}}
+.boot__stage{position:relative;width:min(300px,72vw);aspect-ratio:1;touch-action:none}
+.boot__track{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.boot__track .sl{fill:none;stroke:#8a6a45;stroke-width:13;stroke-dasharray:3 9}
+.boot__track .rl{fill:none;stroke:#5d6b73;stroke-width:2}
+.boot__track .lit{fill:none;stroke:#8fd14f;stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);stroke-dasharray:var(--p,0) 1;filter:drop-shadow(0 0 4px rgba(143,209,79,.8))}
+.boot__orbit{position:absolute;inset:0;transform:rotate(calc(var(--a,0) * 1turn))}
+.boot__train{position:absolute;left:50%;top:0;width:78px;height:24px;transform:translate(-50%,-62%)}
+.boot__cube{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;perspective:520px;cursor:grab;outline:0}
+.boot__cube:active{cursor:grabbing}
+.bc{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,-28deg)) rotateY(var(--ry,38deg)) scale(var(--s,1))}
+.bf{position:absolute;inset:0;border-radius:6px;background:#15171a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe37d'/%3E%3Cstop offset='1' stop-color='%23eaa90f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Crect x='2' y='2' width='26' height='26' rx='5'/%3E%3Crect x='32' y='2' width='26' height='26' rx='5'/%3E%3Crect x='62' y='2' width='26' height='26' rx='5'/%3E%3Crect x='2' y='32' width='26' height='26' rx='5'/%3E%3Crect x='62' y='32' width='26' height='26' rx='5'/%3E%3Crect x='2' y='62' width='26' height='26' rx='5'/%3E%3Crect x='32' y='62' width='26' height='26' rx='5'/%3E%3Crect x='62' y='62' width='26' height='26' rx='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%;backface-visibility:hidden}
+.bf::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--sh,0)}
+.bf::before{content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:3px;background:#e7b53a radial-gradient(circle at 50% 38%,#16120a 0 16%,transparent 17%),linear-gradient(#16120a,#16120a) 50% 74%/18% 34% no-repeat;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.boot.is-key .bf::before{transform:scale(1)}
+.bf1{transform:translateZ(48px)}.bf2{transform:rotateY(180deg) translateZ(48px);--sh:.3}.bf3{transform:rotateY(90deg) translateZ(48px);--sh:.16}.bf4{transform:rotateY(-90deg) translateZ(48px);--sh:.24}.bf5{transform:rotateX(90deg) translateZ(48px);--sh:-.0}.bf6{transform:rotateX(-90deg) translateZ(48px);--sh:.38}
+.boot__primes{display:flex;gap:10px;margin:6px 0 0;padding:0;list-style:none;font-weight:700;font-size:15px;color:rgba(22,35,43,.28)}
+.boot__primes li{transition:color .3s,transform .3s}
+.boot__primes li.on{color:#2a6e2a;transform:translateY(-2px)}
+.boot__say,.boot__hint,.boot__primes{position:relative;padding:3px 12px;border-radius:999px;background:rgba(207,226,242,.88)}
+.boot__say{min-height:1.5em;margin:0;color:#16232b;text-align:center;max-width:90vw}
+.boot__hint{margin:0;font-size:12px;color:#3d525d}
+.boot__row{display:flex;gap:10px;align-items:center;min-height:42px}
+.boot__go{font:600 15px "Space Grotesk",system-ui,sans-serif;padding:11px 22px;border-radius:999px;border:0;background:#16232b;color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px #c9a14a,0 12px 26px -12px rgba(22,35,43,.6);animation:bootPulse 1.6s ease-in-out infinite}
+.boot__go[hidden]{display:none}
+@keyframes bootPulse{50%{transform:scale(1.05)}}
+.boot__skip{font:500 12px "JetBrains Mono",monospace;background:none;border:0;color:#4d6470;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.boot.is-out{opacity:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.boot__wall{animation:none}}
+</style>
+<link rel="stylesheet" href="assets/css/style.css?v=n7">
 
 <script type="application/ld+json">
 {
@@ -67,23 +104,36 @@
    o terminal da seção "Sobre" aceita comandos de verdade. tenta: help
 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wheel" viewBox="-32 -32 64 64">
-    <circle r="27" fill="none" stroke="#c9a14a" stroke-width="3"/>
-    <circle r="22" fill="none" stroke="#c9a14a" stroke-width="1" opacity=".6"/>
-    <g stroke="#c9a14a" stroke-width="1.4"><line x1="0" y1="-27" x2="0" y2="27"/><line x1="-27" y1="0" x2="27" y2="0"/><line x1="-19" y1="-19" x2="19" y2="19"/><line x1="-19" y1="19" x2="19" y2="-19"/></g>
-    <g fill="#ffffff" stroke="#16232b" stroke-width="1.4"><rect x="-4" y="-31" width="8" height="6" rx="2"/><rect x="-4" y="25" width="8" height="6" rx="2"/><rect x="-31" y="-3" width="6" height="6" rx="2"/><rect x="25" y="-3" width="6" height="6" rx="2"/><rect x="16" y="-22" width="6" height="6" rx="2"/><rect x="-22" y="16" width="6" height="6" rx="2"/><rect x="-22" y="-22" width="6" height="6" rx="2"/><rect x="16" y="16" width="6" height="6" rx="2"/></g>
-    <circle r="6" fill="#8fd14f" stroke="#16232b" stroke-width="1.4"/>
+  <symbol id="vcube" viewBox="0 0 64 64"><path fill="#15171a" d="M32 5L55.38 18.5L32 32L8.62 18.5Z"/><path fill="#ffd94f" d="M32 5.81L38.39 9.5L32 13.19L25.61 9.5ZM24.21 10.31L30.6 14L24.21 17.69L17.81 14ZM16.41 14.81L22.8 18.5L16.41 22.19L10.02 18.5ZM39.79 10.31L46.19 14L39.79 17.69L33.4 14ZM24.21 19.31L30.6 23L24.21 26.69L17.81 23ZM47.59 14.81L53.98 18.5L47.59 22.19L41.2 18.5ZM39.79 19.31L46.19 23L39.79 26.69L33.4 23ZM32 23.81L38.39 27.5L32 31.19L25.61 27.5Z"/><path fill="#15171a" d="M8.62 18.5L32 32L32 59L8.62 45.5Z"/><path fill="#f2b81a" d="M9.32 19.71L15.71 23.4L15.71 30.78L9.32 27.09ZM9.32 28.72L15.71 32.41L15.71 39.78L9.32 36.09ZM9.32 37.72L15.71 41.41L15.71 48.78L9.32 45.09ZM17.11 24.21L23.5 27.9L23.5 35.28L17.11 31.59ZM17.11 42.22L23.5 45.91L23.5 53.28L17.11 49.59ZM24.91 28.71L31.3 32.41L31.3 39.78L24.91 36.09ZM24.91 37.72L31.3 41.41L31.3 48.78L24.91 45.09ZM24.91 46.72L31.3 50.41L31.3 57.78L24.91 54.09Z"/><path fill="#15171a" d="M32 32L55.38 18.5L55.38 45.5L32 59Z"/><path fill="#d6960b" d="M32.7 32.41L39.09 28.71L39.09 36.09L32.7 39.78ZM32.7 41.41L39.09 37.72L39.09 45.09L32.7 48.78ZM32.7 50.41L39.09 46.72L39.09 54.09L32.7 57.78ZM40.5 27.9L46.89 24.21L46.89 31.59L40.5 35.28ZM40.5 45.91L46.89 42.22L46.89 49.59L40.5 53.28ZM48.29 23.4L54.68 19.71L54.68 27.09L48.29 30.78ZM48.29 32.41L54.68 28.72L54.68 36.09L48.29 39.78ZM48.29 41.41L54.68 37.72L54.68 45.09L48.29 48.78Z"/></symbol>
+  <symbol id="train" viewBox="0 0 120 36">
+    <g fill="#15171a"><rect x="33" y="21" width="5" height="2"/><rect x="70" y="21" width="5" height="2"/></g>
+    <g><rect x="1" y="5" width="32" height="4" rx="2" fill="#d9c9a0"/><rect x="1" y="8" width="32" height="18" rx="3" fill="#f1e6c6"/><rect x="1" y="19" width="32" height="3" fill="#4a7340"/><g fill="#2b3a40"><rect x="5" y="11" width="6" height="6" rx="1.5"/><rect x="14" y="11" width="6" height="6" rx="1.5"/><rect x="23" y="11" width="6" height="6" rx="1.5"/></g></g>
+    <g><rect x="38" y="5" width="32" height="4" rx="2" fill="#d9c9a0"/><rect x="38" y="8" width="32" height="18" rx="3" fill="#f1e6c6"/><rect x="38" y="19" width="32" height="3" fill="#4a7340"/><g fill="#2b3a40"><rect x="42" y="11" width="6" height="6" rx="1.5"/><rect x="51" y="11" width="6" height="6" rx="1.5"/><rect x="60" y="11" width="6" height="6" rx="1.5"/></g></g>
+    <g><rect x="75" y="2" width="17" height="4" rx="1.5" fill="#15171a"/><rect x="76" y="5" width="15" height="21" rx="2" fill="#3f6233"/><rect x="79" y="8" width="8" height="7" rx="1.5" fill="#f3d77a"/><rect x="89" y="11" width="24" height="14" rx="6" fill="#4f7a3a"/><rect x="89" y="17" width="24" height="2" fill="#c9a14a"/><rect x="97" y="7" width="6" height="5" rx="2.5" fill="#c9a14a"/><path d="M104 12V4h-1V1h8v3h-1v8z" fill="#15171a"/><path d="M113 25l6 0-1-6-5-2z" fill="#15171a"/></g>
+    <g fill="#15171a"><circle cx="8" cy="29" r="4.6"/><circle cx="26" cy="29" r="4.6"/><circle cx="45" cy="29" r="4.6"/><circle cx="63" cy="29" r="4.6"/><circle cx="81" cy="29" r="4.8"/><circle cx="95" cy="29" r="4.8"/><circle cx="108" cy="29" r="4.8"/></g>
+    <g fill="#e6c878"><circle cx="8" cy="29" r="1.7"/><circle cx="26" cy="29" r="1.7"/><circle cx="45" cy="29" r="1.7"/><circle cx="63" cy="29" r="1.7"/><circle cx="81" cy="29" r="1.8"/><circle cx="95" cy="29" r="1.8"/><circle cx="108" cy="29" r="1.8"/></g>
   </symbol>
 </svg>
 
 <a class="skip" href="#about" data-i18n="skip">Pular para o conteúdo</a>
-<div class="bg" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
-<canvas id="atmos" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"><span></span></div>
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot__wall" aria-hidden="true"></div>
+  <div class="boot__stage">
+    <svg class="boot__track" viewBox="-150 -150 300 300" aria-hidden="true"><circle class="sl" r="128"/><circle class="rl" r="122"/><circle class="rl" r="134"/><circle class="lit" r="128" pathLength="1"/></svg>
+    <div class="boot__orbit" aria-hidden="true"><svg class="boot__train"><use href="#train"/></svg></div>
+    <div class="boot__cube" id="boot-cube" role="button" tabindex="0" aria-label="Cubo: clique pra deslizar uma camada"><div class="bc"><i class="bf bf1"></i><i class="bf bf2"></i><i class="bf bf3"></i><i class="bf bf4"></i><i class="bf bf5"></i><i class="bf bf6"></i></div></div>
+  </div>
+  <ol class="boot__primes" aria-hidden="true"><li>2</li><li>3</li><li>5</li><li>7</li><li>11</li><li>13</li><li>17</li><li>19</li></ol>
+  <p class="boot__say" id="boot-say"></p>
+  <p class="boot__hint" id="boot-hint"></p>
+  <div class="boot__row"><button type="button" class="boot__go" id="boot-go" hidden></button><button type="button" class="boot__skip" id="boot-skip"></button></div>
+</div>
+<script src="assets/js/boot.js?v=n7"></script>
+<div class="rail" aria-hidden="true"><div class="rail__car"><svg class="rail__train"><use href="#train"/></svg><span class="rail__puff"></span><span class="rail__puff"></span><span class="rail__puff"></span></div></div>
 
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top" aria-label="Renan Pontes, início">
-    <svg class="nav__mark" aria-hidden="true"><use href="#wheel"/></svg>
+    <svg class="nav__mark" aria-hidden="true"><use href="#vcube"/></svg>
     <span class="nav__name">renan<span class="acc">.</span>pontes</span>
   </a>
   <nav class="nav__links" aria-label="Principal">
@@ -106,17 +156,7 @@
 <main>
   <!-- ═════════════ HERO: N's sky ═════════════ -->
   <section class="hero" id="top">
-    <div class="scene" aria-hidden="true">
-      <div class="scene__sky" data-depth="0.25">
-        <picture><source media="(max-width:700px)" srcset="assets/img/n-sky-sm.webp"><img src="assets/img/n-sky.webp" alt="" width="2172" height="724" fetchpriority="high" decoding="async"></picture>
-      </div>
-      <svg class="scene__wind" data-depth="0.6" viewBox="0 0 1600 900" preserveAspectRatio="none"><defs>
-        <linearGradient id="ribbon" x1="0" x2="1"><stop offset="0" stop-color="#d6f59a" stop-opacity="0"/><stop offset=".3" stop-color="#b6e86a" stop-opacity=".9"/><stop offset=".75" stop-color="#8fd14f" stop-opacity=".7"/><stop offset="1" stop-color="#8fd14f" stop-opacity="0"/></linearGradient></defs>
-        <g class="ribbons"></g></svg>
-      <div class="scene__veil"></div>
-      <img class="float float--cube" data-depth="1.2" src="assets/img/n-cube.webp" alt="" width="461" height="520">
-      <img class="float float--planet" data-depth="0.9" src="assets/img/n-planet.webp" alt="" width="464" height="487">
-    </div>
+    <div class="scene" aria-hidden="true"><div class="scene__veil"></div></div>
 
     <div class="wrap hero__inner">
       <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.status">CEO e co-fundador · Request.Coffee</span></p>
@@ -304,7 +344,6 @@
 
   <!-- ═════════════ 10 CONTACT  ═════════════ -->
   <section class="section section--dusk section--last" id="contact">
-    <div class="dusk" aria-hidden="true"><img src="assets/img/n-dusk.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <header class="sh reveal"><span class="sh__n">10</span><h2 class="sh__t" data-i18n="contact.title">Contato</h2></header>
       <h3 class="contact__big reveal" data-i18n="contact.big">Bora conversar?</h3>
@@ -331,7 +370,7 @@
 </main>
 <footer class="foot">
   <div class="wrap foot__inner">
-    <svg class="foot__mark" aria-hidden="true"><use href="#wheel"/></svg>
+    <svg class="foot__mark" aria-hidden="true"><use href="#vcube"/></svg>
     <p class="foot__exit"><span class="u">renan@request</span>:<span class="p">~</span>$ exit<span class="caret">▌</span></p>
     <p class="foot__thanks" data-i18n="foot.thanks">Valeu pela visita!</p>
     <ul class="social" data-social aria-label="Redes"></ul>
@@ -352,7 +391,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><style>.reveal,.card-p{opacity:1!important;transform:none!important}</style></noscript>
-<script src="assets/js/data.js?v=n6"></script>
-<script src="assets/js/app.js?v=n6"></script>
+<script src="assets/js/data.js?v=n7"></script>
+<script src="assets/js/app.js?v=n7"></script>
+<script type="module" src="assets/js/world.js?v=n7"></script>
 </body>
 </html>

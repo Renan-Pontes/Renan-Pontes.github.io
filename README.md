@@ -2,27 +2,47 @@
 
 **https://renan-pontes.github.io** · CEO & Co-fundador @ [Request.Coffee](https://request.coffee) · Ethical Hacking · Forense Digital & DFIR · OSINT · Desenvolvimento Seguro
 
-Site pessoal bilíngue (PT/EN) com o tema do **N** (Pokémon Black & White): céu aberto,
-a roda-gigante branca num morro verde, vento verde-limão, pétalas vermelhas, detalhes em dourado
-e o preto do boné dele no terminal e no rodapé.
+Site pessoal bilíngue (PT/EN) com o tema do **N** (Pokémon Black & White), sem desenhar personagem
+nenhum: o papel de parede de nuvens do quarto dele virou um céu de verdade, e o que boia nele são
+as coisas dele.
 
-- **Pinturas geradas** com o gerador de imagens do ChatGPT (via Codex CLI), sem personagens:
-  `assets/img/n-sky.webp` (topo), `n-dusk.webp` (contato, pôr do sol), `n-cube.webp` e
-  `n-planet.webp` (o cubo-quebra-cabeça e o pingente de planeta, com fundo transparente).
-- **Por cima, tudo vetorial** (fitas de vento, pétalas em canvas, raios, cards de vidro), então fica
-  nítido em 4K. Em telas grandes o layout escala (`zoom` em `.wrap`/`.nav` a partir de 1900 px).
-- **Parallax** no topo: camadas com `data-depth` seguem o mouse e o scroll.
-- Projetos em **cards** ou **lista** (na lista, o preview segue o cursor) e o **terminal** de verdade
-  (tenta `n`).
+- **O céu muda com a rolagem**: manhã no topo, tarde no meio, pôr do sol no contato e noite com
+  estrelas e vaga-lumes no rodapé. São três pinturas da mesma cena (mesmo enquadramento:
+  morro, viaduto, trenzinho, a roda-gigante só lá longe no horizonte) misturadas num shader WebGL,
+  que ainda anima as nuvens, a grama no vento, a sombra das nuvens no morro, o sol (ou a lua) e as
+  estrelas. Pinturas geradas com o gerador de imagens do ChatGPT (via Codex), em `assets/img/sky/`.
+- **O Void Cube em 3D**: o quebra-cabeça que ele carrega desde criança (amarelo, sem as peças do
+  centro, o mecanismo preto aparecendo; o 1º passo de uma esponja de Menger). Embaralha e resolve
+  sozinho, gira arrastando, clique desliza uma camada. **Na 7ª deslizada** (primo) ele se resolve e
+  mostra o cubinho com fechadura da arte conceitual, tocando os 8 primeiros primos (as notas que
+  abrem o tema de batalha dele: D E G B F A E G).
+- **Bauhaus** (de *Gropius*): cubo, o pingente de planeta com anel e um anel triangular.
+  **Matemática**: fórmulas em giz flutuando no céu (RSA, entropia, Euler, os primos…).
+- **Trenzinho** do quarto dele como barra de progresso da rolagem, no rodapé da tela.
+- **Loading interativo** = o quarto do N: papel de parede de nuvens, o trem dando a volta no trilho
+  conforme carrega, o cubo pra brincar, ele falando rápido demais. Ele também mede o FPS pra
+  escolher a qualidade.
+- Projetos em **cards** ou **lista** e o **terminal** de verdade (tenta `n`, `cubo`, `primos`).
 
-HTML/CSS/JS puro: sem framework, sem build, sem rastreamento. Publicado pelo GitHub Pages
-direto da raiz do repositório.
+## Desempenho
+
+O mundo 3D (`assets/js/world.js`) escolhe um nível de qualidade (`high`, `mid`, `low`, `static`)
+pela GPU (`WEBGL_debug_renderer_info`), núcleos/memória, ponteiro e o FPS medido no loading, e
+**desce sozinho** se a máquina não aguentar (janelas de 2 s com a maioria dos quadros lentos).
+`low` renderiza a 30 fps com menos pixels e partículas; `static` (GPU por software) só redesenha ao
+rolar. Quando só o céu velado está na tela, cai pra 24 fps. Nada de `backdrop-filter` (blur em cima
+de um canvas vivo era o que derrubava o FPS): os cards são opacos. Para testar um nível: `?q=0..3`.
+Sem WebGL, o CSS mostra as pinturas estáticas.
+
+HTML/CSS/JS puro, sem framework e sem rastreamento. Publicado pelo GitHub Pages direto da raiz do
+repositório; só o mundo 3D tem build (`npm install && npm run build`: esbuild + three.js →
+`assets/js/world.js`, já commitado).
 
 ## Seções
 
 | # | Seção | Fonte do conteúdo |
 |---|---|---|
-| — | Hero: céu pintado com parallax, cargo, CV, cartão com foto, redes e hora local | LinkedIn |
+| — | Hero: céu de manhã, Void Cube 3D, cargo, CV, cartão com foto, redes e hora local | LinkedIn |
 | 01 | Sobre + terminal interativo + especialidades | LinkedIn ("Sobre") |
 | 02 | Request.Coffee: pilares, eventos, redes | request.coffee |
 | 03 | Trajetória (linha do tempo com duração calculada) | LinkedIn ("Experiência") |
@@ -30,7 +50,7 @@ direto da raiz do repositório.
 | 05 | Stack & competências | LinkedIn ("Competências") + repositórios |
 | 06 | Formação & idiomas | LinkedIn ("Formação acadêmica") |
 | 07 | Artigos do LinkedIn | publicações do LinkedIn |
-| 08 | GitHub ao vivo (API pública) + snake roxa | api.github.com |
+| 08 | GitHub ao vivo (API pública) | api.github.com |
 | 09 | Fora do terminal | Instagram / perfil do GitHub |
 | 10 | Contato (formulário que abre o e-mail) | — |
 
@@ -44,12 +64,17 @@ index.html              marcação das seções + SEO
 cv.html                 currículo imprimível (lê o mesmo data.js)
 404.html                página de erro do GitHub Pages
 assets/js/data.js       TODO o conteúdo, em PT e EN  ← edite aqui
-assets/js/app.js        renderização, i18n, céu (vento, parallax, pétalas), terminal
-assets/css/style.css    tema do N, layout, animações, responsivo, escala 4K
+assets/js/app.js        renderização, i18n, trem da rolagem, terminal
+assets/js/boot.js       loading interativo (quarto do N) + medição de FPS
+assets/js/world.js      mundo 3D GERADO (não edite: veja src/world)
+src/world/              fonte do mundo 3D: main (qualidade, rolagem→hora do dia, interação),
+                        sky (shader das 3 pinturas), cube (Void Cube), props (pingente, fórmulas…)
+src/tools/              void-cube-icon.js: gera o favicon e o símbolo do logo
+assets/css/style.css    tema do N, layout, trilho do trem, responsivo, escala 4K
 assets/cv/              PDFs do currículo (pt / en)
 assets/fonts/           Space Grotesk + JetBrains Mono (woff2, auto-hospedadas)
 assets/icons/           ícones da stack (SVG)
-assets/img/             foto, screenshots, og-image, ícones do app
+assets/img/             foto, screenshots, og-image, ícones do app, sky/ (manhã, pôr do sol, noite)
 ```
 
 ## Editando o conteúdo
@@ -108,7 +133,7 @@ E, como bom portfólio de quem faz CTF, tem uma flag escondida.
   dos projetos rodando. No spritesheet o backend de IA não estava rodando, então os avisos de
   "servidor indisponível" foram ocultados antes da captura. No RPG, o banner de "backend
   offline" foi ocultado. A interface em si é real.
-- **og-image.png** e ícones (`icon-*.png`, `apple-touch-icon.png`): gerados a partir do próprio
+- **og-image.jpg** e ícones (`icon-*.png`, `apple-touch-icon.png`): gerados a partir do próprio
   tema do site.
 
 ### Screenshots de clientes: regra de anonimização
@@ -142,7 +167,7 @@ python -m http.server 8000
 
 ## Acessibilidade e desempenho
 
-- Respeita `prefers-reduced-motion`: sem parallax, pétalas paradas e sem animação.
+- Respeita `prefers-reduced-motion`: o céu ainda muda com a rolagem, mas nada se mexe sozinho.
 - Link "pular para o conteúdo", foco visível, `aria-*` nos controles, modal com `<dialog>`.
 - Fontes auto-hospedadas (sem Google Fonts em produção), ícones locais, imagens com `lazy`.
 - Únicas requisições externas: a API pública do GitHub (seção 08, com cache na sessão e

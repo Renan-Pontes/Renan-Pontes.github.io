@@ -1,6 +1,7 @@
 /* ============================================================================
-   app.js — rendering, i18n, N's sky (wind, parallax, petals) and the terminal.
-   Reads everything from data.js. No dependencies.
+   app.js — rendering, i18n, the scroll train and the terminal.
+   Reads everything from data.js. No dependencies. The sky, the cube and the
+   rest of N's things live in world.js (WebGL); the loader in boot.js.
    ========================================================================== */
 (function () {
   'use strict';
@@ -427,7 +428,8 @@
   }
 
   function initScroll() {
-    const nav = $('#nav'), bar = $('.progress span'), tl = $('#timeline');
+    const nav = $('#nav'), rail = $('.rail'), tl = $('#timeline');
+    let stopT = null;
     let ticking = false, lastY = window.scrollY;
     function update() {
       ticking = false;
@@ -435,7 +437,13 @@
       lastY = y;
       nav.classList.toggle('is-stuck', y > 24);
       if (!nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', dy > 4 && y > 500 ? true : dy < -4 ? false : nav.classList.contains('is-hidden'));
-      bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
+      if (rail) {
+        rail.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
+        if (Math.abs(dy) > 1) {
+          rail.classList.add('is-moving'); rail.classList.toggle('is-back', dy < 0);
+          clearTimeout(stopT); stopT = setTimeout(() => rail.classList.remove('is-moving'), 260);
+        }
+      }
       if (tl) { const r = tl.getBoundingClientRect(); tl.style.setProperty('--tl', clamp((window.innerHeight * 0.6 - r.top) / r.height, 0, 1).toFixed(3)); }
     }
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -459,79 +467,13 @@
     tick(); setInterval(tick, 15000);
   }
 
-  /* ══════════════════════════ N's sky ══════════════════════════ */
+  /* ══════════════════════════ N's world (world.js) ══════════════════════════ */
 
-  /* lime wind ribbons drawn across the hero, each gust re-drawn with a dash animation */
-  function buildRibbons() {
-    const g = $('.ribbons');
-    if (!g) return;
-    let h = '';
-    const R = [[120, 210, 9, 0], [260, 360, 6, -2.5], [80, 520, 4, -5], [420, 160, 5, -1.2], [600, 300, 3, -3.7]];
-    R.forEach(([y0, y1, w, d], i) => {
-      const len = 2600;
-      h += `<path style="--len:${len};--t:${9 + i * 1.6}s;--d:${d}s" stroke-width="${w}" d="M-200 ${y0} C 300 ${y0 - 160}, 600 ${y1 + 120}, 900 ${y1} S 1500 ${y0 - 60}, 1900 ${y1 - 90}"/>`;
-    });
-    g.innerHTML = h;
+  const world = () => window.__world || null;
+  function burstPetals() { const w = world(); if (w) w.gust(); }
+  function initWorldHooks() {
+    window.addEventListener('world:solved', () => toast(lang === 'pt' ? 'Você resolveu o cubo do N ✦ 2 · 3 · 5 · 7 · 11 · 13 · 17 · 19' : "You solved N's cube ✦ 2 · 3 · 5 · 7 · 11 · 13 · 17 · 19"));
   }
-
-  /* parallax: layers marked data-depth follow the pointer and drift with scroll */
-  function initParallax() {
-    const hero = $('#top'), layers = $$('[data-depth]', hero);
-    if (REDUCED || !layers.length) return;
-    let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, raf = null;
-    function frame() {
-      raf = null;
-      mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-      layers.forEach(el => {
-        const d = +el.dataset.depth;
-        el.style.transform = `translate3d(${(mx * d * 14).toFixed(2)}px,${(my * d * 10 + sy * d * 0.12).toFixed(2)}px,0)`;
-      });
-      if (Math.abs(tx - mx) > 0.001 || Math.abs(ty - my) > 0.001) raf = requestAnimationFrame(frame);
-    }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    if (FINE_POINTER) window.addEventListener('pointermove', (e) => {
-      tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2; kick();
-    }, { passive: true });
-    window.addEventListener('scroll', () => { const y = window.scrollY; if (y < window.innerHeight * 1.2) { sy = y; kick(); } }, { passive: true });
-  }
-
-  let gust = 1;
-  function burstPetals() { gust = 6; setTimeout(() => { gust = 1; }, 1800); }
-
-  /* petals: a few red/orange petals drifting on the wind across the whole page */
-  function initAtmos() {
-    const cv = $('#atmos');
-    if (!cv) return;
-    const ctx = cv.getContext('2d');
-    let W = 0, H = 0, raf = null, last = 0;
-    const petals = [];
-    function size() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = W < 700 ? 8 : 16;
-      petals.length = 0;
-      for (let i = 0; i < n; i++) petals.push({ x: Math.random() * W, y: Math.random() * H, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .04, vx: .35 + Math.random() * .8, vy: .2 + Math.random() * .45, ph: Math.random() * 6, c: ['#e8512f', '#d8324a', '#f39a3a', '#c4ef86'][i % 4] });
-    }
-    function draw(now) {
-      raf = null;
-      const dt = Math.min(3, (now - last) / 16.7 || 1); last = now;
-      ctx.clearRect(0, 0, W, H);
-      for (const p of petals) {
-        p.ph += .02 * dt; p.x += (p.vx * gust + Math.sin(p.ph) * .6) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-        if (p.x > W + 20) p.x = -20; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, .55 + Math.sin(p.ph * 2) * .3);
-        ctx.globalAlpha = .7; ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
-      if (!REDUCED && !document.hidden) raf = requestAnimationFrame(draw);
-    }
-    size();
-    window.addEventListener('resize', size, { passive: true });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && !REDUCED) raf = requestAnimationFrame(draw); });
-    if (REDUCED) draw(16.7); else raf = requestAnimationFrame(draw);
-  }
-
 
   /* ══════════════════════════ interactive terminal ══════════════════════════ */
 
@@ -719,8 +661,18 @@
       case 'exit': case 'logout': case 'quit':
         tline(pt ? 'não dá pra sair agora — o café acabou de passar ☕' : "can't leave now — the coffee just finished brewing ☕", 't-out'); break;
       case 'n': case 'harmonia':
-        tline(pt ? 'verdade ou ideais? ...a roda-gigante sempre volta pro começo.' : 'truth or ideals? ...the ferris wheel always comes back around.', 't-n');
+        tline(pt ? 'verdade ou ideais? ...o mundo não é tão preto e branco quanto eu calculei.' : "truth or ideals? ...the world isn't as black and white as I calculated.", 't-n');
         burstPetals(); break;
+      case 'cubo': case 'cube': case 'solve': {
+        const w = world();
+        if (w) { w.solve(); tline(pt ? 'resolvendo o cubo… olha lá no topo da página.' : 'solving the cube… look at the top of the page.', 't-n'); }
+        else tline(pt ? 'o cubo precisa de WebGL. aqui não rolou.' : 'the cube needs WebGL. not available here.', 't-err');
+        break;
+      }
+      case 'primos': case 'primes': {
+        const ps = []; for (let n = 2; ps.length < 8; n++) if (ps.every(p => n % p)) ps.push(n);
+        tline(ps.join(' · ') + (pt ? '   ← as notas do começo do tema dele' : '   ← the notes his theme opens with'), 't-n'); break;
+      }
       case 'hack': case 'nmap':
         tline(pt ? 'escaneando… 1 host ativo: renan-pontes.github.io (porta 443: portfolio)' : 'scanning… 1 host up: renan-pontes.github.io (port 443: portfolio)', 't-ok'); break;
       default:
@@ -843,9 +795,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    buildRibbons();
-    initAtmos();
-    initParallax();
+    initWorldHooks();
     renderSocial();
     renderChipCounts();
     initChrome();
@@ -857,6 +807,7 @@
     initPeek();
     loadGitHub();
     consoleHello();
-    $$('.hero__line').forEach((l, i) => setTimeout(() => scramble(l, l.dataset.scramble, 1100), i * 160));
+    const intro = () => $$('.hero__line').forEach((l, i) => setTimeout(() => scramble(l, l.dataset.scramble, 1100), i * 160));
+    if (window.__boot && window.__boot.alive && !window.__boot.out) window.addEventListener('boot:out', intro, { once: true }); else intro();
   });
 })();
