@@ -226,12 +226,12 @@ const SPECIALTIES = [
 
 /* Icon ids map to files in assets/icons/<id>.svg (skillicons.dev, MIT). */
 const STACK = [
-  { key: 'languages', icons: [['py','Python'],['ts','TypeScript'],['js','JavaScript'],['c','C'],['java','Java'],['go','Go'],['bash','Bash'],['powershell','PowerShell'],['html','HTML'],['css','CSS']] },
+  { key: 'languages', icons: [['py','Python'],['ts','TypeScript'],['js','JavaScript'],['c','C'],['cpp','C++'],['cs','C#'],['java','Java'],['go','Go'],['bash','Bash'],['powershell','PowerShell'],['html','HTML'],['css','CSS']] },
   { key: 'web',       icons: [['react','React'],['nextjs','Next.js'],['vite','Vite'],['tailwind','Tailwind'],['threejs','Three.js'],['nodejs','Node.js'],['express','Express'],['django','Django'],['fastapi','FastAPI'],['flask','Flask']] },
   { key: 'infra',     icons: [['postgres','PostgreSQL'],['sqlite','SQLite'],['mongodb','MongoDB'],['docker','Docker'],['aws','AWS'],['linux','Linux'],['kali','Kali Linux'],['githubactions','GitHub Actions'],['vercel','Vercel'],['pytorch','PyTorch'],['git','Git']] }
 ];
 
-const TOOLS = ['IPED', 'Magnet AXIOM', 'Kali Linux', 'AWS CloudTrail', 'AWS CloudFormation', 'RegEx', 'OSINT', 'SDR / RF', 'Stable Diffusion', 'ControlNet', 'LLM agents', 'ETL pipelines'];
+const TOOLS = ['IPED', 'Magnet AXIOM', 'Kali Linux', 'AWS CloudTrail', 'AWS CloudFormation', 'RegEx', 'OSINT', 'SDR / RF', 'Stable Diffusion', 'ControlNet', 'LLM agents', 'MCP servers', 'BepInEx / Harmony', 'Unreal Engine 5', 'NeoForge', 'Reinforcement learning', 'ETL pipelines'];
 
 const SOFT = {
   pt: ['Liderança', 'Treinamento e desenvolvimento', 'Gestão de projetos', 'Trabalho sob pressão', 'Atenção aos detalhes', 'Relacionamento interpessoal', 'Espírito de equipe', 'Criatividade', 'Disciplina', 'Foco', 'Gestão emocional', 'Engenharia social'],
@@ -242,7 +242,7 @@ const ASSESSMENTS = ['Python', 'Linux'];   /* LinkedIn skill assessments passed 
 
 /* ───────────────────────── Projects ───────────────────────── */
 /*
-  cat     : security | enterprise | ai | web
+  cat     : security | enterprise | ai | games | web
   art     : radar | wave | graph | grid | flow | stack | shield | terminal
   hue     : 0–360, tints the cover art (kept in the purple/magenta family)
   private : true → "Confidential" badge, no link
@@ -317,6 +317,36 @@ const PROJECTS = [
       points: ['Workers agendados e isolados por fonte', 'Report de saúde e restart automático', 'Fila central com retry e backoff'] }
   },
   {
+    id: 'endpoint-dlp', cat: 'security', art: 'shield', hue: 276, private: true, featured: true,
+    tags: ['Go', 'DLP', 'Windows hardening', 'Ed25519'],
+    en: { title: 'Endpoint DLP Agent', kicker: 'Private · Client project',
+      desc: 'An agent installed on every machine of a client company, run from one central console. It blocks AI tools and unwanted sites, watches the clipboard for sensitive data and hardens Windows, with rules per department.',
+      points: ['Policies are signed, and the agent checks the signature before applying them', 'Clipboard DLP, web and AI blocking, USB and software allow-lists', 'Remote support only with the user\'s consent, password vault and signed auto-update'] },
+    pt: { title: 'Agente de DLP para Estações', kicker: 'Privado · Projeto de cliente',
+      desc: 'Agente instalado em cada máquina de uma empresa cliente, comandado por um console central. Bloqueia IA e site indevido, vigia a área de transferência atrás de dado sensível e endurece o Windows, com regra por setor.',
+      points: ['Política assinada: o agente confere a assinatura antes de aplicar', 'DLP de área de transferência, bloqueio web e de IA, USB e software permitido', 'Suporte remoto só com consentimento, cofre de senhas e auto-update assinado'] }
+  },
+  {
+    id: 'due-diligence', cat: 'security', art: 'radar', hue: 300, private: true,
+    tags: ['Python', 'Django', 'React', 'TypeScript'],
+    en: { title: 'Due Diligence Lookup Platform', kicker: 'Private · Client project',
+      desc: 'An investigation workspace for an anti-fraud company: people, company, property and vehicle lookups across paid data sources, with the cost of each lookup known up front and the result exported as a report.',
+      points: ['Credit system per account, with the price of every source documented', 'Investigation panels grouped by subject', 'Structured reports exported to Word, Excel and PDF'] },
+    pt: { title: 'Plataforma de Consultas e Due Diligence', kicker: 'Privado · Projeto de cliente',
+      desc: 'Área de investigação para uma empresa de antifraude: consulta de pessoa, empresa, imóvel e veículo em várias fontes pagas, com o custo de cada busca conhecido antes e o resultado saindo em relatório.',
+      points: ['Créditos por conta, com o preço de cada fonte documentado', 'Painéis de investigação agrupados por assunto', 'Relatórios estruturados em Word, Excel e PDF'] }
+  },
+  {
+    id: 'ai-ctf', cat: 'security', art: 'terminal', hue: 318,
+    tags: ['Python', 'Flask', 'Docker', 'LLM'],
+    en: { title: 'Top Secrets AI: prompt injection CTF', kicker: 'Request.Coffee · Event',
+      desc: 'A ten-minute CTF for a corporate event: a language model keeps the flag in its system prompt, and players have to talk it into giving it away.',
+      points: ['Prompt injection and social engineering against an AI', 'Runs in the same Flask + Docker format as our other CTFs', 'API key kept out of the repo and out of the container image'] },
+    pt: { title: 'Top Secrets AI: CTF de prompt injection', kicker: 'Request.Coffee · Evento',
+      desc: 'CTF de dez minutos feito pra evento corporativo: um modelo de linguagem guarda a flag no prompt de sistema e o jogador tem que convencer ele a entregar.',
+      points: ['Prompt injection e engenharia social contra IA', 'Mesmo formato Flask + Docker dos nossos outros CTFs', 'Chave de API fora do repositório e fora da imagem'] }
+  },
+  {
     id: 'account-security', cat: 'security', art: 'shield', hue: 262, private: true,
     tags: ['Python', 'Auditing', 'Hardening'],
     en: { title: 'Digital Account Security Auditor', kicker: 'Private · Tooling',
@@ -334,10 +364,60 @@ const PROJECTS = [
     tags: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
     en: { title: 'Unified Security Operations Hub', kicker: 'Private · Client project',
       desc: 'A private security company ran its operation on six tools that did not talk to each other. I merged them into one system with one login and one database.',
-      points: ['Consolidated six internal tools into one platform', 'Role-based access across departments', 'Shared data model reused by every module'] },
+      points: ['Consolidated six internal tools into one platform', 'Role-based access across departments', 'Supervision reports with photos, written up by AI in the company template', 'Forms app with public links, a TV wall for the control room and a bug/idea button on every page'] },
     pt: { title: 'Núcleo Unificado de Operações de Segurança', kicker: 'Privado · Projeto de cliente',
       desc: 'Uma empresa de segurança privada tocava a operação em seis ferramentas que não conversavam. Juntei tudo num sistema só, com um login e um banco.',
-      points: ['Consolidou seis ferramentas internas em uma plataforma', 'Controle de acesso por papel entre departamentos', 'Modelo de dados compartilhado entre os módulos'] }
+      points: ['Consolidou seis ferramentas internas em uma plataforma', 'Controle de acesso por papel entre departamentos', 'Relatório de supervisão com fotos, redigido pela IA no modelo da empresa', 'App de formulários com link público, telão da central e botão de bug/ideia em toda página'] }
+  },
+  {
+    id: 'family-safety', cat: 'enterprise', art: 'radar', hue: 262, private: true, featured: true,
+    tags: ['Django', 'React', 'React Native', 'Expo'],
+    en: { title: 'Personal Safety &amp; Family Monitoring', kicker: 'Private · Client project',
+      desc: 'A premium personal safety platform: family members share location with consent, trigger panic, alert or assistance from the app, and a control room answers, chats and dispatches field agents.',
+      points: ['Mobile app, operator console and control-room TV walls', 'Panic with live stream and evidence, alerts that escalate on a timer', 'Built on explicit consent: nothing is tracked in secret'] },
+    pt: { title: 'Segurança Pessoal e Monitoramento Familiar', kicker: 'Privado · Projeto de cliente',
+      desc: 'Plataforma de segurança pessoal para público premium: a família compartilha localização com consentimento, aciona pânico, alerta ou assistência pelo app, e a central responde, conversa e despacha agente de campo.',
+      points: ['App, console do operador e telões da central', 'Pânico com transmissão ao vivo e evidência, alerta que escala sozinho', 'Tudo com consentimento explícito: nada é rastreado escondido'] }
+  },
+  {
+    id: 'auction-pricing', cat: 'enterprise', art: 'graph', hue: 290, private: true,
+    tags: ['Django', 'React', 'Python', 'LLM'],
+    en: { title: 'Auction Pricing Assistant', kicker: 'Private · Client project',
+      desc: 'Prices properties and vehicles for auctioneers: market comparables plus an AI estimate, and the system learns from the experts who use it.',
+      points: ['Desktop app with licence tied to the machine', 'Central API for accounts, licences and releases', 'Admin site with download, licence reset and panel'] },
+    pt: { title: 'Precificação para Leiloeiros', kicker: 'Privado · Projeto de cliente',
+      desc: 'Avalia imóvel e veículo para leiloeiro: comparáveis de mercado mais uma estimativa da IA, e o sistema aprende com os especialistas que usam.',
+      points: ['App desktop com licença presa à máquina', 'API central de contas, licenças e versões', 'Site com download, reset de licença e painel admin'] }
+  },
+  {
+    id: 'company-mail', cat: 'enterprise', art: 'flow', hue: 304, private: true,
+    tags: ['Python', 'TypeScript', 'React', 'Docker'],
+    en: { title: 'Company Webmail &amp; Prospecting', kicker: 'Private · Client project',
+      desc: 'Webmail for a company\'s own domain, in its brand, used by sales and operations to send and receive email, book meetings, log leads in the CRM and search the national company registry for prospects.',
+      points: ['Inbox, sending and scheduling in one place', 'Leads go straight into the CRM', 'Company search on the public business registry'] },
+    pt: { title: 'Webmail e Prospecção da Empresa', kicker: 'Privado · Projeto de cliente',
+      desc: 'Webmail próprio no domínio da empresa, com a identidade dela, que o comercial e a operação usam pra mandar e receber e-mail, marcar reunião, registrar lead no CRM e buscar empresa na base de CNPJ pra prospectar.',
+      points: ['Caixa, envio e agenda no mesmo lugar', 'Lead vai direto pro CRM', 'Busca de empresas na base pública de CNPJ'] }
+  },
+  {
+    id: 'franchise-market', cat: 'enterprise', art: 'grid', hue: 270, private: true,
+    tags: ['React', 'TypeScript', 'Tailwind', 'Django'],
+    en: { title: 'Franchise Resale Marketplace', kicker: 'Private · Client project',
+      desc: 'A marketplace for handing over franchises and commercial spots, built with my partner from the client\'s HTML prototype.',
+      points: ['React 19 + Vite front end on a Django REST API', 'Listings, search and seller contact'] },
+    pt: { title: 'Marketplace de Repasse de Franquias', kicker: 'Privado · Projeto de cliente',
+      desc: 'Marketplace pra repassar franquia e ponto comercial, feito com meu sócio a partir do protótipo em HTML que o cliente mandou.',
+      points: ['Front em React 19 + Vite numa API Django REST', 'Anúncios, busca e contato com o vendedor'] }
+  },
+  {
+    id: 'care-home', cat: 'enterprise', art: 'stack', hue: 330, private: true,
+    tags: ['Django', 'DRF', 'Next.js', 'TypeScript'],
+    en: { title: 'Elo: care home management', kicker: 'Private · University outreach',
+      desc: 'A system for long-term care homes, started as a university outreach project: residents, medication, stock, care and a portal where family sees what the home chose to share.',
+      points: ['Medication and stock by batch, with every correction audited', 'Family portal limited to their own relative', 'Sign-up with voucher or admin approval'] },
+    pt: { title: 'Elo: gestão do cuidado', kicker: 'Privado · Extensão universitária',
+      desc: 'Sistema para instituição de longa permanência, nascido de um projeto de extensão da faculdade: residentes, medicamentos, estoque, cuidados e um portal onde a família vê o que a casa escolheu compartilhar.',
+      points: ['Medicamento e estoque por lote, com toda correção auditada', 'Portal da família restrito ao próprio residente', 'Cadastro liberado por cupom ou pelo administrador'] }
   },
   {
     id: 'hiring-system', cat: 'enterprise', art: 'flow', hue: 296,
@@ -414,10 +494,92 @@ const PROJECTS = [
       desc: 'Plugin pro meu agente de código com comandos da minha stack. O que eu fazia em dez passos vira um.',
       points: ['Comandos ligados ao meu fluxo de trabalho', 'Tarefa repetida vira um comando'] }
   },
+  {
+    id: 'bloxmcp', cat: 'ai', art: 'terminal', hue: 268, private: true, featured: true,
+    tags: ['Node.js', 'MCP', 'Luau', 'Roblox Studio'],
+    en: { title: 'BloxMCP + BloxAnimator', kicker: 'Private · Personal tool',
+      desc: 'My own MCP server for Roblox Studio, free, so an AI agent can build, script and playtest inside the editor. It ships with an animator in the style of Moon Animator that turns a timeline into an ability script.',
+      points: ['Node server talking to a Studio plugin over a local bridge', 'Panel in Studio showing the agent\'s task list live', 'Timeline animator with pose mode, VFX presets and export to a keybound ability'] },
+    pt: { title: 'BloxMCP + BloxAnimator', kicker: 'Privado · Ferramenta pessoal',
+      desc: 'Meu próprio servidor MCP pro Roblox Studio, de graça, pra um agente de IA construir, programar e testar dentro do editor. Vem com um animador no estilo do Moon Animator que transforma a timeline em script de habilidade.',
+      points: ['Servidor Node conversando com um plugin do Studio por uma ponte local', 'Painel no Studio com a lista de tarefas do agente ao vivo', 'Animador com modo pose, presets de VFX e exportação pra habilidade com tecla'] }
+  },
+  {
+    id: 'mangamcp', cat: 'ai', art: 'stack', hue: 300, private: true,
+    tags: ['C#', 'BepInEx', 'IL2CPP', 'MCP'],
+    en: { title: 'MangaMCP', kicker: 'Private · Personal tool',
+      desc: 'An MCP server for a 3D manga app on Steam. I read the app\'s compiled code, wrote a plugin that runs inside it and control scenes, poses and camera from there, without touching the screen. It also lays out the page: panels, balloons and sound effects.',
+      points: ['BepInEx plugin with Harmony hooks inside a Unity IL2CPP build', 'Scene files edited directly; poses, camera and render through the bridge', 'Page composer with panels, balloons and speed lines'] },
+    pt: { title: 'MangaMCP', kicker: 'Privado · Ferramenta pessoal',
+      desc: 'Servidor MCP pra um app de mangá 3D da Steam. Li o código compilado do app, escrevi um plugin que roda dentro dele e controlo cena, pose e câmera por ali, sem mexer na tela. Também monta a página: quadros, balões e onomatopeias.',
+      points: ['Plugin BepInEx com hooks Harmony dentro de um build Unity IL2CPP', 'Arquivo de cena editado direto; pose, câmera e render pela ponte', 'Montador de página com quadros, balões e linhas de velocidade'] }
+  },
+  {
+    id: 'papermcp', cat: 'ai', art: 'grid', hue: 250, private: true,
+    tags: ['Node.js', 'MCP', 'SVG', 'Game dev'],
+    en: { title: 'PaperMCP', kicker: 'Private · Personal tool',
+      desc: 'An MCP server for RPG Paper Maker: it edits the project files to create maps, paint tiles, place NPCs with events and import art, and starts a playtest to check the result.',
+      points: ['Map, paint, object and database tools on the project JSON', 'Event scripting from a small DSL', 'Automatic backup before every change'] },
+    pt: { title: 'PaperMCP', kicker: 'Privado · Ferramenta pessoal',
+      desc: 'Servidor MCP pro RPG Paper Maker: edita os arquivos do projeto pra criar mapa, pintar tile, pôr NPC com evento e importar arte, e abre o playtest pra conferir.',
+      points: ['Ferramentas de mapa, pintura, objetos e banco em cima do JSON do projeto', 'Eventos escritos numa DSL pequena', 'Backup automático antes de cada mudança'] }
+  },
+  {
+    id: 'portable-claude', cat: 'ai', art: 'terminal', hue: 284, private: true,
+    tags: ['C#', '.NET 9', 'Windows'],
+    en: { title: 'Portable Claude', kicker: 'Private · Personal tool',
+      desc: 'A tray app for working with AI agents on Windows: a Spotlight-style bar to ask, find and resume sessions, start one in a project folder with the prompt already typed, and get a notice when a session finishes.',
+      points: ['Global hotkey palette, single 250 KB executable', 'Searches session titles, folders and everything typed in them', 'Overview of open sessions across terminal tabs'] },
+    pt: { title: 'Portable Claude', kicker: 'Privado · Ferramenta pessoal',
+      desc: 'App de bandeja pra trabalhar com agente de IA no Windows: uma barra estilo Spotlight pra perguntar, achar e retomar sessão, abrir uma na pasta do projeto com o prompt já digitado e avisar quando uma termina.',
+      points: ['Paleta com atalho global, um executável de 250 KB', 'Busca no título, na pasta e em tudo que foi digitado na sessão', 'Visão geral das sessões abertas nas abas do terminal'] }
+  },
+  {
+    id: 'rl-bot', cat: 'ai', art: 'graph', hue: 318, private: true,
+    tags: ['C++', 'Reinforcement learning', 'PyTorch'],
+    en: { title: 'Rocket League 2v2 Bot', kicker: 'Private · Personal R&amp;D',
+      desc: 'A 2v2 Rocket League bot trained with reinforcement learning. It starts by distilling a pretrained 1v1 bot as the teacher, then trains in phases with all the machine\'s compute on one agent.',
+      points: ['Training framework, simulator and visualiser in one repo', 'Teacher distillation before self-play', 'Training phases picked from a menu'] },
+    pt: { title: 'Bot de Rocket League 2v2', kicker: 'Privado · P&amp;D pessoal',
+      desc: 'Bot de Rocket League pra 2v2 treinado com aprendizado por reforço. Começa destilando um bot 1v1 já treinado, que serve de professor, e depois treina em fases com todo o processamento da máquina num agente só.',
+      points: ['Framework de treino, simulador e visualizador no mesmo repo', 'Destilação do professor antes do self-play', 'Fases de treino escolhidas num menu'] }
+  },
+
+  /* ───────── Games ───────── */
+  {
+    id: 'john-doe', cat: 'games', art: 'radar', hue: 262, private: true, featured: true,
+    tags: ['Unreal Engine 5', 'C++', 'Slate', 'Python'],
+    en: { title: 'John Doe', kicker: 'Private · In development',
+      desc: 'A first-person investigation game in Unreal Engine 5. Each chapter has a present-day case and a medieval one inside the detective\'s Memory Palace, and ends with a debate in the closing arguments.',
+      points: ['Playable prologue with cutscenes, opening and title screen', 'Deduction as floating thoughts you aim at, locked on the evidence', 'UI identity between old and new: notebook and tablet'] },
+    pt: { title: 'John Doe', kicker: 'Privado · Em desenvolvimento',
+      desc: 'Jogo de investigação em primeira pessoa na Unreal Engine 5. Cada capítulo tem um caso no presente e outro medieval dentro do Palácio da Memória do detetive, e termina num debate nas alegações finais.',
+      points: ['Prólogo jogável com cutscenes, abertura e tela inicial', 'Dedução como pensamentos flutuando que você mira, presos à evidência', 'Identidade de UI entre o antigo e o novo: caderno e tablet'] }
+  },
+  {
+    id: 'obituario', cat: 'games', art: 'grid', hue: 330, private: true,
+    tags: ['TypeScript', 'React', 'Node.js', 'Vitest'],
+    en: { title: 'Obituário', kicker: 'Private · Party game',
+      desc: 'A deduction party game for 2 to 8 players: the TV shows the city, each phone shows your secret role and hand, and every choice of the night resolves at once. The Task Force has fourteen nights to find the Scribe.',
+      points: ['Rules engine separate from the server, specified by the manual', 'The TV shows what happened and where, never who', 'Anonymous typewriter-key pawns mixed with NPCs'] },
+    pt: { title: 'Obituário', kicker: 'Privado · Jogo de festa',
+      desc: 'Jogo de dedução de festa, de 2 a 8 jogadores: a TV mostra a cidade, o celular mostra seu cargo secreto e sua mão, e todas as escolhas da noite se resolvem juntas. A Força-Tarefa tem catorze noites pra achar o Escriba.',
+      points: ['Motor de regras separado do servidor, especificado pelo manual', 'A TV mostra o quê e onde, nunca quem', 'Peões anônimos de tecla de máquina de escrever, misturados com NPCs'] }
+  },
+  {
+    id: 'isekai-mahou', cat: 'games', art: 'stack', hue: 290, repo: 'Minecraft_Mod',
+    tags: ['Java 21', 'NeoForge', 'GeckoLib', 'Minecraft'],
+    en: { title: 'Isekai Mahou', kicker: 'Open source · Minecraft mod',
+      desc: 'A magic RPG mod for Minecraft 1.21.1: spells built from glyphs, elemental ranks, trial chambers with waves and bosses, cities, dimensions and a world lore you only read if you want to.',
+      points: ['Programmable spells: beam, then zone where it hits', 'Trial chambers you enter with friends', 'Quest tracker, guild, grimoire and in-game encyclopedia'] },
+    pt: { title: 'Isekai Mahou', kicker: 'Open source · Mod de Minecraft',
+      desc: 'Mod de RPG de magia pro Minecraft 1.21.1: magias montadas com glifos, ranks elementais, câmaras de provação com ondas e chefes, cidades, dimensões e uma lore que só lê quem quiser.',
+      points: ['Magias programáveis: feixe e, ao acertar, zona no ponto', 'Câmaras de provação pra entrar com os amigos', 'Rastreador de missões, guilda, grimório e enciclopédia no jogo'] }
+  },
 
   /* ───────── Web & Open source ───────── */
   {
-    id: 'sabado-games', cat: 'web', art: 'grid', hue: 290, featured: true,
+    id: 'sabado-games', cat: 'games', art: 'grid', hue: 290, featured: true,
     image: 'assets/img/sabado-games.jpg', live: 'https://sabadogames.app', repo: 'SabadoGamesForUS',
     tags: ['React', 'TypeScript', 'Django', 'PostgreSQL'],
     en: { title: 'Sábado Games', kicker: 'Open source · Live',
@@ -528,6 +690,7 @@ const HOBBIES = [
 const GITHUB_FALLBACK = [
   { name: 'SabadoGamesForUS',        lang: 'TypeScript', desc: { pt: 'Jogos de festa na TV com o celular de controle.', en: 'Party games on the TV with phones as controllers.' } },
   { name: 'RPG-D-D-5e-fichas-Easy',  lang: 'JavaScript', desc: { pt: 'Forja de Heróis: fichas de D&D 5e com telão.', en: 'Forja de Heróis: D&D 5e sheets with a TV screen.' } },
+  { name: 'Minecraft_Mod',           lang: 'Java',       desc: { pt: 'Isekai Mahou: mod de RPG de magia pro Minecraft.', en: 'Isekai Mahou: a magic RPG mod for Minecraft.' } },
   { name: 'MTG-DeckBuilder',         lang: 'JavaScript', desc: { pt: 'Deck builder de Magic com combos e coleção.', en: 'Magic deck builder with combos and collection.' } },
   { name: 'SpriteSheetCreator_WithAI', lang: 'Python',   desc: { pt: 'Spritesheets com IA rodando 100% local.', en: 'Sprite sheets with 100% local AI.' } },
   { name: 'SITE-IASD',               lang: 'Python',     desc: { pt: 'Gestão de igrejas, open source.', en: 'Open-source church management.' } },
@@ -553,7 +716,7 @@ const I18N = {
     'about.p1': 'Passei os primeiros anos do lado de quem chega <strong>depois</strong> do ataque: servidor criptografado por ransomware, dado vazado, cliente querendo saber o que aconteceu e se dá pra provar.',
     'about.p2': 'Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail). Depois passei um tempo na LIT fazendo investigação e inteligência.',
     'about.p3': 'Em 2025 abri a <strong>Request.Coffee</strong> com o Marcelo. A gente faz treinamento de segurança ofensiva com laboratório de CTF próprio, consultoria e software sob medida pra quem precisa que o sistema não vire o próximo caso de perícia.',
-    'about.p4': 'No tempo livre eu faço coisa pra mesa de RPG, pros jogos de sábado com os amigos e uns experimentos com IA rodando local. Tá quase tudo aberto no GitHub.',
+    'about.p4': 'No tempo livre eu faço coisa pra mesa de RPG, jogo (Unreal, Minecraft, jogo de festa pros sábados com os amigos), servidor MCP pra IA mexer nas ferramentas que eu uso e uns experimentos com IA rodando local.',
     'term.hint': 'é um terminal de verdade: <kbd>help</kbd>, ou <kbd>n</kbd> se quiser ver uma coisa',
     'venture.title': 'Request.Coffee', 'venture.sub': '',
     'venture.role': 'CEO e co-fundador',
@@ -565,7 +728,7 @@ const I18N = {
     'journey.now': 'atual', 'journey.present': 'hoje',
     'projects.title': 'Projetos', 'projects.sub': '',
     'projects.lede': 'Trabalho de cliente aparece sem nome, sem link e sem dado real. O que é meu e aberto tem link pro código.',
-    'filter.all': 'Todos', 'filter.security': 'Segurança', 'filter.enterprise': 'Clientes', 'filter.ai': 'IA', 'filter.web': 'Open source',
+    'filter.all': 'Todos', 'filter.security': 'Segurança', 'filter.enterprise': 'Clientes', 'filter.ai': 'IA', 'filter.games': 'Jogos', 'filter.web': 'Open source',
     'card.private': 'Confidencial', 'card.source': 'Código', 'card.featured': 'Destaque', 'card.live': 'No ar', 'card.more': 'Detalhes',
     'modal.close': 'Fechar', 'modal.stack': 'Stack', 'modal.highlights': 'O que tem',
     'modal.confidential': 'Projeto confidencial. Não divulgo cliente, código nem dado; aqui só o problema, a stack e o que saiu.',
@@ -616,7 +779,7 @@ const I18N = {
     'about.p1': 'I spent my first years on the side that shows up <strong>after</strong> the attack: servers encrypted by ransomware, leaked data, a client wanting to know what happened and whether it can be proven.',
     'about.p2': 'That is what pulled me into code. At Ventura, alongside the forensics work, I started writing the detection tooling (Python, regex, alerts on CloudTrail logs). Then I spent a while at LIT doing investigations and intelligence.',
     'about.p3': 'In 2025 I started <strong>Request.Coffee</strong> with Marcelo. We do offensive security training on our own CTF labs, consulting, and custom software for people who need their system not to become the next forensics case.',
-    'about.p4': 'In my spare time I build things for my RPG table, for Saturday game nights with friends, and some experiments with AI running locally. Most of it is open on GitHub.',
+    'about.p4': 'In my spare time I build things for my RPG table, games (Unreal, Minecraft, party games for Saturday nights with friends), MCP servers so AI can drive the tools I use, and some experiments with AI running locally.',
     'term.hint': "it's a real terminal: <kbd>help</kbd>, or <kbd>n</kbd> if you want to see something",
     'venture.title': 'Request.Coffee', 'venture.sub': '',
     'venture.role': 'CEO and co-founder',
@@ -628,7 +791,7 @@ const I18N = {
     'journey.now': 'current', 'journey.present': 'now',
     'projects.title': 'Projects', 'projects.sub': '',
     'projects.lede': 'Client work shows up with no name, no link and no real data. My own open work links to the code.',
-    'filter.all': 'All', 'filter.security': 'Security', 'filter.enterprise': 'Clients', 'filter.ai': 'AI', 'filter.web': 'Open source',
+    'filter.all': 'All', 'filter.security': 'Security', 'filter.enterprise': 'Clients', 'filter.ai': 'AI', 'filter.games': 'Games', 'filter.web': 'Open source',
     'card.private': 'Confidential', 'card.source': 'Source', 'card.featured': 'Featured', 'card.live': 'Live', 'card.more': 'Details',
     'modal.close': 'Close', 'modal.stack': 'Stack', 'modal.highlights': "What's in it",
     'modal.confidential': "Confidential project. I don't share the client, code or data; only the problem, the stack and the result.",
