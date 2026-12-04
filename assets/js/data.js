@@ -186,11 +186,6 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   {
-    school: 'Universidade Cruzeiro do Sul', start: '2023', end: '2027', current: true, hue: 330,
-    pt: { degree: 'Bacharelado em Engenharia de Software', note: 'Desenvolvimento de websites e outros softwares · Machine Learning · PostgreSQL' },
-    en: { degree: "Bachelor's in Software Engineering", note: 'Web and software development · Machine Learning · PostgreSQL' }
-  },
-  {
     school: 'Universidade Cruzeiro do Sul', start: '2025', end: '2029', current: true, hue: 268,
     pt: { degree: 'Bacharelado em Ciência da Computação', note: 'Hackathon da Cruzeiro do Sul: plataforma de farmácia (CRUZ)' },
     en: { degree: "Bachelor's in Computer Science", note: 'Cruzeiro do Sul hackathon: pharmacy platform (CRUZ)' }
@@ -679,7 +674,7 @@ const TERMINAL_INTRO = {
     ['kv', 'base', 'São Paulo'],
     ['kv', 'caminho', 'perícia → engenharia → inteligência → Request'],
     ['kv', 'foco', '[pentest, DFIR, OSINT, software seguro]'],
-    ['kv', 'estudando', '[Eng. de Software, Ciência da Computação] @ Cruzeiro do Sul'],
+    ['kv', 'estudando', 'Ciência da Computação @ Cruzeiro do Sul'],
     ['kv', 'idiomas', '[português, inglês]'],
     ['kv', 'status', 'aceitando projetos ☕']
   ],
@@ -690,7 +685,7 @@ const TERMINAL_INTRO = {
     ['kv', 'base', 'São Paulo'],
     ['kv', 'path', 'forensics → engineering → intelligence → Request'],
     ['kv', 'focus', '[pentest, DFIR, OSINT, secure software]'],
-    ['kv', 'studying', '[Software Eng., Computer Science] @ Cruzeiro do Sul'],
+    ['kv', 'studying', 'Computer Science @ Cruzeiro do Sul'],
     ['kv', 'languages', '[Portuguese, English]'],
     ['kv', 'status', 'taking projects ☕']
   ]
