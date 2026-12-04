@@ -9,94 +9,124 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://renan-pontes.github.io/cv.html">
 <style>
+/* Two fixed A4 sheets, so what you see on screen is exactly what prints.
+   Editorial and quiet: ink, one green, gold hairlines (the portfolio's palette). */
 @font-face{font-family:"Space Grotesk";src:url("assets/fonts/space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --ink:#16232b;--ink2:#3d525d;--dim:#6c838e;--line:#e3ebe6;--v:#2f7d34;--v2:#3f9a3a;--v3:#8fd14f;--bgv:#f4f8f2;
-  --display:"Space Grotesk",system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ink:#16232b;--ink2:#34474f;--mute:#667a83;--hair:#e2e7e4;--green:#2b7a32;--gold:#c9a14a;--gold-soft:#f4ead2;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{background:#dfe9ef}
-body{margin:0;font-family:var(--sans);color:var(--ink);font-size:9.6pt;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,h3,p,ul{margin:0;padding:0}
-ul{list-style:none}
+html{background:#d9e1e5}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:9pt;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
 a{color:inherit;text-decoration:none}
 
-.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#16232b;color:#eef3f4;font-family:var(--mono);font-size:12px}
-.toolbar a,.toolbar button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(233,213,255,.25);background:rgba(124,58,237,.25);color:#fff;font:inherit;cursor:pointer}
-.toolbar a:hover,.toolbar button:hover{background:#3f9a3a}
-.toolbar .on{background:#3f9a3a}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:var(--ink);font:500 12px var(--mono)}
+.toolbar a,.toolbar button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(201,161,74,.45);background:transparent;color:#fff;font:inherit;cursor:pointer}
+.toolbar a:hover,.toolbar button:hover,.toolbar .on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 
-.page{width:210mm;min-height:297mm;margin:16px auto;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);display:grid;grid-template-rows:auto 1fr}
-.head{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14mm 14mm 9mm;color:#fff;overflow:hidden;
-  background:linear-gradient(105deg,#16232b 0%,#24414c 55%,#3f9a3a 100%)}
-.head::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 2px 2px,rgba(233,213,255,.14) 1px,transparent 1.3px);background-size:16px 16px;pointer-events:none}
-.head svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:16px}
-.photo{position:relative;z-index:1;width:30mm;height:30mm;border-radius:50%;object-fit:cover;border:2px solid rgba(233,213,255,.6)}
-.who{position:relative;z-index:1}
-.who h1{font-family:var(--display);font-size:25pt;line-height:1.05;letter-spacing:-.03em}
-.who .role{font-family:var(--display);font-size:11pt;font-weight:500;color:#d7f3b5;margin-top:3px}
-.who .tag{font-size:8.6pt;color:#dbe7e3;margin-top:5px;max-width:120mm}
-.contacts{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:7px;font-family:var(--mono);font-size:7.6pt;color:#fff}
-.contacts span{white-space:nowrap}
-.contacts b{color:#e6c878;font-weight:600}
+/* ── sheet ── */
+.sheet{position:relative;width:210mm;height:297mm;margin:18px auto;background:#fff;box-shadow:0 18px 50px rgba(22,35,43,.28);overflow:hidden;display:flex;flex-direction:column;padding:8.5mm 14mm 0}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:2.2mm;background:var(--ink)}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:2.2mm;height:.5mm;background:var(--gold)}
+.pfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:3mm 0 6mm;border-top:1px solid var(--hair);font:400 7pt var(--mono);color:var(--mute)}
+.pfoot b{color:var(--ink);font-weight:600}
+.pfoot .mk{display:inline-flex;align-items:center;gap:6px}
+.pfoot svg{width:11px;height:11px}
 
-.body{display:grid;grid-template-columns:1fr 62mm;gap:0}
-.main{padding:7mm 8mm 10mm 14mm}
-.side{padding:7mm 12mm 10mm 7mm;background:var(--bgv);border-left:1px solid var(--line)}
-h2{display:flex;align-items:center;gap:7px;font-family:var(--display);font-size:10.5pt;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--v);margin:0 0 6px}
-h2::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--v3),transparent)}
-section{margin-bottom:12px;break-inside:auto}
-.summary{color:var(--ink2)}
+/* ── header ── */
+.head{display:grid;grid-template-columns:1fr auto;gap:10mm;align-items:center}
+.head h1{font-size:27pt;font-weight:700;line-height:1;letter-spacing:-.035em}
+.head .role{margin-top:5px;font-size:11.5pt;font-weight:600;color:var(--green)}
+.head .tag{margin-top:3px;font-size:9pt;color:var(--ink2);max-width:118mm}
+.photo{width:25mm;height:25mm;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.4mm #fff,0 0 0 1.8mm var(--gold)}
+.contacts{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4mm;padding:2.2mm 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font:400 7.6pt var(--mono);color:var(--ink2)}
+.contacts li{white-space:nowrap}
+.contacts li+li::before{content:"·";margin:0 2.4mm;color:var(--gold);font-weight:700}
+.contacts i{font-style:normal;color:var(--mute)}
 
-.job{position:relative;padding-left:12px;margin-bottom:9px;break-inside:avoid}
-.job::before{content:"";position:absolute;left:0;top:5px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--v2),var(--v3) 70%,transparent)}
-.job::after{content:"";position:absolute;left:-3px;top:3px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--v2)}
-.job__top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.job h3{font-family:var(--display);font-size:10.6pt;font-weight:700}
-.job__when{font-family:var(--mono);font-size:7.4pt;color:var(--v);white-space:nowrap}
-.job__co{font-size:8.6pt;color:var(--ink2);font-weight:600}
-.job__co span{font-weight:400;color:var(--dim)}
-.job ul{margin-top:3px}
-.job li,.proj li{position:relative;padding-left:10px;color:var(--ink2);font-size:8.6pt;margin-top:1.5px}
-.job li::before,.proj li::before{content:"";position:absolute;left:1px;top:.55em;width:4px;height:4px;border-radius:1px;transform:rotate(45deg);background:var(--v2)}
+/* key facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3.6mm}
+.facts li{padding:0 4mm;border-left:1px solid var(--hair)}
+.facts li:first-child{padding-left:0;border-left:0}
+.facts b{display:block;font-size:14pt;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.facts b em{font-style:normal;color:var(--green)}
+.facts span{display:block;margin-top:1px;font-size:7.3pt;color:var(--mute);line-height:1.35}
 
-.proj{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
-.proj>div{break-inside:avoid}
-h2{break-after:avoid}
-@media print{.sec-proj{break-before:page}}
-.proj h3{font-family:var(--display);font-size:9.4pt;font-weight:700}
-.proj p{font-size:8.2pt;color:var(--ink2)}
-.proj .meta{font-family:var(--mono);font-size:7pt;color:var(--v);margin-top:1px}
+/* ── columns ── */
+.cols{display:grid;grid-template-columns:1fr 54mm;gap:0 7mm;margin-top:4mm}
+.side{padding-left:6mm;border-left:1px solid var(--hair)}
+h2{display:flex;align-items:center;gap:2.4mm;margin:0 0 2.6mm;font:600 7.6pt var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--green)}
+h2::before{content:"";width:1.6mm;height:1.6mm;background:var(--gold);transform:rotate(45deg);flex:none}
+h2::after{content:"";flex:1;height:1px;background:var(--hair)}
+section+section{margin-top:4mm}
+.summary{font-size:8.6pt;color:var(--ink2);line-height:1.42}
 
-.chips{display:flex;flex-wrap:wrap;gap:3px}
-.chips li{padding:1.5px 6px;border-radius:5px;background:#fff;border:1px solid var(--line);font-size:7.6pt;color:var(--ink2)}
-.side section{margin-bottom:11px}
-.side h2{font-size:9.2pt}
-.kv{display:grid;gap:5px}
-.kv b{display:block;font-family:var(--display);font-size:8.8pt}
-.kv span{display:block;font-size:7.8pt;color:var(--dim)}
-.kv .yrs{font-family:var(--mono);font-size:7pt;color:var(--v)}
-.spec li{font-size:8.2pt;color:var(--ink2);padding-left:10px;position:relative;margin-bottom:2px}
-.spec li::before{content:"›";position:absolute;left:0;color:var(--v2);font-weight:700}
-.award{padding:6px 8px;border-radius:7px;background:#fff;border:1px solid #f1d58a;font-size:7.8pt;color:#6b4e00}
-.foot{margin-top:6px;font-family:var(--mono);font-size:6.8pt;color:var(--dim)}
+.job+.job{margin-top:2.7mm}
+.job__top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+.job h3{font-size:10.6pt;font-weight:700;letter-spacing:-.01em}
+.when{font:400 7.3pt var(--mono);color:var(--mute);white-space:nowrap}
+.co{margin-top:1px;font-size:8.6pt;color:var(--ink2)}
+.co b{font-weight:600;color:var(--green)}
+.job ul{margin-top:1mm}
+.job li,.side .spec li{position:relative;padding-left:3.6mm;font-size:8.2pt;line-height:1.34;color:var(--ink2);margin-top:0}
+.job li::before{content:"";position:absolute;left:.4mm;top:.62em;width:1.3mm;height:1px;background:var(--gold)}
+.tags{margin-top:.8mm;font:400 7pt var(--mono);color:var(--mute)}
 
-@page{size:A4;margin:12mm 0 10mm}
-@page :first{margin-top:0}
-.side section,.job,.proj>div,.kv>div{break-inside:avoid}
+.side h3{font-size:8.8pt;font-weight:600}
+.side p,.side .spec li{font-size:8.1pt;color:var(--ink2)}
+.side .spec li::before{content:"";position:absolute;left:.2mm;top:.55em;width:1.3mm;height:1.3mm;border:1px solid var(--gold);transform:rotate(45deg)}
+.side .grp+.grp{margin-top:2.2mm}
+.side .grp p{margin-top:.5mm;line-height:1.4}
+.edu+.edu{margin-top:2.6mm}
+.edu .yrs{display:block;font:400 7pt var(--mono);color:var(--mute)}
+.edu .yrs em{font-style:normal;color:var(--green)}
+.edu span{display:block;font-size:7.8pt;color:var(--mute)}
+.lang{display:flex;justify-content:space-between;align-items:baseline;font-size:8.6pt}
+.lang+.lang{margin-top:1.4mm}
+.lang span{font:400 7.3pt var(--mono);color:var(--mute)}
+
+/* ── page 2 ── */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:4.2mm 8mm}
+.proj article{padding-left:3.4mm;border-left:1.5px solid var(--gold-soft)}
+.proj h3{font-size:9.8pt;font-weight:700;letter-spacing:-.01em}
+.proj .kind{font:400 6.9pt var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+.proj p{margin-top:1mm;font-size:8.3pt;color:var(--ink2)}
+.proj .meta{margin-top:1.2mm;font:400 7pt var(--mono);color:var(--mute);word-break:break-word}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 8mm}
+.events li{display:grid;grid-template-columns:17mm 1fr;gap:3mm;align-items:baseline}
+.events time{font:400 7.2pt var(--mono);color:var(--green)}
+.events b{display:block;font-size:8.8pt}
+.events span{display:block;font-size:8pt;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.row2>section+section{margin-top:0}
+.list{font-size:8.5pt;color:var(--ink2);line-height:1.6}
+.list span+span::before{content:" · ";color:var(--gold)}
+.badge{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:center;padding:3mm 4mm;border:1px solid var(--gold-soft);border-left:1.2mm solid var(--gold);border-radius:1.5mm;background:#fffbf2;font-size:8.3pt;color:var(--ink2)}
+.badge b{color:var(--ink)}
+.badge svg{width:9mm;height:9mm}
+.more{margin-top:5mm;font-size:9pt;color:var(--ink2)}
+.more a{color:var(--green);font-weight:600;border-bottom:1px solid var(--gold)}
+
+@page{size:A4;margin:0}
 @media print{
   html{background:#fff}
   .toolbar{display:none}
-  .page{margin:0;box-shadow:none;width:210mm;min-height:0}
+  .sheet{margin:0;box-shadow:none;break-after:page}
+  .sheet:last-of-type{break-after:auto}
 }
 @media screen and (max-width:820px){
-  .page{width:auto;margin:0;min-height:0}
-  .head{grid-template-columns:1fr;padding:22px 18px 18px}
-  .body{grid-template-columns:1fr}
-  .main,.side{padding:18px}
-  .side{border-left:0;border-top:1px solid var(--line)}
-  .proj{grid-template-columns:1fr}
+  .sheet{width:auto;height:auto;margin:0 0 10px;padding:22px 18px 0}
+  .head{grid-template-columns:1fr}
+  .photo{order:-1}
+  .facts,.cols,.proj,.row2{grid-template-columns:1fr}
+  .facts li{padding:6px 0;border-left:0;border-top:1px solid var(--hair)}
+  .side{padding-left:0;border-left:0;margin-top:20px}
+  .row2>section+section{margin-top:5.5mm}
 }
 </style>
 </head>
@@ -104,41 +134,58 @@ h2{break-after:avoid}
 <div class="toolbar" id="toolbar">
   <a href="./" id="tb-back">← portfólio</a>
   <a href="#" id="tb-pdf" download>⤓ PDF</a>
-  <button type="button" id="tb-print">⎙ imprimir</button>
+  <button type="button" id="tb-print">imprimir</button>
   <button type="button" data-lang="pt">PT</button>
   <button type="button" data-lang="en">EN</button>
 </div>
 
-<article class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vc" viewBox="0 0 64 64"><path fill="#15171a" d="M32 5L55.38 18.5L32 32L8.62 18.5Z"/><path fill="#ffd94f" d="M32 5.81L38.39 9.5L32 13.19L25.61 9.5ZM24.21 10.31L30.6 14L24.21 17.69L17.81 14ZM16.41 14.81L22.8 18.5L16.41 22.19L10.02 18.5ZM39.79 10.31L46.19 14L39.79 17.69L33.4 14ZM24.21 19.31L30.6 23L24.21 26.69L17.81 23ZM47.59 14.81L53.98 18.5L47.59 22.19L41.2 18.5ZM39.79 19.31L46.19 23L39.79 26.69L33.4 23ZM32 23.81L38.39 27.5L32 31.19L25.61 27.5Z"/><path fill="#15171a" d="M8.62 18.5L32 32L32 59L8.62 45.5Z"/><path fill="#f2b81a" d="M9.32 19.71L15.71 23.4L15.71 30.78L9.32 27.09ZM9.32 28.72L15.71 32.41L15.71 39.78L9.32 36.09ZM9.32 37.72L15.71 41.41L15.71 48.78L9.32 45.09ZM17.11 24.21L23.5 27.9L23.5 35.28L17.11 31.59ZM17.11 42.22L23.5 45.91L23.5 53.28L17.11 49.59ZM24.91 28.71L31.3 32.41L31.3 39.78L24.91 36.09ZM24.91 37.72L31.3 41.41L31.3 48.78L24.91 45.09ZM24.91 46.72L31.3 50.41L31.3 57.78L24.91 54.09Z"/><path fill="#15171a" d="M32 32L55.38 18.5L55.38 45.5L32 59Z"/><path fill="#d6960b" d="M32.7 32.41L39.09 28.71L39.09 36.09L32.7 39.78ZM32.7 41.41L39.09 37.72L39.09 45.09L32.7 48.78ZM32.7 50.41L39.09 46.72L39.09 54.09L32.7 57.78ZM40.5 27.9L46.89 24.21L46.89 31.59L40.5 35.28ZM40.5 45.91L46.89 42.22L46.89 49.59L40.5 53.28ZM48.29 23.4L54.68 19.71L54.68 27.09L48.29 30.78ZM48.29 32.41L54.68 28.72L54.68 36.09L48.29 39.78ZM48.29 41.41L54.68 37.72L54.68 45.09L48.29 48.78Z"/></symbol>
+</svg>
+
+<!-- ═════ page 1: who, experience ═════ -->
+<article class="sheet">
   <header class="head">
-    <img class="photo" src="assets/img/renan.jpg" alt="Renan Pontes">
-    <div class="who">
+    <div>
       <h1>Renan Pontes</h1>
       <p class="role" id="cv-role"></p>
       <p class="tag" id="cv-tag"></p>
-      <p class="contacts" id="cv-contacts"></p>
     </div>
-    <svg class="wave" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 0 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8 V16 H0Z" fill="#fff"/></svg>
+    <img class="photo" src="assets/img/renan.jpg" alt="Renan Pontes">
   </header>
+  <ul class="contacts" id="cv-contacts"></ul>
+  <ul class="facts" id="cv-facts"></ul>
 
-  <div class="body">
+  <div class="cols">
     <div class="main">
       <section><h2 id="h-summary"></h2><p class="summary" id="cv-summary"></p></section>
       <section><h2 id="h-exp"></h2><div id="cv-exp"></div></section>
-      <section class="sec-proj"><h2 id="h-proj"></h2><div class="proj" id="cv-proj"></div></section>
     </div>
     <aside class="side">
       <section><h2 id="h-spec"></h2><ul class="spec" id="cv-spec"></ul></section>
       <section><h2 id="h-stack"></h2><div id="cv-stack"></div></section>
-      <section><h2 id="h-edu"></h2><div class="kv" id="cv-edu"></div></section>
-      <section><h2 id="h-lang"></h2><div class="kv" id="cv-langs"></div></section>
-      <section><h2 id="h-soft"></h2><ul class="chips" id="cv-soft"></ul></section>
-      <section><p class="award" id="cv-award"></p><p class="foot" id="cv-foot"></p></section>
+      <section><h2 id="h-edu"></h2><div id="cv-edu"></div></section>
+      <section><h2 id="h-lang"></h2><div id="cv-langs"></div></section>
     </aside>
   </div>
+  <footer class="pfoot"><span class="mk"><svg><use href="#vc"/></svg><b>Renan Pontes</b> · <span class="doc"></span></span><span>renan-pontes.github.io · 1/2</span></footer>
 </article>
 
-<script src="assets/js/data.js?v=n8"></script>
+<!-- ═════ page 2: projects, skills ═════ -->
+<article class="sheet">
+  <section id="exp2" hidden style="margin-bottom:6mm"><h2 id="h-exp2"></h2><div id="cv-exp2"></div></section>
+  <section><h2 id="h-proj"></h2><div class="proj" id="cv-proj"></div></section>
+  <section style="margin-top:6mm"><h2 id="h-events"></h2><ol class="events" id="cv-events"></ol></section>
+  <div class="row2" style="margin-top:6mm">
+    <section><h2 id="h-soft"></h2><p class="list" id="cv-soft"></p></section>
+    <section><h2 id="h-tools"></h2><p class="list" id="cv-tools"></p></section>
+  </div>
+  <section style="margin-top:6mm"><div class="badge"><svg><use href="#vc"/></svg><p id="cv-award"></p></div></section>
+  <p class="more" id="cv-more"></p>
+  <footer class="pfoot"><span class="mk"><svg><use href="#vc"/></svg><b>Renan Pontes</b> · <span class="doc"></span></span><span>renan-pontes.github.io · 2/2</span></footer>
+</article>
+
+<script src="assets/js/data.js?v=n9"></script>
 <script>
 (function () {
   'use strict';
@@ -146,89 +193,128 @@ h2{break-after:avoid}
   let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   let lang = q === 'pt' || q === 'en' ? q : (saved === 'pt' || saved === 'en' ? saved : (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en'));
   const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
   const L = (o) => o[lang] || o.pt;
   const M = { pt: ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
   const fmt = (s) => { const [y, m] = s.split('-').map(Number); return M[lang][m - 1] + ' ' + y; };
 
+  // years in security, counted from the first job (forensics), so it stays true over time
+  const first = EXPERIENCE.map(x => x.start).sort()[0].split('-').map(Number);
+  const now = new Date();
+  const years = Math.floor(((now.getFullYear() - first[0]) * 12 + (now.getMonth() + 1 - first[1])) / 12);
+
   const TXT = {
     pt: {
-      title: 'Renan Pontes — Currículo', role: 'CEO & Co-fundador @ Request.Coffee',
-      tag: 'Ethical Hacker · Forense Digital & Resposta a Incidentes (DFIR) · OSINT · Desenvolvimento de Software Seguro',
+      title: 'Renan Pontes — Currículo', doc: 'Currículo', role: 'CEO e co-fundador · Request.Coffee',
+      tag: 'Ethical hacking e pentest, perícia digital e resposta a incidente (DFIR), OSINT e desenvolvimento de software seguro.',
       summary: 'Profissional de segurança que começou na perícia digital. Liderei recuperação de ataques de ransomware e resposta a vazamento de dados, com evidência usada em processo judicial; depois escrevi as ferramentas de detecção (Python e AWS) e trabalhei com investigação e inteligência. Desde 2025 sou CEO e co-fundador da Request.Coffee, eleita Top 5 em cibersegurança no Brasil pela The Manifest, onde cuido dos treinamentos de segurança ofensiva, do laboratório de CTF e do software que entregamos pra clientes.',
-      h: { summary: 'Resumo', exp: 'Experiência', proj: 'Projetos selecionados', spec: 'Especialidades', stack: 'Stack', edu: 'Formação', lang: 'Idiomas', soft: 'Competências' },
-      present: 'o momento', current: 'cursando',
-      award: '🏆 Request.Coffee: Top 5 empresas de cibersegurança do Brasil — The Manifest. Request Labs: plataforma CTF própria, patente BR 10 2025 020197 6.',
-      foot: 'Portfólio completo, com projetos e contato: renan-pontes.github.io',
-      stackLabels: { languages: 'Linguagens', web: 'Web & backend', infra: 'Dados, infra & IA', tools: 'Forense & ferramentas' },
-      print: '⎙ imprimir', back: '← portfólio'
+      facts: [
+        ['<em>Top 5</em>', 'cibersegurança no Brasil (The Manifest), com a Request.Coffee'],
+        [`<em>${years}+</em> anos`, 'em segurança: perícia, detecção, inteligência e ofensiva'],
+        ['<em>Patente</em>', 'Request Labs, plataforma de CTF própria (BR 10 2025 020197 6)']
+      ],
+      h: { summary: 'Resumo', exp: 'Experiência', proj: 'Projetos selecionados', spec: 'Especialidades', stack: 'Stack', edu: 'Formação', lang: 'Idiomas', soft: 'Competências', tools: 'Ferramentas', events: 'Eventos e comunidade' },
+      present: 'atual', current: 'cursando', priv: 'confidencial', open: 'open source', client: 'cliente',
+      contacts: ['São Paulo, Brasil'],
+      award: '<b>Request.Coffee</b>: Top 5 empresas de cibersegurança do Brasil pela The Manifest. O <b>Request Labs</b>, nosso laboratório de CTF com cenário real, tem patente depositada (BR 10 2025 020197 6).',
+      more: 'Projetos com detalhes, artigos e o terminal interativo: <a href="https://renan-pontes.github.io">renan-pontes.github.io</a>',
+      stackLabels: { languages: 'Linguagens', web: 'Web e backend', infra: 'Dados, infra e IA' },
+      print: 'imprimir', back: '← portfólio'
     },
     en: {
-      title: 'Renan Pontes — Résumé', role: 'CEO & Co-founder @ Request.Coffee',
-      tag: 'Ethical Hacker · Digital Forensics & Incident Response (DFIR) · OSINT · Secure Software Development',
+      title: 'Renan Pontes — Résumé', doc: 'Résumé', role: 'CEO & Co-founder · Request.Coffee',
+      tag: 'Ethical hacking and pentest, digital forensics and incident response (DFIR), OSINT and secure software development.',
       summary: 'Security professional who started in digital forensics. I led recovery from ransomware attacks and data-breach response, with evidence used in court; then I wrote the detection tooling (Python and AWS) and worked in investigations and intelligence. Since 2025 I am CEO and co-founder of Request.Coffee, ranked Top 5 in cybersecurity in Brazil by The Manifest, where I run offensive security training, our CTF lab and the software we deliver to clients.',
-      h: { summary: 'Summary', exp: 'Experience', proj: 'Selected projects', spec: 'Specialties', stack: 'Stack', edu: 'Education', lang: 'Languages', soft: 'Skills' },
-      present: 'present', current: 'in progress',
-      award: '🏆 Request.Coffee: Top 5 cybersecurity companies in Brazil — The Manifest. Request Labs: in-house CTF platform, patent BR 10 2025 020197 6.',
-      foot: 'Full portfolio, projects and contact: renan-pontes.github.io',
-      stackLabels: { languages: 'Languages', web: 'Web & backend', infra: 'Data, infra & AI', tools: 'Forensics & tools' },
-      print: '⎙ print', back: '← portfolio'
+      facts: [
+        ['<em>Top 5</em>', 'cybersecurity in Brazil (The Manifest), with Request.Coffee'],
+        [`<em>${years}+</em> years`, 'in security: forensics, detection, intelligence and offensive'],
+        ['<em>Patent</em>', 'Request Labs, our own CTF platform (BR 10 2025 020197 6)']
+      ],
+      h: { summary: 'Summary', exp: 'Experience', proj: 'Selected projects', spec: 'Specialties', stack: 'Stack', edu: 'Education', lang: 'Languages', soft: 'Skills', tools: 'Tools', events: 'Events & community' },
+      present: 'present', current: 'in progress', priv: 'confidential', open: 'open source', client: 'client',
+      contacts: ['São Paulo, Brazil'],
+      award: '<b>Request.Coffee</b>: Top 5 cybersecurity companies in Brazil by The Manifest. <b>Request Labs</b>, our real-scenario CTF lab, has a patent filed (BR 10 2025 020197 6).',
+      more: 'Project details, articles and the interactive terminal: <a href="https://renan-pontes.github.io">renan-pontes.github.io</a>',
+      stackLabels: { languages: 'Languages', web: 'Web & backend', infra: 'Data, infra & AI' },
+      print: 'print', back: '← portfolio'
     }
   };
   const CV_PROJECTS = ['request-cup', 'osint-platform', 'fraud-detection', 'security-ops-hub', 'sabado-games', 'forja-de-herois', 'spritesheet', 'deckbuilder'];
+
+  function sentence(desc, max) {
+    const parts = desc.replace(/&amp;/g, '&').split(/(?<=\.)\s/);
+    let out = parts[0];
+    if (parts[1] && (out + ' ' + parts[1]).length <= max) out += ' ' + parts[1];
+    if (out.length > max) out = out.slice(0, max - 3).replace(/\s+\S*$/, '') + '…';
+    return out;
+  }
 
   function render() {
     const T = TXT[lang];
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = T.title;
+    $$('.doc').forEach(el => { el.textContent = T.doc; });
     $('#cv-role').textContent = T.role;
     $('#cv-tag').textContent = T.tag;
     $('#cv-contacts').innerHTML = [
-      ['📍', SITE.location.replace('Brasil', lang === 'pt' ? 'Brasil' : 'Brazil')],
-      ['✉', `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
-      ['in', '<a href="https://www.linkedin.com/in/repontes/">linkedin.com/in/repontes</a>'],
-      ['gh', '<a href="https://github.com/Renan-Pontes">github.com/Renan-Pontes</a>'],
-      ['↗', '<a href="https://renan-pontes.github.io">renan-pontes.github.io</a>']
-    ].map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join('');
+      T.contacts[0],
+      `<a href="mailto:${SITE.email}">${SITE.email}</a>`,
+      '<a href="https://www.linkedin.com/in/repontes/"><i>in/</i>repontes</a>',
+      '<a href="https://github.com/Renan-Pontes"><i>github.com/</i>Renan-Pontes</a>',
+      '<a href="https://renan-pontes.github.io">renan-pontes.github.io</a>'
+    ].map(v => `<li>${v}</li>`).join('');
+    $('#cv-facts').innerHTML = T.facts.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('');
     Object.entries(T.h).forEach(([k, v]) => { const el = $('#h-' + k); if (el) el.textContent = v; });
     $('#cv-summary').textContent = T.summary;
 
     $('#cv-exp').innerHTML = EXPERIENCE.map(x => {
       const c = L(x);
-      return `<div class="job"><div class="job__top"><h3>${c.role}</h3><span class="job__when">${fmt(x.start)} — ${x.end ? fmt(x.end) : T.present}</span></div>
-        <p class="job__co">${x.company} <span>· ${c.place}</span></p>
-        <ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
-    }).join('');
-
-    $('#cv-proj').innerHTML = CV_PROJECTS.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map(p => {
-      const c = L(p);
-      let first = c.desc.replace(/&amp;/g, '&').split(/(?<=\.)\s/)[0];
-      if (first.length > 175) first = first.slice(0, 172).replace(/\s+\S*$/, '') + '…';
-      const where = p.private ? (lang === 'pt' ? 'confidencial' : 'confidential')
-        : p.live ? p.live.replace('https://', '')
-        : p.repo ? 'github.com/Renan-Pontes/' + p.repo
-        : '';
-      return `<div><h3>${c.title}</h3><p>${first}</p><p class="meta">${p.tags.slice(0, 4).join(' · ')}${where ? ' — ' + where : ''}</p></div>`;
+      return `<div class="job"><div class="job__top"><h3>${c.role}</h3><span class="when">${fmt(x.start)} – ${x.end ? fmt(x.end) : T.present}</span></div>
+        <p class="co"><b>${x.company}</b> · ${c.place}</p>
+        <ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        ${x.tags ? `<p class="tags">${x.tags.join(' · ')}</p>` : ''}</div>`;
     }).join('');
 
     $('#cv-spec').innerHTML = SPECIALTIES.map(s => `<li>${L(s).t}</li>`).join('');
-    $('#cv-stack').innerHTML = STACK.map(g => `<p style="margin-bottom:5px"><b style="font-family:var(--display);font-size:8.4pt">${T.stackLabels[g.key]}</b><br><span style="font-size:7.9pt;color:var(--ink2)">${g.icons.map(i => i[1]).join(', ')}</span></p>`).join('')
-      + `<p><b style="font-family:var(--display);font-size:8.4pt">${T.stackLabels.tools}</b><br><span style="font-size:7.9pt;color:var(--ink2)">${TOOLS.slice(0, 8).join(', ')}</span></p>`;
+    $('#cv-stack').innerHTML = STACK.map(g => `<div class="grp"><h3>${T.stackLabels[g.key] || g.key}</h3><p>${g.icons.map(i => i[1]).join(', ')}</p></div>`).join('');
     $('#cv-edu').innerHTML = EDUCATION.map(e => {
       const c = L(e);
-      return `<div><span class="yrs">${e.start === e.end ? e.start : e.start + ' — ' + e.end}${e.current ? ' · ' + T.current : ''}</span><b>${c.degree}</b><span>${e.school}</span></div>`;
+      return `<div class="edu"><span class="yrs">${e.start === e.end ? e.start : e.start + ' – ' + e.end}${e.current ? ' · <em>' + T.current + '</em>' : ''}</span><h3>${c.degree}</h3><span>${e.school}</span></div>`;
     }).join('');
-    $('#cv-langs').innerHTML = LANGUAGES.map(l => `<div><b>${L(l).n}</b><span>${L(l).l}</span></div>`).join('');
-    $('#cv-soft').innerHTML = (SOFT[lang] || SOFT.pt).slice(0, 10).map(s => `<li>${s}</li>`).join('');
-    $('#cv-award').textContent = T.award;
-    $('#cv-foot').textContent = T.foot;
+    $('#cv-langs').innerHTML = LANGUAGES.map(l => `<div class="lang"><h3>${L(l).n}</h3><span>${L(l).l}</span></div>`).join('');
+
+    $('#cv-proj').innerHTML = CV_PROJECTS.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map(p => {
+      const c = L(p);
+      const kind = (c.kicker || (p.cat === 'enterprise' ? T.client : T.open)) + (p.private ? ' · ' + T.priv : '');
+      const where = p.private ? '' : p.live ? p.live.replace('https://', '') : p.repo ? 'github.com/Renan-Pontes/' + p.repo : '';
+      return `<article><p class="kind">${kind}</p><h3>${c.title}</h3><p>${sentence(c.desc, 230)}</p><p class="meta">${p.tags.slice(0, 5).join(' · ')}${where ? '<br>' + where : ''}</p></article>`;
+    }).join('');
+    $('#cv-events').innerHTML = VENTURE.events.slice().sort((a, b) => a.date < b.date ? -1 : 1).map(ev => `<li><time>${fmt(ev.date.slice(0, 7))}</time><div><b>${L(ev).t}</b><span>${L(ev).d}</span></div></li>`).join('');
+    $('#cv-soft').innerHTML = (SOFT[lang] || SOFT.pt).slice(0, 10).map(s => `<span>${s}</span>`).join('');
+    $('#cv-tools').innerHTML = TOOLS.map(s => `<span>${s}</span>`).join('');
+    $('#cv-award').innerHTML = T.award;
+    $('#cv-more').innerHTML = T.more;
 
     $('#tb-pdf').href = SITE.cv[lang];
     $('#tb-print').textContent = T.print;
     $('#tb-back').textContent = T.back;
-    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    $$('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    fit();
   }
 
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  /* if the experience runs past page 1, carry the last jobs over to the top of page 2 */
+  function fit() {
+    const exp = $('#cv-exp'), more = $('#cv-exp2'), slot = $('#exp2'), foot = $('.sheet .pfoot');
+    slot.hidden = true; more.innerHTML = '';
+    $('#h-exp2').textContent = TXT[lang].h.exp + (lang === 'pt' ? ' (continuação)' : ' (continued)');
+    if (matchMedia('(max-width:820px)').matches) return;
+    const sheet = foot.parentElement, limit = sheet.getBoundingClientRect().bottom - foot.offsetHeight - 4;
+    while (exp.children.length > 1 && exp.lastElementChild.getBoundingClientRect().bottom > limit) {
+      more.prepend(exp.lastElementChild); slot.hidden = false;
+    }
+  }
+
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang;
     try { localStorage.setItem('lang', lang); } catch (e) {}
     history.replaceState(null, '', '?lang=' + lang);
@@ -236,6 +322,7 @@ h2{break-after:avoid}
   }));
   $('#tb-print').addEventListener('click', () => window.print());
   render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 })();
 </script>
 </body>
